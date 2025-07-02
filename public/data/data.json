@@ -1,0 +1,33 @@
+{
+	"questions": [
+		{
+			"content": "Sun, Moon, or Star?"
+			"answers": [
+				{
+					"content": "Sun",
+					"friends": [7, 9],
+					"love": [8, 4],
+					"acads": [0,3],
+					"career": [5,1],
+					"family": [6,2]
+				},
+				{
+					"content": "Moon",
+					"friends": [4,8],
+					"love": [5,9],
+					"acads": [3, 2],
+					"career": [1, 0],
+					"family": [7, 6]
+				},
+				{
+					"content": "Star",
+					"friends": [0,3],
+					"love": [2,4],
+					"acads": [6,9],
+					"career": [8, 7],
+					"family": [5,1]
+				}
+			]
+		}
+	]
+}
