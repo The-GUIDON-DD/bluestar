@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import './App.css'
 
+// TODO: might move the pages into separate components
+
 function Home({ goToNextPage }) {
   // TODO: replace div with image
   return (
@@ -14,6 +16,32 @@ function Home({ goToNextPage }) {
       <button onClick={goToNextPage} />
     </>
   )
+}
+
+function InfoForm({ goToNextPage }) {
+  // This form does NOTHING, don't save any info
+  // Consider using prebuilt components to save time
+  <section>
+    <label htmlFor="name">Name:</label>
+    <input name="name" type="text" />
+    <label htmlFor="birthdate">Birthdate:</label>
+    <input name="name" type="date" />
+    <label htmlFor="zodiac">Zodiac:</label>
+    <select name="zodiac" id="zodiac-select">
+      <option value="aries">Aries</option>
+      <option value="taurus">Taurus</option>
+      <option value="gemini">Gemini</option>
+      <option value="cancer">Cancer</option>
+      <option value="leo">Leo</option>
+      <option value="virgo">Virgo</option>
+      <option value="libra">Libra</option>
+      <option value="scorpio">Scorpio</option>
+      <option value="sagittarius">Sagittarius</option>
+      <option value="capricorn">Capricorn</option>
+      <option value="aquarius">Aquarius</option>
+      <option value="pisces">Pisces</option>
+    </select>
+  </section>
 }
 
 function Page({ currentPage, goToNextPage, goToBackPage, updateAnswer }) {
