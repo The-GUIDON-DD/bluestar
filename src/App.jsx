@@ -6,7 +6,7 @@ import './App.css'
 function Home({ goToNextPage }) {
   // TODO: replace div with image
   return (
-    <>
+    <main>
       <section>
         <h1>Bluestar Forecast</h1>
         <p>Hey Ateneans!</p>
@@ -14,7 +14,7 @@ function Home({ goToNextPage }) {
       </section>
       <div id="homeGraphic"></div>
       <button onClick={goToNextPage} />
-    </>
+    </main>
   )
 }
 
@@ -41,6 +41,7 @@ function InfoForm({ goToNextPage }) {
       <option value="aquarius">Aquarius</option>
       <option value="pisces">Pisces</option>
     </select>
+    <button onClick={goToNextPage}>Start your Forecast</button>
   </section>
 }
 
@@ -66,7 +67,7 @@ function App() {
   function updateAnswer(answer) {
     if (currentPage <= answers.length) {
       const newAnswers = [...answers];
-      newAnswers[currentPage - 1] = answer;
+      newAnswers[currentPage - 2] = answer;
       setAnswers(newAnswers);
     } else {
       addAnswer(answer);
@@ -81,7 +82,12 @@ function App() {
     return (
       <Home goToNextPage={goToNextPage} />
     );
-  } else {
+  } else if (currentPage == 1) {
+    return (
+      <InfoForm goToNextPage={goToNextPage} />
+    );
+  }
+  else {
     return (
       <Page currentPage={currentPage} goToNextPage={goToNextPage} goToBackPage={goToBackPage} resetPage={resetPage} updateAnswer={updateAnswer} />
     );
