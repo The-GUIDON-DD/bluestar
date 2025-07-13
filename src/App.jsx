@@ -8,6 +8,9 @@ function Home({ goToNextPage }) {
   return (
     <main>
       <img class="vant-logo" src="public/assets/Logo.svg" alt="" />
+      <img src="public/assets/Asset 25@72x 2.svg" alt="" className="cloud1 cloud" />
+      <img src="public/assets/Asset 23@72x 2.svg" alt="" className="cloud2 cloud" />
+      <img src="public/assets/Asset 22@72x 1.svg" alt="" className="cloud3 cloud" />
       <section>
         <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
         <p>Are you up for this cosmic journey?</p>
@@ -15,7 +18,11 @@ function Home({ goToNextPage }) {
       <div id="homeGraphic">
         <img class="pulsing-light" src="public/assets/s1@72x 1.svg" alt="" />
       </div>
-      <button onClick={goToNextPage}>Let's go!</button>
+      <div className="next-page">
+        <button onClick={goToNextPage}>Let's go!</button>
+        <img src="public/assets/Asset 23@72x 1.svg" alt="" className="cloud4 cloud" />
+        <img src="public/assets/Asset 25@72x 1.svg" alt="" className="cloud5 cloud" />
+      </div>
     </main>
   )
 }

@@ -1,12 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Forum&display=swap');
 
 main {
-  height: 100%;
-  background: url("public/assets/bg@72x 1.svg"), var(--bg-color-alt);
+  height: 100vh;
+  background: url("public/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
   padding: 40px 25%;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
+  overflow: hidden;
 }
 
 main * {
@@ -27,15 +28,76 @@ img.vant-logo {
 }
 
 div.homeGraphic {
-  width: 440px;
-  height: 440px;
+  width: 300px;
+  height: 300px;
   object-fit: contain;
 }
 
 img.pulsing-light {
-  width: 100%;
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
   height: auto;
   animation: 4s ease-in-out 3s infinite alternate pulsing;
+}
+
+img.cloud1 {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  animation: 3s ease-in-out 1s infinite alternate bob;
+}
+
+img.cloud2 {
+  position: absolute;
+  left: 0;
+  top: 279px;
+  animation: 3s ease-in-out 2s infinite alternate bob;
+}
+
+img.cloud3 {
+  position: absolute;
+  right: 0;
+  top: 309px;
+  animation: 3s ease-in-out 4s infinite alternate bob;
+}
+
+div.next-page {
+  position: relative;
+  height: 40px;
+  width: 150px;
+}
+
+div.next-page>button {
+  height: 100%;
+  width: 100%;
+}
+
+img.cloud4 {
+  position: absolute;
+  z-index: 100;
+  right: 80px;
+  bottom: 0;
+  transition: right 2s;
+  animation: 3s ease-in-out 1s infinite alternate bob;
+}
+
+div.next-page:hover>img.cloud4 {
+  right: 160px;
+}
+
+img.cloud5 {
+  position: absolute;
+  z-index: 100;
+  top: -24px;
+  left: -32px;
+  transition: left 2s;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+}
+
+
+div.next-page:hover>img.cloud5 {
+  left: 28px;
 }
 
 @keyframes pulsing {
@@ -45,5 +107,15 @@ img.pulsing-light {
 
   to {
     transform: scale(1.5);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(8px);
   }
 }
