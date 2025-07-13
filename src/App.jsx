@@ -7,13 +7,15 @@ function Home({ goToNextPage }) {
   // TODO: replace div with image
   return (
     <main>
+      <img class="vant-logo" src="public/assets/Logo.svg" alt="" />
       <section>
-        <h1>Bluestar Forecast</h1>
-        <p>Hey Ateneans!</p>
-        <p>Some hook some catchphrase, some instructions</p>
+        <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
+        <p>Are you up for this cosmic journey?</p>
       </section>
-      <div id="homeGraphic"></div>
-      <button onClick={goToNextPage} />
+      <div id="homeGraphic">
+        <img class="pulsing-light" src="public/assets/s1@72x 1.svg" alt="" />
+      </div>
+      <button onClick={goToNextPage}>Let's go!</button>
     </main>
   )
 }
