@@ -1,4 +1,66 @@
 {
+	"outcomes": {
+		"friends": [
+			{
+				"prediction": "Soon you will realize that a friend to all may just as well be a friend to none.",
+				"signs": "Watch out for those who will always be there for the good times, but never the bad.",
+				"advice": "In college, people come as often as they go. Make sure to value quality over quantity."
+			},
+			{
+				"prediction": "You may find company in the most unexpected places.",
+				"signs": "This is your sign to be open to new connections.",
+				"advice": "Let your courage be louder than your fear! Don't be afraid to open your heart and let people in."
+			}
+		],
+		"love": [
+			{
+				"prediction": "Love is on the horizon as long as you are open to looking in all directions.",
+				"signs": "Watch out for sneaky hints of affection disguised as friendly banter.",
+				"advice": "Don't ignore the signs, but make sure to clarify intent to avoid any confusion."
+			},
+			{
+				"prediction": "Love does not need to come from another person. You may find it from within.",
+				"signs": "This is your sign to treat yourself with the same kindness you give others."
+				"advice": "You can't fully love others if you don't love yourself. Leave some space in your heart for yourself."
+			}
+		],
+		"acads": [
+			{
+				"prediction": "There will be many tears, but it will all be worth it."
+				"signs": "Watch out for signs of depleting energy and piling commitments."
+				"advice": "Your hard work will never betray you. However, rest is also productive, so make sure to sneak it into your schedule!"
+			},
+			{
+				"prediction": "Grades do not define you."
+				"signs": "This is your sign to take a breather."
+				"advice": "Prioritize progress over perfection. Perfection is a myth, while momentum is real."
+			}
+		],
+		"career": [
+			{
+				"prediction": "Just like the stars, you will find the place where you can shine."
+				"signs": "Watch out for any opportunities, whether big or small, that may lead to self-growth."
+				"advice": "Don't hesitate to try new things that interest you. Just trust in yourself, and what's yours will find you."
+			},
+			{
+				"prediction": "When one door closes, another opens."
+				"signs": "This is your sign to keep moving forward, no matter the setback.",
+				"advice": "Do it scared! Growth lives on the other side of fear."
+			}
+		],
+		"family": [
+			{
+				"prediction": "Even if you're away, someone is always cheering you on right now.",
+				"signs": "Watch out for little check-ins from home, be it a simple text or a call!",
+				"advice": "Love knows no distance. Remember that unconditional love doesn't waver; rather, it endures through everything."
+			},
+			{
+				"prediction": "You'll eventually understand where your parents are coming from.",
+				"signs": "This is your sign to communicate more with your family and loved ones.",
+				"advice": "College is a period of growth and maturation. Be open to shifting perspectives and newfound understanding."
+			}
+		]
+	}
 	"questions": [
 		{
 			"content": "Sun, Moon, or Star?"
