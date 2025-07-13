@@ -2,7 +2,7 @@
 
 main {
   height: 100vh;
-  background: url("public/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
+  background: url("assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
   padding: 40px 25%;
   display: flex;
   flex-flow: column nowrap;
@@ -31,6 +31,7 @@ div.homeGraphic {
   width: 300px;
   height: 300px;
   object-fit: contain;
+  transition: scale 2s;
 }
 
 img.pulsing-light {
@@ -39,6 +40,10 @@ img.pulsing-light {
   object-fit: contain;
   height: auto;
   animation: 4s ease-in-out 3s infinite alternate pulsing;
+}
+
+div.homeGraphic:hover {
+  transform: scale(2);
 }
 
 img.cloud1 {
@@ -116,6 +121,6 @@ div.next-page:hover>img.cloud5 {
   }
 
   to {
-    transform: translateY(8px);
+    transform: translateY(-8px);
   }
 }
