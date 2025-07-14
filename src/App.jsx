@@ -1,12 +1,20 @@
 import { useState } from 'react'
+import useSound from 'use-sound'
+import whoosh from "../public/assets/whoosh.wav";
+import whooshReverse from "../public/assets/whoosh-reverse.wav";
 import './App.css'
 
 // TODO: might move the pages into separate components
 
 function Home({ goToNextPage }) {
-  // TODO: replace div with image
+  const [playWhoosh] = useSound(whoosh);
+  const [playWhooshReverse] = useSound(whooshReverse);
+
   return (
     <main>
+      <audio loop autoPlay>
+        <source src="assets/bluestar.wav" type="audio/wav" />
+      </audio>
       <img class="vant-logo" src="assets/Logo.svg" alt="" />
       <img src="assets/Asset 25@72x 2.svg" alt="" className="cloud1 cloud" />
       <img src="assets/Asset 23@72x 2.svg" alt="" className="cloud2 cloud" />
@@ -18,7 +26,7 @@ function Home({ goToNextPage }) {
       <div id="homeGraphic">
         <img class="pulsing-light" src="assets/s1@72x 1.svg" alt="" />
       </div>
-      <div className="next-page">
+      <div className="next-page" onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
         <button onClick={goToNextPage}>Let's go!</button>
         <img src="assets/Asset 23@72x 1.svg" alt="" className="cloud4 cloud" />
         <img src="assets/Asset 25@72x 1.svg" alt="" className="cloud5 cloud" />
