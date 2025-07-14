@@ -4,7 +4,6 @@ import './App.css'
 // TODO: might move the pages into separate components
 
 function Home({ goToNextPage }) {
-  // TODO: replace div with image
   return (
     <main>
       <img class="vant-logo" src="assets/Logo.svg" alt="" />
@@ -18,7 +17,7 @@ function Home({ goToNextPage }) {
       <div id="homeGraphic">
         <img class="pulsing-light" src="assets/s1@72x 1.svg" alt="" />
       </div>
-      <div className="next-page">
+      <div onClick={goToNextPage} className="next-page">
         <button onClick={goToNextPage}>Let's go!</button>
         <img src="assets/Asset 23@72x 1.svg" alt="" className="cloud4 cloud" />
         <img src="assets/Asset 25@72x 1.svg" alt="" className="cloud5 cloud" />
@@ -30,28 +29,32 @@ function Home({ goToNextPage }) {
 function InfoForm({ goToNextPage }) {
   // This form does NOTHING, don't save any info
   // Consider using prebuilt components to save time
-  <section>
-    <label htmlFor="name">Name:</label>
-    <input name="name" type="text" />
-    <label htmlFor="birthdate">Birthdate:</label>
-    <input name="name" type="date" />
-    <label htmlFor="zodiac">Zodiac:</label>
-    <select name="zodiac" id="zodiac-select">
-      <option value="aries">Aries</option>
-      <option value="taurus">Taurus</option>
-      <option value="gemini">Gemini</option>
-      <option value="cancer">Cancer</option>
-      <option value="leo">Leo</option>
-      <option value="virgo">Virgo</option>
-      <option value="libra">Libra</option>
-      <option value="scorpio">Scorpio</option>
-      <option value="sagittarius">Sagittarius</option>
-      <option value="capricorn">Capricorn</option>
-      <option value="aquarius">Aquarius</option>
-      <option value="pisces">Pisces</option>
-    </select>
-    <button onClick={goToNextPage}>Start your Forecast</button>
-  </section>
+  return (
+    <main>
+      <form>
+        <label htmlFor="name">Name:</label>
+        <input name="name" type="text" />
+        <label htmlFor="birthdate">Birthdate:</label>
+        <input name="name" type="date" />
+        <label htmlFor="zodiac">Zodiac:</label>
+        <select name="zodiac" id="zodiac-select">
+          <option value="aries">Aries</option>
+          <option value="taurus">Taurus</option>
+          <option value="gemini">Gemini</option>
+          <option value="cancer">Cancer</option>
+          <option value="leo">Leo</option>
+          <option value="virgo">Virgo</option>
+          <option value="libra">Libra</option>
+          <option value="scorpio">Scorpio</option>
+          <option value="sagittarius">Sagittarius</option>
+          <option value="capricorn">Capricorn</option>
+          <option value="aquarius">Aquarius</option>
+          <option value="pisces">Pisces</option>
+        </select>
+        <button onClick={goToNextPage}>Begin</button>
+      </form>
+    </main>
+  );
 }
 
 function Page({ currentPage, goToNextPage, goToBackPage, updateAnswer }) {
