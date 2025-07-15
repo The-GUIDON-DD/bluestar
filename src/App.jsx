@@ -2,6 +2,7 @@ import { useState } from 'react'
 import useSound from 'use-sound'
 import whoosh from "../public/assets/whoosh.wav";
 import whooshReverse from "../public/assets/whoosh-reverse.wav";
+import { motion } from "motion/react"
 import './App.css'
 
 // TODO: might move the pages into separate components
@@ -15,21 +16,24 @@ function Home({ goToNextPage }) {
       <audio loop autoPlay>
         <source src="assets/bluestar.wav" type="audio/wav" />
       </audio>
-      <img class="vant-logo" src="assets/Logo.svg" alt="" />
-      <img src="assets/Asset 25@72x 2.svg" alt="" className="cloud1 cloud" />
-      <img src="assets/Asset 23@72x 2.svg" alt="" className="cloud2 cloud" />
-      <img src="assets/Asset 22@72x 1.svg" alt="" className="cloud3 cloud" />
+      <img class="vant-logo" src="src/assets/Logo.svg" alt="" />
+      <img src="src/assets/Asset 37@72x 2.svg" alt="" className="cloud1" />
+      <img src="src/assets/Asset 33@72x 2.svg" alt="" className="cloud2" />
+      <img src="src/assets/Asset 34@72x 1.svg" alt="" className="cloud3" />
+      <img src="src/assets/Asset 36@72x 1.svg" alt="" className="cloud4" />
+      <img src="src/assets/Asset 33@72x 3.svg" alt="" className="cloud5" />
       <section>
         <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
         <p>Are you up for this cosmic journey?</p>
       </section>
       <div id="homeGraphic">
-        <img class="pulsing-light" src="assets/s1@72x 1.svg" alt="" />
+        <img class="pulsing-light" src="src/assets/s1@72x 1.svg" alt="" />
       </div>
-      <div className="next-page" onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
+      <div className="next-page" onClick={goToNextPage} onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
+        <img src="src/assets/Asset 33@72x 1.svg" alt="" className="cloud6" />
+        <img src="src/assets/Asset 35@72x 1.svg" alt="" className="cloud7" />
+        <img src="src/assets/Asset 37@72x 1.svg" alt="" className="cloud8" />
         <button onClick={goToNextPage}>Let's go!</button>
-        <img src="assets/Asset 23@72x 1.svg" alt="" className="cloud4 cloud" />
-        <img src="assets/Asset 25@72x 1.svg" alt="" className="cloud5 cloud" />
       </div>
     </main>
   )
@@ -38,28 +42,43 @@ function Home({ goToNextPage }) {
 function InfoForm({ goToNextPage }) {
   // This form does NOTHING, don't save any info
   // Consider using prebuilt components to save time
-  <section>
-    <label htmlFor="name">Name:</label>
-    <input name="name" type="text" />
-    <label htmlFor="birthdate">Birthdate:</label>
-    <input name="name" type="date" />
-    <label htmlFor="zodiac">Zodiac:</label>
-    <select name="zodiac" id="zodiac-select">
-      <option value="aries">Aries</option>
-      <option value="taurus">Taurus</option>
-      <option value="gemini">Gemini</option>
-      <option value="cancer">Cancer</option>
-      <option value="leo">Leo</option>
-      <option value="virgo">Virgo</option>
-      <option value="libra">Libra</option>
-      <option value="scorpio">Scorpio</option>
-      <option value="sagittarius">Sagittarius</option>
-      <option value="capricorn">Capricorn</option>
-      <option value="aquarius">Aquarius</option>
-      <option value="pisces">Pisces</option>
-    </select>
-    <button onClick={goToNextPage}>Start your Forecast</button>
-  </section>
+  return (
+    <main>
+      <motion.p
+        initial={{ opacity: 0, y: -15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        For starters, we'd like to know more about you.<br />Don't worry, we won't judge!
+      </motion.p>
+      <motion.form
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 2 }}
+      >
+        <label htmlFor="name">Name:</label>
+        <input name="name" type="text" />
+        <label htmlFor="birthdate">Birthdate:</label>
+        <input name="name" type="date" />
+        <label htmlFor="zodiac">Zodiac:</label>
+        <select name="zodiac" id="zodiac-select">
+          <option value="aries">Aries</option>
+          <option value="taurus">Taurus</option>
+          <option value="gemini">Gemini</option>
+          <option value="cancer">Cancer</option>
+          <option value="leo">Leo</option>
+          <option value="virgo">Virgo</option>
+          <option value="libra">Libra</option>
+          <option value="scorpio">Scorpio</option>
+          <option value="sagittarius">Sagittarius</option>
+          <option value="capricorn">Capricorn</option>
+          <option value="aquarius">Aquarius</option>
+          <option value="pisces">Pisces</option>
+        </select>
+        <button onClick={goToNextPage}>Begin</button>
+      </motion.form>
+    </main>
+  );
 }
 
 function Page({ currentPage, goToNextPage, goToBackPage, updateAnswer }) {
