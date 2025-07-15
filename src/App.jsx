@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from "motion/react"
 import './App.css'
 
 // TODO: might move the pages into separate components
@@ -31,8 +32,18 @@ function InfoForm({ goToNextPage }) {
   // Consider using prebuilt components to save time
   return (
     <main>
-      <p>For starters, we'd like to know more about you.<br />Don't worry, we won't judge!</p>
-      <form>
+      <motion.p
+        initial={{ opacity: 0, y: -15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        For starters, we'd like to know more about you.<br />Don't worry, we won't judge!
+      </motion.p>
+      <motion.form
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 2 }}
+      >
         <label htmlFor="name">Name:</label>
         <input name="name" type="text" />
         <label htmlFor="birthdate">Birthdate:</label>
@@ -53,7 +64,7 @@ function InfoForm({ goToNextPage }) {
           <option value="pisces">Pisces</option>
         </select>
         <button onClick={goToNextPage}>Begin</button>
-      </form>
+      </motion.form>
     </main>
   );
 }
