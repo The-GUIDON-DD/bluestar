@@ -7,21 +7,24 @@ import './App.css'
 function Home({ goToNextPage }) {
   return (
     <main>
-      <img class="vant-logo" src="assets/Logo.svg" alt="" />
-      <img src="assets/Asset 25@72x 2.svg" alt="" className="cloud1 cloud" />
-      <img src="assets/Asset 23@72x 2.svg" alt="" className="cloud2 cloud" />
-      <img src="assets/Asset 22@72x 1.svg" alt="" className="cloud3 cloud" />
+      <img class="vant-logo" src="src/assets/Logo.svg" alt="" />
+      <img src="src/assets/Asset 37@72x 2.svg" alt="" className="cloud1" />
+      <img src="src/assets/Asset 33@72x 2.svg" alt="" className="cloud2" />
+      <img src="src/assets/Asset 34@72x 1.svg" alt="" className="cloud3" />
+      <img src="src/assets/Asset 36@72x 1.svg" alt="" className="cloud4" />
+      <img src="src/assets/Asset 33@72x 3.svg" alt="" className="cloud5" />
       <section>
         <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
         <p>Are you up for this cosmic journey?</p>
       </section>
       <div id="homeGraphic">
-        <img class="pulsing-light" src="assets/s1@72x 1.svg" alt="" />
+        <img class="pulsing-light" src="src/assets/s1@72x 1.svg" alt="" />
       </div>
       <div onClick={goToNextPage} className="next-page">
+        <img src="src/assets/Asset 33@72x 1.svg" alt="" className="cloud6" />
+        <img src="src/assets/Asset 35@72x 1.svg" alt="" className="cloud7" />
+        <img src="src/assets/Asset 37@72x 1.svg" alt="" className="cloud8" />
         <button onClick={goToNextPage}>Let's go!</button>
-        <img src="assets/Asset 23@72x 1.svg" alt="" className="cloud4 cloud" />
-        <img src="assets/Asset 25@72x 1.svg" alt="" className="cloud5 cloud" />
       </div>
     </main>
   )

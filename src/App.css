@@ -3,7 +3,7 @@
 main {
   height: 100vh;
   width: 100%;
-  background: url("assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
+  background: url("src/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
   padding: 40px 25%;
   display: flex;
   flex-flow: column nowrap;
@@ -50,22 +50,25 @@ div.homeGraphic:hover {
 img.cloud1 {
   position: absolute;
   top: 0;
-  left: 32px;
+  left: 0;
   animation: 3s ease-in-out 1s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
 }
 
 img.cloud2 {
   position: absolute;
-  left: 0;
-  top: 279px;
+  left: 40px;
+  top: 180px;
   animation: 3s ease-in-out 2s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
 }
 
 img.cloud3 {
   position: absolute;
   right: 0;
-  top: 309px;
+  top: 120px;
   animation: 3s ease-in-out 4s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
 }
 
 div.next-page {
@@ -82,28 +85,56 @@ div.next-page>button {
 img.cloud4 {
   position: absolute;
   z-index: 100;
-  right: 80px;
-  bottom: 0;
+  left: 0;
+  bottom: 12px;
   transition: right 2s;
-  animation: 3s ease-in-out 1s infinite alternate bob;
-}
-
-div.next-page:hover>img.cloud4 {
-  right: 160px;
+  animation: 3s ease-in-out 2s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
 }
 
 img.cloud5 {
   position: absolute;
   z-index: 100;
-  top: -24px;
-  left: -32px;
+  right: 0;
+  bottom: 12px;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
+}
+
+img.cloud6 {
+  position: absolute;
+  z-index: 100;
+  left: -280px;
+  bottom: -60px;
   transition: left 2s;
+  mix-blend-mode: plus-lighter;
   animation: 3s ease-in-out 5s infinite alternate bob;
 }
 
+img.cloud7 {
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  bottom: 8px;
+  transition: left 2s;
+  mix-blend-mode: plus-lighter;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+}
 
-div.next-page:hover>img.cloud5 {
-  left: 28px;
+img.cloud8 {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  mix-blend-mode: plus-lighter;
+  bottom: -160px;
+}
+
+div.next-page:hover>img.cloud6 {
+  left: -340px;
+}
+
+div.next-page:hover>img.cloud7 {
+  left: 60px;
 }
 
 form {
