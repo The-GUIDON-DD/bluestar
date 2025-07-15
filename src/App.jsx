@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import useSound from 'use-sound'
-import whoosh from "../public/assets/whoosh.wav";
-import whooshReverse from "../public/assets/whoosh-reverse.wav";
+import whoosh from "./assets/whoosh.wav";
+import whooshReverse from "./assets/whoosh-reverse.wav";
 import { motion } from "motion/react"
 import './App.css'
 
@@ -14,9 +14,9 @@ function Home({ goToNextPage }) {
   return (
     <main>
       <audio loop autoPlay>
-        <source src="assets/bluestar.wav" type="audio/wav" />
+        <source src="src/assets/bluestar.wav" type="audio/wav" />
       </audio>
-      <img class="vant-logo" src="src/assets/Logo.svg" alt="" />
+      <img class="vant-logo" src="src/assets/LogoDark.svg" alt="" />
       <img src="src/assets/Asset 37@72x 2.svg" alt="" className="cloud1" />
       <img src="src/assets/Asset 33@72x 2.svg" alt="" className="cloud2" />
       <img src="src/assets/Asset 34@72x 1.svg" alt="" className="cloud3" />
