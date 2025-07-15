@@ -31,6 +31,7 @@ function InfoForm({ goToNextPage }) {
   // Consider using prebuilt components to save time
   return (
     <main>
+      <p>For starters, we'd like to know more about you.<br />Don't worry, we won't judge!</p>
       <form>
         <label htmlFor="name">Name:</label>
         <input name="name" type="text" />
