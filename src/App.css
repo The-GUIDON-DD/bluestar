@@ -22,10 +22,6 @@ button {
   border-radius: 20px;
 }
 
-form * {
-  display: block;
-}
-
 @keyframes bob {
   from {
     transform: translateY(0);
