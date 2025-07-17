@@ -92,6 +92,35 @@
 			]
 		},
 		{
+			"content": "How would you want to be remembered?",
+			"answers": [
+				{
+					"content": "The Good",
+					"friends": [8, 9],
+					"love": [5, 6],
+					"acads": [3, 4],
+					"career": [1, 2],
+					"family": [7, 0]
+				},
+				{
+					"content": "The Great",
+					"friends": [5, 2],
+					"love": [1, 6],
+					"acads": [8, 0],
+					"career": [9,7],
+					"family": [3, 4]
+				},
+				{
+					"content": "The Fun",
+					"friends": [8, 9],
+					"love": [5, 1],
+					"acads": [0, 7],
+					"career": [3, 2],
+					"family": [6, 4]
+				}
+			]
+		},
+		{
 			"content": "Do you follow your mind or your heart?",
 			"answers": [
 				{
@@ -109,6 +138,27 @@
 					"acads": [2,0],
 					"career": [3,1],
 					"family": [6,4]
+				}
+			]
+		},
+		{
+			"content": "It's your ka-barkada's birthday, but his party coincides with your extended family's dinner. What would you do?",
+			"answers": [
+				{
+					"content": "Prioritize your friend's party since his birthday is only once a year.",
+					"friends": [9, 8],
+					"love": [5, 4],
+					"acads": [0,1],
+					"career": [3,2],
+					"family": [6,7]
+				},
+				{
+					"content": "Choose to attend the family dinner since you rarely see your Titos and Titas since starting college.",
+					"friends": [0,1],
+					"love": [4, 3],
+					"acads": [5,2],
+					"career": [6,7],
+					"family": [9,8]
 				}
 			]
 		},
@@ -132,7 +182,7 @@
 					"family": [1, 0]
 				},
 				{
-					"content": "Chat your friends for directions",
+					"content": "Message your friends to ask for directions",
 					"friends": [9, 6],
 					"love": [8, 4],
 					"acads": [1, 0],
@@ -150,7 +200,44 @@
 			]
 		},
 		{
-			"content": "Free-willed or Predestined?",
+			"content": "If you could keep one in your room, which pet would you choose?",
+			"answers": [
+				{
+					"content": "Dog",
+					"friends": [8, 9],
+					"love": [5, 6],
+					"acads": [1, 0],
+					"career": [3, 2],
+					"family": [7, 4]
+				},
+				{
+					"content": "Cat",
+					"friends": [4, 8],
+					"love": [6, 7],
+					"acads": [2, 3],
+					"career": [0, 1],
+					"family": [9, 5]
+				},
+				{
+					"content": "Snake",
+					"friends": [0, 1],
+					"love": [2, 3],
+					"acads": [7, 6],
+					"career": [9, 8],
+					"family": [4, 5]
+				},
+				{
+					"content": "Eagle",
+					"friends": [3, 2],
+					"love": [1, 0],
+					"acads": [9, 8],
+					"career": [7, 6],
+					"family": [5, 4]
+				}
+			]
+		},
+		{
+			"content": "Is life free-willed or predestined?",
 			"answers": [
 				{
 					"content": "Free-willed",
@@ -171,7 +258,36 @@
 			]
 		},
 		{
-			"content": "You have a three-hour vacant, what will you spend your time doing?",
+			"content": "You're cramming a paper, what are you blasting on your earphones?",
+			"answers": [
+				{
+					"content": "\"Falling Behind\" by Laufey",
+					"friends": [3, 7],
+					"love": [8, 9],
+					"acads": [2, 1],
+					"career": [0, 5],
+					"family": [6, 4]
+				},
+				{
+					"content": "\"Ribs\" by Lorde",
+					"friends": [8, 9],
+					"love": [4, 5],
+					"acads": [3, 2],
+					"career": [0, 1],
+					"family": [7, 6]
+				},
+				{
+					"content": "White or brown noise",
+					"friends": [1, 2],
+					"love": [0, 5],
+					"acads": [9, 7],
+					"career": [8, 6],
+					"family": [3, 4]
+				}
+			]
+		},
+		{
+			"content": "You have a three-hour vacant, how will you spend your time?",
 			"answers": [
 				{
 					"content": "Go back home and sleep",
@@ -190,13 +306,34 @@
 					"family": [6, 3]
 				},
 				{
-					"content": "Start writing a paper that's due in two weeks",
+					"content": "Start writing a paper that's due in 2 weeks",
 					"friends": [0, 2],
 					"love": [1, 3],
 					"acads": [8, 6],
 					"career": [9, 7],
 					"family": [5, 4]
 				}
+			]
+		},
+		{
+			"content": "Change the past or see the future?",
+			"answers": [
+				{
+					"content": "Change the past",
+					"friends": [3, 2],
+					"love": [4, 9],
+					"acads": [5, 8],
+					"career": [0, 7],
+					"family": [1, 6]
+				},
+				{
+					"content": "See the future",
+					"friends": [1, 5],
+					"love": [4, 2],
+					"acads": [7, 6],
+					"career": [9, 8],
+					"family": [0, 3]
+				},
 			]
 		}
 	]
