@@ -1,0 +1,57 @@
+section.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 256px);
+  height: 380px;
+  gap: 24px;
+}
+
+section.frame {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+section.frame>div {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+section div.light {
+  opacity: 0;
+  z-index: 100;
+  transition: opacity 750ms;
+}
+
+section.frame div.light:hover {
+  opacity: 1;
+}
+
+section div.dark {
+  opacity: 1;
+  z-index: 0;
+}
+
+section.sun div.light {
+  background: center / contain no-repeat url("src/assets/Property 1=Variant2.svg");
+}
+
+section.sun div.dark {
+  background: center / contain no-repeat url("src/assets/sun choice.svg");
+}
+
+section.moon div.light {
+  background: center / contain no-repeat url("src/assets/Property 1=Variant2-1.svg");
+}
+
+section.moon div.dark {
+  background: center / contain no-repeat url("src/assets/moon choice.svg");
+}
+
+section.star div.light {
+  background: center / contain no-repeat url("src/assets/Property 1=Variant2-2.svg");
+}
+
+section.star div.dark {
+  background: center / contain no-repeat url("src/assets/star choice.svg");
+}
