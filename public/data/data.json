@@ -20,30 +20,30 @@
 			},
 			{
 				"prediction": "Love does not need to come from another person. You may find it from within.",
-				"signs": "This is your sign to treat yourself with the same kindness you give others."
+				"signs": "This is your sign to treat yourself with the same kindness you give others.",
 				"advice": "You can't fully love others if you don't love yourself. Leave some space in your heart for yourself."
 			}
 		],
 		"acads": [
 			{
-				"prediction": "There will be many tears, but it will all be worth it."
-				"signs": "Watch out for signs of depleting energy and piling commitments."
+				"prediction": "There will be many tears, but it will all be worth it.",
+				"signs": "Watch out for signs of depleting energy and piling commitments.",
 				"advice": "Your hard work will never betray you. However, rest is also productive, so make sure to sneak it into your schedule!"
 			},
 			{
-				"prediction": "Grades do not define you."
-				"signs": "This is your sign to take a breather."
+				"prediction": "Grades do not define you.",
+				"signs": "This is your sign to take a breather.",
 				"advice": "Prioritize progress over perfection. Perfection is a myth, while momentum is real."
 			}
 		],
 		"career": [
 			{
-				"prediction": "Just like the stars, you will find the place where you can shine."
-				"signs": "Watch out for any opportunities, whether big or small, that may lead to self-growth."
+				"prediction": "Just like the stars, you will find the place where you can shine.",
+				"signs": "Watch out for any opportunities, whether big or small, that may lead to self-growth.",
 				"advice": "Don't hesitate to try new things that interest you. Just trust in yourself, and what's yours will find you."
 			},
 			{
-				"prediction": "When one door closes, another opens."
+				"prediction": "When one door closes, another opens.",
 				"signs": "This is your sign to keep moving forward, no matter the setback.",
 				"advice": "Do it scared! Growth lives on the other side of fear."
 			}
@@ -60,34 +60,79 @@
 				"advice": "College is a period of growth and maturation. Be open to shifting perspectives and newfound understanding."
 			}
 		]
-	}
+	},
 	"questions": [
 		{
-			"content": "Sun, Moon, or Star?"
+			"content": "Sun, Moon, or Star?",
 			"answers": [
 				{
 					"content": "Sun",
-					"friends": [7, 9],
-					"love": [8, 4],
-					"acads": [0,3],
-					"career": [5,1],
-					"family": [6,2]
+					"friends": [
+						7,
+						9
+					],
+					"love": [
+						8,
+						4
+					],
+					"acads": [
+						0,
+						3
+					],
+					"career": [
+						5,
+						1
+					],
+					"family": [
+						6,
+						2
+					]
 				},
 				{
 					"content": "Moon",
-					"friends": [4,8],
-					"love": [5,9],
-					"acads": [3, 2],
-					"career": [1, 0],
-					"family": [7, 6]
+					"friends": [
+						4,
+						8
+					],
+					"love": [
+						5,
+						9
+					],
+					"acads": [
+						3,
+						2
+					],
+					"career": [
+						1,
+						0
+					],
+					"family": [
+						7,
+						6
+					]
 				},
 				{
 					"content": "Star",
-					"friends": [0,3],
-					"love": [2,4],
-					"acads": [6,9],
-					"career": [8, 7],
-					"family": [5,1]
+					"friends": [
+						0,
+						3
+					],
+					"love": [
+						2,
+						4
+					],
+					"acads": [
+						6,
+						9
+					],
+					"career": [
+						8,
+						7
+					],
+					"family": [
+						5,
+						1
+					]
 				}
 			]
 		},
@@ -96,27 +141,72 @@
 			"answers": [
 				{
 					"content": "The Good",
-					"friends": [8, 9],
-					"love": [5, 6],
-					"acads": [3, 4],
-					"career": [1, 2],
-					"family": [7, 0]
+					"friends": [
+						8,
+						9
+					],
+					"love": [
+						5,
+						6
+					],
+					"acads": [
+						3,
+						4
+					],
+					"career": [
+						1,
+						2
+					],
+					"family": [
+						7,
+						0
+					]
 				},
 				{
 					"content": "The Great",
-					"friends": [5, 2],
-					"love": [1, 6],
-					"acads": [8, 0],
-					"career": [9,7],
-					"family": [3, 4]
+					"friends": [
+						5,
+						2
+					],
+					"love": [
+						1,
+						6
+					],
+					"acads": [
+						8,
+						0
+					],
+					"career": [
+						9,
+						7
+					],
+					"family": [
+						3,
+						4
+					]
 				},
 				{
 					"content": "The Fun",
-					"friends": [8, 9],
-					"love": [5, 1],
-					"acads": [0, 7],
-					"career": [3, 2],
-					"family": [6, 4]
+					"friends": [
+						8,
+						9
+					],
+					"love": [
+						5,
+						1
+					],
+					"acads": [
+						0,
+						7
+					],
+					"career": [
+						3,
+						2
+					],
+					"family": [
+						6,
+						4
+					]
 				}
 			]
 		},
@@ -125,19 +215,49 @@
 			"answers": [
 				{
 					"content": "Mind",
-					"friends": [1, 2],
-					"love": [0, 4],
-					"acads": [7,6],
-					"career": [9,8],
-					"family": [5,3]
+					"friends": [
+						1,
+						2
+					],
+					"love": [
+						0,
+						4
+					],
+					"acads": [
+						7,
+						6
+					],
+					"career": [
+						9,
+						8
+					],
+					"family": [
+						5,
+						3
+					]
 				},
 				{
 					"content": "Heart",
-					"friends": [5,7],
-					"love": [9, 8],
-					"acads": [2,0],
-					"career": [3,1],
-					"family": [6,4]
+					"friends": [
+						5,
+						7
+					],
+					"love": [
+						9,
+						8
+					],
+					"acads": [
+						2,
+						0
+					],
+					"career": [
+						3,
+						1
+					],
+					"family": [
+						6,
+						4
+					]
 				}
 			]
 		},
@@ -146,19 +266,49 @@
 			"answers": [
 				{
 					"content": "Prioritize your friend's party since his birthday is only once a year.",
-					"friends": [9, 8],
-					"love": [5, 4],
-					"acads": [0,1],
-					"career": [3,2],
-					"family": [6,7]
+					"friends": [
+						9,
+						8
+					],
+					"love": [
+						5,
+						4
+					],
+					"acads": [
+						0,
+						1
+					],
+					"career": [
+						3,
+						2
+					],
+					"family": [
+						6,
+						7
+					]
 				},
 				{
 					"content": "Choose to attend the family dinner since you rarely see your Titos and Titas since starting college.",
-					"friends": [0,1],
-					"love": [4, 3],
-					"acads": [5,2],
-					"career": [6,7],
-					"family": [9,8]
+					"friends": [
+						0,
+						1
+					],
+					"love": [
+						4,
+						3
+					],
+					"acads": [
+						5,
+						2
+					],
+					"career": [
+						6,
+						7
+					],
+					"family": [
+						9,
+						8
+					]
 				}
 			]
 		},
@@ -167,35 +317,95 @@
 			"answers": [
 				{
 					"content": "Ask for assistance from the guards",
-					"friends": [8, 9],
-					"love": [4, 1],
-					"acads": [2, 5],
-					"career": [7, 6],
-					"family": [3, 0]
+					"friends": [
+						8,
+						9
+					],
+					"love": [
+						4,
+						1
+					],
+					"acads": [
+						2,
+						5
+					],
+					"career": [
+						7,
+						6
+					],
+					"family": [
+						3,
+						0
+					]
 				},
 				{
 					"content": "Try to figure it out yourself through Google Maps",
-					"friends": [2, 3],
-					"love": [4, 5],
-					"acads": [7, 6],
-					"career": [8, 9],
-					"family": [1, 0]
+					"friends": [
+						2,
+						3
+					],
+					"love": [
+						4,
+						5
+					],
+					"acads": [
+						7,
+						6
+					],
+					"career": [
+						8,
+						9
+					],
+					"family": [
+						1,
+						0
+					]
 				},
 				{
 					"content": "Message your friends to ask for directions",
-					"friends": [9, 6],
-					"love": [8, 4],
-					"acads": [1, 0],
-					"career": [2, 3],
-					"family": [7, 5]
+					"friends": [
+						9,
+						6
+					],
+					"love": [
+						8,
+						4
+					],
+					"acads": [
+						1,
+						0
+					],
+					"career": [
+						2,
+						3
+					],
+					"family": [
+						7,
+						5
+					]
 				},
 				{
 					"content": "Ask a stranger you find attractive for help",
-					"friends": [6, 8],
-					"love": [9, 7],
-					"acads": [4, 0],
-					"career": [2, 3],
-					"family": [5, 1]
+					"friends": [
+						6,
+						8
+					],
+					"love": [
+						9,
+						7
+					],
+					"acads": [
+						4,
+						0
+					],
+					"career": [
+						2,
+						3
+					],
+					"family": [
+						5,
+						1
+					]
 				}
 			]
 		},
@@ -204,35 +414,95 @@
 			"answers": [
 				{
 					"content": "Dog",
-					"friends": [8, 9],
-					"love": [5, 6],
-					"acads": [1, 0],
-					"career": [3, 2],
-					"family": [7, 4]
+					"friends": [
+						8,
+						9
+					],
+					"love": [
+						5,
+						6
+					],
+					"acads": [
+						1,
+						0
+					],
+					"career": [
+						3,
+						2
+					],
+					"family": [
+						7,
+						4
+					]
 				},
 				{
 					"content": "Cat",
-					"friends": [4, 8],
-					"love": [6, 7],
-					"acads": [2, 3],
-					"career": [0, 1],
-					"family": [9, 5]
+					"friends": [
+						4,
+						8
+					],
+					"love": [
+						6,
+						7
+					],
+					"acads": [
+						2,
+						3
+					],
+					"career": [
+						0,
+						1
+					],
+					"family": [
+						9,
+						5
+					]
 				},
 				{
 					"content": "Snake",
-					"friends": [0, 1],
-					"love": [2, 3],
-					"acads": [7, 6],
-					"career": [9, 8],
-					"family": [4, 5]
+					"friends": [
+						0,
+						1
+					],
+					"love": [
+						2,
+						3
+					],
+					"acads": [
+						7,
+						6
+					],
+					"career": [
+						9,
+						8
+					],
+					"family": [
+						4,
+						5
+					]
 				},
 				{
 					"content": "Eagle",
-					"friends": [3, 2],
-					"love": [1, 0],
-					"acads": [9, 8],
-					"career": [7, 6],
-					"family": [5, 4]
+					"friends": [
+						3,
+						2
+					],
+					"love": [
+						1,
+						0
+					],
+					"acads": [
+						9,
+						8
+					],
+					"career": [
+						7,
+						6
+					],
+					"family": [
+						5,
+						4
+					]
 				}
 			]
 		},
@@ -241,19 +511,49 @@
 			"answers": [
 				{
 					"content": "Free-willed",
-					"friends": [7, 5],
-					"love": [6, 4],
-					"acads": [1, 9],
-					"career": [3, 2],
-					"family": [0, 8]
+					"friends": [
+						7,
+						5
+					],
+					"love": [
+						6,
+						4
+					],
+					"acads": [
+						1,
+						9
+					],
+					"career": [
+						3,
+						2
+					],
+					"family": [
+						0,
+						8
+					]
 				},
 				{
 					"content": "Predestined",
-					"friends": [2, 9],
-					"love": [6, 1],
-					"acads": [4, 0],
-					"career": [7, 8],
-					"family": [5, 3]
+					"friends": [
+						2,
+						9
+					],
+					"love": [
+						6,
+						1
+					],
+					"acads": [
+						4,
+						0
+					],
+					"career": [
+						7,
+						8
+					],
+					"family": [
+						5,
+						3
+					]
 				}
 			]
 		},
@@ -262,27 +562,72 @@
 			"answers": [
 				{
 					"content": "\"Falling Behind\" by Laufey",
-					"friends": [3, 7],
-					"love": [8, 9],
-					"acads": [2, 1],
-					"career": [0, 5],
-					"family": [6, 4]
+					"friends": [
+						3,
+						7
+					],
+					"love": [
+						8,
+						9
+					],
+					"acads": [
+						2,
+						1
+					],
+					"career": [
+						0,
+						5
+					],
+					"family": [
+						6,
+						4
+					]
 				},
 				{
 					"content": "\"Ribs\" by Lorde",
-					"friends": [8, 9],
-					"love": [4, 5],
-					"acads": [3, 2],
-					"career": [0, 1],
-					"family": [7, 6]
+					"friends": [
+						8,
+						9
+					],
+					"love": [
+						4,
+						5
+					],
+					"acads": [
+						3,
+						2
+					],
+					"career": [
+						0,
+						1
+					],
+					"family": [
+						7,
+						6
+					]
 				},
 				{
 					"content": "White or brown noise",
-					"friends": [1, 2],
-					"love": [0, 5],
-					"acads": [9, 7],
-					"career": [8, 6],
-					"family": [3, 4]
+					"friends": [
+						1,
+						2
+					],
+					"love": [
+						0,
+						5
+					],
+					"acads": [
+						9,
+						7
+					],
+					"career": [
+						8,
+						6
+					],
+					"family": [
+						3,
+						4
+					]
 				}
 			]
 		},
@@ -291,27 +636,72 @@
 			"answers": [
 				{
 					"content": "Go back home and sleep",
-					"friends": [3, 8],
-					"love": [7, 9],
-					"acads": [1, 6],
-					"career": [0, 4],
-					"family": [5, 2]
+					"friends": [
+						3,
+						8
+					],
+					"love": [
+						7,
+						9
+					],
+					"acads": [
+						1,
+						6
+					],
+					"career": [
+						0,
+						4
+					],
+					"family": [
+						5,
+						2
+					]
 				},
 				{
 					"content": "Text your friends and hangout",
-					"friends": [9, 7],
-					"love": [8, 4],
-					"acads": [0, 5],
-					"career": [2, 1],
-					"family": [6, 3]
+					"friends": [
+						9,
+						7
+					],
+					"love": [
+						8,
+						4
+					],
+					"acads": [
+						0,
+						5
+					],
+					"career": [
+						2,
+						1
+					],
+					"family": [
+						6,
+						3
+					]
 				},
 				{
 					"content": "Start writing a paper that's due in 2 weeks",
-					"friends": [0, 2],
-					"love": [1, 3],
-					"acads": [8, 6],
-					"career": [9, 7],
-					"family": [5, 4]
+					"friends": [
+						0,
+						2
+					],
+					"love": [
+						1,
+						3
+					],
+					"acads": [
+						8,
+						6
+					],
+					"career": [
+						9,
+						7
+					],
+					"family": [
+						5,
+						4
+					]
 				}
 			]
 		},
@@ -320,20 +710,50 @@
 			"answers": [
 				{
 					"content": "Change the past",
-					"friends": [3, 2],
-					"love": [4, 9],
-					"acads": [5, 8],
-					"career": [0, 7],
-					"family": [1, 6]
+					"friends": [
+						3,
+						2
+					],
+					"love": [
+						4,
+						9
+					],
+					"acads": [
+						5,
+						8
+					],
+					"career": [
+						0,
+						7
+					],
+					"family": [
+						1,
+						6
+					]
 				},
 				{
 					"content": "See the future",
-					"friends": [1, 5],
-					"love": [4, 2],
-					"acads": [7, 6],
-					"career": [9, 8],
-					"family": [0, 3]
-				},
+					"friends": [
+						1,
+						5
+					],
+					"love": [
+						4,
+						2
+					],
+					"acads": [
+						7,
+						6
+					],
+					"career": [
+						9,
+						8
+					],
+					"family": [
+						0,
+						3
+					]
+				}
 			]
 		}
 	]
