@@ -1,49 +1,15 @@
-import { useState } from 'react'
-import useSound from 'use-sound'
-import whoosh from "./assets/whoosh.wav";
-import whooshReverse from "./assets/whoosh-reverse.wav";
-import { motion } from "motion/react"
-import './App.css'
+import { useState } from 'react';
+import { AnimatePresence, motion } from "motion/react";
+import './App.css';
+import Home from './components/Home';
 
 // TODO: might move the pages into separate components
-
-function Home({ goToNextPage }) {
-  const [playWhoosh] = useSound(whoosh);
-  const [playWhooshReverse] = useSound(whooshReverse);
-
-  return (
-    <main>
-      <audio loop autoPlay>
-        <source src="src/assets/bluestar.wav" type="audio/wav" />
-      </audio>
-      <img class="vant-logo" src="src/assets/LogoDark.svg" alt="" />
-      <img src="src/assets/Asset 37@72x 2.svg" alt="" className="cloud1" />
-      <img src="src/assets/Asset 33@72x 2.svg" alt="" className="cloud2" />
-      <img src="src/assets/Asset 34@72x 1.svg" alt="" className="cloud3" />
-      <img src="src/assets/Asset 36@72x 1.svg" alt="" className="cloud4" />
-      <img src="src/assets/Asset 33@72x 3.svg" alt="" className="cloud5" />
-      <section>
-        <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
-        <p>Are you up for this cosmic journey?</p>
-      </section>
-      <div id="homeGraphic">
-        <img class="pulsing-light" src="src/assets/s1@72x 1.svg" alt="" />
-      </div>
-      <div className="next-page" onClick={goToNextPage} onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
-        <img src="src/assets/Asset 33@72x 1.svg" alt="" className="cloud6" />
-        <img src="src/assets/Asset 35@72x 1.svg" alt="" className="cloud7" />
-        <img src="src/assets/Asset 37@72x 1.svg" alt="" className="cloud8" />
-        <button onClick={goToNextPage}>Let's go!</button>
-      </div>
-    </main>
-  )
-}
 
 function InfoForm({ goToNextPage }) {
   // This form does NOTHING, don't save any info
   // Consider using prebuilt components to save time
   return (
-    <main>
+    <>
       <motion.p
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -77,7 +43,7 @@ function InfoForm({ goToNextPage }) {
         </select>
         <button onClick={goToNextPage}>Begin</button>
       </motion.form>
-    </main>
+    </>
   );
 }
 
@@ -113,21 +79,14 @@ function App() {
   function goToNextPage() { setPage(currentPage + 1); }
   function goToBackPage() { setPage(currentPage - 1); }
   function resetPage() { setPage(0); }
-
-  if (currentPage == 0) {
-    return (
-      <Home goToNextPage={goToNextPage} />
-    );
-  } else if (currentPage == 1) {
-    return (
-      <InfoForm goToNextPage={goToNextPage} />
-    );
-  }
-  else {
-    return (
-      <Page currentPage={currentPage} goToNextPage={goToNextPage} goToBackPage={goToBackPage} resetPage={resetPage} updateAnswer={updateAnswer} />
-    );
-  }
+  return (
+    <main>
+      <AnimatePresence mode="wait">
+        {currentPage == 0 && <Home key="home" goToNextPage={goToNextPage} />}
+        {currentPage == 1 && <InfoForm key="form" goToNextPage={goToNextPage} />}
+      </AnimatePresence>
+    </main>
+  );
 }
 
 export default App
