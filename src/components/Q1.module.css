@@ -5,13 +5,13 @@ section.choices {
   gap: 24px;
 }
 
-section.frame {
+.frame {
   height: 100%;
   width: 100%;
   position: relative;
 }
 
-section.frame>div {
+.frame>div {
   height: 100%;
   width: 100%;
   position: absolute;

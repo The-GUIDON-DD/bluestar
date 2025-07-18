@@ -1,20 +1,23 @@
-import styles from "../Q1.module.css";
+import HoverRow from "../HoverRow";
+import HoverTransition from "../HoverTransition";
 
 export default function Q1() {
+  const items = [
+    {
+      before: "src/assets/sun choice.svg",
+      after: "src/assets/Property 1=Variant2.svg"
+    },
+    {
+      before: "src/assets/moon choice.svg",
+      after: "src/assets/Property 1=Variant2-1.svg"
+    },
+    {
+      before: "src/assets/star choice.svg",
+      after: "src/assets/Property 1=Variant2-2.svg"
+    },
+  ]
+
   return (
-    <section className={styles.choices}>
-      <section className={`${styles.frame} ${styles.sun}`}>
-        <div className={styles.light}></div>
-        <div className={styles.dark}></div>
-      </section>
-      <section className={`${styles.frame} ${styles.moon}`}>
-        <div className={styles.light}></div>
-        <div className={styles.dark}></div>
-      </section>
-      <section className={`${styles.frame} ${styles.star}`}>
-        <div className={styles.light}></div>
-        <div className={styles.dark}></div>
-      </section>
-    </section>
+    <HoverRow items={items} gap={0} itemHeight={420} itemWidth={350} />
   );
 }
