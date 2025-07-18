@@ -1,8 +1,8 @@
 import styles from "./Q3.module.css";
 import { useState } from "react";
 
-// TODO: reuse this component for Q7
-// TODO: handle hover with js instead
+// TODO: make into reusable component
+// TODO: handle clicks to select
 export default function Q3() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
