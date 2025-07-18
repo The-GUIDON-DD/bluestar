@@ -1,0 +1,65 @@
+section {
+  position: relative;
+  min-width: 586px;
+  max-width: 586px;
+  min-height: 586px;
+  max-height: 586px;
+}
+
+section div {
+  width: 100%;
+  height: 100%;
+}
+
+section div.frame {
+  z-index: 500;
+  position: absolute;
+  background: center / contain no-repeat url("src/assets/Asset 51@72x 1.svg");
+}
+
+section div.choices {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 0;
+}
+
+div.choicewrapper {
+  position: relative;
+}
+
+div.dark,
+div.content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+}
+
+div.content {
+  opacity: 0;
+  background-image: linear-gradient(to bottom, rgba(89, 106, 192, .3), #180f25);
+  transition: opacity 750ms;
+}
+
+div.hover {
+  z-index: 800;
+  position: absolute;
+  background: rgba(0, 0, 0, 0);
+}
+
+div.hover:hover>div.content {
+  opacity: 1;
+}
+
+div.overlay {
+  z-index: 200;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.14), #000419);
+  position: absolute;
+}
+
+img {
+  max-width: 80%;
+}

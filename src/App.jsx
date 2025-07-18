@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import './App.css';
 import Home from './components/Home';
 import InfoForm from './components/InfoForm';
-import Q2 from './components/questions/Q2';
+import Q3 from './components/questions/Q3';
 import data from "./data/data.json";
 
 // TODO: might move the pages into separate components
@@ -13,7 +13,7 @@ function Page({ currentPage, goToNextPage, goToBackPage, updateAnswer }) {
   return (
     <>
       <p>{data.questions[currentPage - 2].content}</p>
-      <Q2 />
+      <Q3 />
     </>
   );
 }
@@ -79,7 +79,7 @@ function Playground() {
 
   return (
     <main>
-      <Page currentPage={3} goToNextPage={goToNextPage} goToBackPage={goToBackPage} updateAnswer={updateAnswer} />
+      <Page currentPage={4} goToNextPage={goToNextPage} goToBackPage={goToBackPage} updateAnswer={updateAnswer} />
     </main>
   );
 }
