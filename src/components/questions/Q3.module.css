@@ -39,15 +39,16 @@ div.content {
 }
 
 div.content {
-  opacity: 0;
   background-image: linear-gradient(to bottom, rgba(89, 106, 192, .3), #180f25);
   transition: opacity 750ms;
 }
 
-div.hover {
-  z-index: 800;
-  position: absolute;
-  background: rgba(0, 0, 0, 0);
+div.visible {
+  opacity: 1;
+}
+
+div.invisible {
+  opacity: 0;
 }
 
 div.hover:hover>div.content {
