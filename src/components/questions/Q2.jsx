@@ -67,6 +67,9 @@ export default function Q2() {
             className={styles.swiper}
             pagination={{
               el: `section.${styles.swiperPagination}`,
+              bulletActiveClass: `${styles.paginationBulletActive}`,
+              bulletClass: `${styles.paginationBullet}`,
+              clickable: true
             }}
             modules={[Pagination]}
             onSwiper={(swiper) => { swiperRef.current = swiper; }}

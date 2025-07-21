@@ -89,7 +89,30 @@ div.arrowRight {
   border-left: var(--triangleSize) solid var(--triangleColor);
 }
 
-section.swiperPagination {}
+section.swiperPagination {
+  --bullet-size: 12px;
+  margin-top: 20px;
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+span.paginationBullet {
+  background-color: rgba(217, 217, 217, 0.25);
+}
+
+span.paginationBullet,
+span.paginationBulletActive {
+  display: inline-block;
+  height: var(--bullet-size);
+  width: var(--bullet-size);
+  border-radius: 50%;
+}
+
+span.paginationBulletActive {
+  background-color: #596AC0;
+}
 
 section.banner {
   height: 120px;
