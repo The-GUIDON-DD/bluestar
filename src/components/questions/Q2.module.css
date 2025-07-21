@@ -1,3 +1,10 @@
+section.container {
+  width: 90%;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+}
+
 article {
   width: 100%;
   height: 100%;
@@ -40,7 +47,10 @@ p.choice {
 }
 
 img {
-  max-width: 70%;
+  max-width: 60%;
+  height: 60%;
+  filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
+  -webkit-filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
 }
 
 .swiper {
@@ -63,8 +73,6 @@ section.ver {
   align-items: center;
 }
 
-div.swiperPagination {}
-
 div.arrowLeft {
   width: 0;
   height: 0;
@@ -79,4 +87,24 @@ div.arrowRight {
   border-top: var(--triangleSize) solid transparent;
   border-bottom: var(--triangleSize) solid transparent;
   border-left: var(--triangleSize) solid var(--triangleColor);
+}
+
+section.swiperPagination {}
+
+section.banner {
+  height: 120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #fde48a, #cea539);
+  clip-path: polygon(100% 0, 95% 50%, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+  margin-top: 20px;
+}
+
+section.banner p {
+  text-align: center;
+  max-width: 80%;
+  color: black;
+  font-size: 1.5em;
 }

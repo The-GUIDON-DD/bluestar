@@ -50,14 +50,11 @@ export default function Q2() {
   ];
 
   return (
-    <section>
+    <section className={styles.container}>
       <section className={styles.hor}>
         <div
-          class={styles.arrowLeft}
+          className={styles.arrowLeft}
           onClick={() => swiperRef.current.slidePrev()}
-          style={{
-            opacity: `${swiperRef.current.activeIndex > 0 ? 1 : 0}`
-          }}
         ></div>
         <section
           className={styles.bg}
@@ -69,7 +66,7 @@ export default function Q2() {
           <Swiper
             className={styles.swiper}
             pagination={{
-              el: `${styles.swiperPagination}`,
+              el: `section.${styles.swiperPagination}`,
             }}
             modules={[Pagination]}
             onSwiper={(swiper) => { swiperRef.current = swiper; }}
@@ -82,14 +79,14 @@ export default function Q2() {
           </Swiper>
         </section>
         <div
-          class={styles.arrowRight}
-          style={{
-            opacity: `${swiperRef.current.activeIndex < data.length - 1 ? 1 : 0}`
-          }}
+          className={styles.arrowRight}
           onClick={() => swiperRef.current.slideNext()}
         ></div>
       </section>
       <section className={styles.ver}>
+        <section className={styles.banner}>
+          <p>Prioritize your friend's party since his birthday is only once a year.</p>
+        </section>
         <section className={styles.swiperPagination}></section>
       </section>
     </section>
