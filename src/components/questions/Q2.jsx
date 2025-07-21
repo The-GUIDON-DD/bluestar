@@ -19,6 +19,8 @@ export default function Q2() {
   const swiperRef = useRef();
   const [bgStart, setBgStart] = useState("rgba(53,83,235,0.3)");
   const [bgEnd, setBgEnd] = useState("rgb(16,35,158)");
+  const [bannerText, setBannerText] = useState(data[0].text);
+  const [textVisible, setTextVisible] = useState(true);
 
   const frameBg = "center / contain no-repeat url('src/assets/carouselframe@72x 1.svg')";
 
@@ -88,7 +90,7 @@ export default function Q2() {
       </section>
       <section className={styles.ver}>
         <section className={styles.banner}>
-          <p>Prioritize your friend's party since his birthday is only once a year.</p>
+          <p className={`${!textVisible && styles.hide}`}>Prioritize your friend's party since his birthday is only once a year.</p>
         </section>
         <section className={styles.swiperPagination}></section>
       </section>

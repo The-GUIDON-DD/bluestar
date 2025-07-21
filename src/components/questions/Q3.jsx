@@ -1,11 +1,12 @@
 import styles from "./Q3.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // TODO: make into reusable component
 // TODO: handle clicks to select
 export default function Q3() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
+
   // i hate z index
   function isLeftRight(e) {
     const frame = e.target.getBoundingClientRect();
@@ -23,6 +24,7 @@ export default function Q3() {
     setLeftHover(false);
     setRightHover(false);
   }
+
   return (
     <section onMouseMove={isLeftRight} onMouseLeave={resetHover}>
       <div className={styles.frame}></div>
