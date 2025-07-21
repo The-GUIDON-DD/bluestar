@@ -64,9 +64,12 @@
 	"questions": [
 		{
 			"content": "Sun, Moon, or Star?",
+			"type": "hover-row",
 			"answers": [
 				{
 					"content": "Sun",
+					"before": "src/assets/sunDark.svg",
+					"after": "src/assets/sunLight.svg",
 					"friends": [
 						7,
 						9
@@ -90,6 +93,8 @@
 				},
 				{
 					"content": "Moon",
+					"before": "src/assets/moonDark.svg",
+					"after": "src/assets/moonLight.svg",
 					"friends": [
 						4,
 						8
@@ -113,6 +118,8 @@
 				},
 				{
 					"content": "Star",
+					"before": "src/assets/starDark.svg",
+					"after": "src/assets/starLight.svg",
 					"friends": [
 						0,
 						3
@@ -410,10 +417,13 @@
 			]
 		},
 		{
-			"content": "If you could keep one in your room, which pet would you choose?",
+			"content": "If you could keep one in your room, which pet would you chouse?",
+			"type": "hover-row",
 			"answers": [
 				{
 					"content": "Dog",
+					"before": "src/assets/dog.svg",
+					"after": "src/assets/dogLight.svg",
 					"friends": [
 						8,
 						9
@@ -437,6 +447,8 @@
 				},
 				{
 					"content": "Cat",
+					"before": "src/assets/cat.svg",
+					"after": "src/assets/catLight.svg",
 					"friends": [
 						4,
 						8
@@ -460,6 +472,8 @@
 				},
 				{
 					"content": "Snake",
+					"before": "src/assets/snake.svg",
+					"after": "src/assets/snakeLight.svg",
 					"friends": [
 						0,
 						1
@@ -483,6 +497,8 @@
 				},
 				{
 					"content": "Eagle",
+					"before": "src/assets/eagle.svg",
+					"after": "src/assets/eagleLight.svg",
 					"friends": [
 						3,
 						2
@@ -559,9 +575,12 @@
 		},
 		{
 			"content": "You're cramming a paper, what are you blasting on your earphones?",
+			"type": "hover-row",
 			"answers": [
 				{
 					"content": "\"Falling Behind\" by Laufey",
+					"before": "src/assets/laufey.svg",
+					"after": "src/assets/laufeylight.svg",
 					"friends": [
 						3,
 						7
@@ -585,6 +604,8 @@
 				},
 				{
 					"content": "\"Ribs\" by Lorde",
+					"before": "src/assets/lorde.svg",
+					"after": "src/assets/lordelight.svg",
 					"friends": [
 						8,
 						9
@@ -608,6 +629,8 @@
 				},
 				{
 					"content": "White or brown noise",
+					"before": "src/assets/brownnoise.svg",
+					"after": "src/assets/brownnoiselight.svg",
 					"friends": [
 						1,
 						2
