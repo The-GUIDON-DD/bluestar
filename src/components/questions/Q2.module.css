@@ -24,6 +24,7 @@ article {
 section.bg {
   background: center / contain no-repeat url("src/assets/carouselframe@72x 1.svg"), linear-gradient(to bottom, var(--bgStart), var(--bgEnd));
   box-sizing: border-box;
+  border-radius: 8px;
   max-width: 427px;
   min-width: 427px;
   max-height: 520px;
@@ -55,6 +56,14 @@ section.hor {
   --triangleSize: 20px;
   --triangleColor: #F1D576;
 }
+
+section.ver {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+}
+
+div.swiperPagination {}
 
 div.arrowLeft {
   width: 0;

@@ -3,7 +3,7 @@ import { Pagination } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css";
 import styles from "./Q2.module.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 function Card({ text, imageName }) {
   const assetPath = "src/assets";
@@ -16,7 +16,7 @@ function Card({ text, imageName }) {
 }
 
 export default function Q2() {
-  const swiper = useSwiper();
+  const swiperRef = useRef();
   const [bgStart, setBgStart] = useState("rgba(53,83,235,0.3)");
   const [bgEnd, setBgEnd] = useState("rgb(16,35,158)");
 
@@ -50,32 +50,48 @@ export default function Q2() {
   ];
 
   return (
-    <section className={styles.hor}>
-      <div
-        class={styles.arrowLeft}
-        onClick={() => swiper.slidePrev()}
-      ></div>
-      <section
-        className={styles.bg}
-        style={{
-          "--bgStart": bgStart,
-          "--bgEnd": bgEnd
-        }}
-      >
-        <Swiper
-          className={styles.swiper}
-          onSlideChange={(swiper) => {
-            setBgStart(data[swiper.activeIndex].bgStart);
-            setBgEnd(data[swiper.activeIndex].bgEnd);
+    <section>
+      <section className={styles.hor}>
+        <div
+          class={styles.arrowLeft}
+          onClick={() => swiperRef.current.slidePrev()}
+          style={{
+            opacity: `${swiperRef.current.activeIndex > 0 ? 1 : 0}`
+          }}
+        ></div>
+        <section
+          className={styles.bg}
+          style={{
+            "--bgStart": bgStart,
+            "--bgEnd": bgEnd
           }}
         >
-          {data.map((card) => (<SwiperSlide><Card text={card.text} imageName={card.imageName} /></SwiperSlide>))}
-        </Swiper>
+          <Swiper
+            className={styles.swiper}
+            pagination={{
+              el: `${styles.swiperPagination}`,
+            }}
+            modules={[Pagination]}
+            onSwiper={(swiper) => { swiperRef.current = swiper; }}
+            onSlideChange={(swiper) => {
+              setBgStart(data[swiper.activeIndex].bgStart);
+              setBgEnd(data[swiper.activeIndex].bgEnd);
+            }}
+          >
+            {data.map((card) => (<SwiperSlide><Card text={card.text} imageName={card.imageName} /></SwiperSlide>))}
+          </Swiper>
+        </section>
+        <div
+          class={styles.arrowRight}
+          style={{
+            opacity: `${swiperRef.current.activeIndex < data.length - 1 ? 1 : 0}`
+          }}
+          onClick={() => swiperRef.current.slideNext()}
+        ></div>
       </section>
-      <div
-        class={styles.arrowRight}
-        onClick={() => swiper.slideNext()}
-      ></div>
+      <section className={styles.ver}>
+        <section className={styles.swiperPagination}></section>
+      </section>
     </section>
   );
 }
