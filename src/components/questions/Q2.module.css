@@ -1,16 +1,34 @@
 article {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  border-radius: 65px;
+  gap: 0;
+}
+
+@property --bgStart {
+  syntax: '<color>';
+  initial-value: rgba(53, 83, 235, 0.3);
+  inherits: false;
+}
+
+@property --bgEnd {
+  syntax: '<color>';
+  initial-value: rgb(16, 35, 158);
+  inherits: false;
+}
+
+section.bg {
+  background: center / contain no-repeat url("src/assets/carouselframe@72x 1.svg"), linear-gradient(to bottom, var(--bgStart), var(--bgEnd));
   box-sizing: border-box;
   max-width: 427px;
   min-width: 427px;
   max-height: 520px;
   min-height: 520px;
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
-  background: center / contain no-repeat url("src/assets/carouselframe@72x 1.svg"), linear-gradient(to bottom, rgba(89, 106, 192, .30), rgb(8, 21, 64));
-  border-radius: 65px;
-  gap: 0;
+  transition: --bgStart 750ms, --bgEnd 750ms;
 }
 
 p.choice {
@@ -27,4 +45,29 @@ img {
 .swiper {
   width: 427px;
   height: 520px;
+}
+
+section.hor {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  --triangleSize: 20px;
+  --triangleColor: #F1D576;
+}
+
+div.arrowLeft {
+  width: 0;
+  height: 0;
+  border-top: var(--triangleSize) solid transparent;
+  border-bottom: var(--triangleSize) solid transparent;
+  border-right: var(--triangleSize) solid var(--triangleColor);
+}
+
+div.arrowRight {
+  width: 0;
+  height: 0;
+  border-top: var(--triangleSize) solid transparent;
+  border-bottom: var(--triangleSize) solid transparent;
+  border-left: var(--triangleSize) solid var(--triangleColor);
 }
