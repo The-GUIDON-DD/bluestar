@@ -7,6 +7,8 @@ export default function Q3() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
 
+  // cant use onhover because its not updating fast enough
+  // so we have to use a useEffect
   useEffect(() => {
     function isLeftRight(e) {
       const frame = document.getElementsByClassName(`${styles.frame}`)[0].getBoundingClientRect();
@@ -30,8 +32,18 @@ export default function Q3() {
     }
   }, []);
 
+  function clickIsLeftRight(e) {
+    const frame = e.target.getBoundingClientRect();
+    const x = e.clientX - frame.left;
+    if (x < (frame.width / 2)) {
+      console.log("Left clicked");
+    } else {
+      console.log("Right clicked");
+    }
+  }
+
   return (
-    <section>
+    <section onClick={clickIsLeftRight}>
       <div className={styles.frame}></div>
       <div className={styles.choices}>
         <div
@@ -45,7 +57,9 @@ export default function Q3() {
             <img src="src/assets/Asset 53@72x 1.svg" alt="" />
           </div>
         </div>
-        <div className={`${styles.heart} ${styles.choicewrapper}`}>
+        <div
+          className={`${styles.heart} ${styles.choicewrapper}`}
+        >
           <div className={styles.dark}>
             <div className={styles.overlay}></div>
             <img src="src/assets/Asset 52@72x 2-1.svg" alt="" />
