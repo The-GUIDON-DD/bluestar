@@ -5,12 +5,12 @@ import "swiper/css";
 import styles from "./Q2.module.css";
 import { useRef, useState } from "react";
 
-function Card({ text, imageName }) {
+function Card({ text, imageName, showText }) {
   const assetPath = "src/assets";
   return (
     <article>
       <img src={`${assetPath}/${imageName}`} alt="" />
-      <p className={styles.choice}>{text}</p>
+      {showText && <p className={styles.choice}>{text}</p>}
     </article>
   )
 }
@@ -24,6 +24,7 @@ export default function Carousel({ placement, data }) {
 
   const frameBg = "center / contain no-repeat url('src/assets/carouselframe@72x 1.svg')";
 
+  /*
   const data = [
     {
       text: "The Good",
@@ -50,6 +51,7 @@ export default function Carousel({ placement, data }) {
       bgEnd: "rgb(94, 14, 50)"
     }
   ];
+  */
 
   return (
     <section className={styles.container}>
@@ -80,7 +82,7 @@ export default function Carousel({ placement, data }) {
               setBgEnd(data[swiper.activeIndex].bgEnd);
             }}
           >
-            {data.map((card) => (<SwiperSlide><Card text={card.text} imageName={card.imageName} /></SwiperSlide>))}
+            {data.map((card) => (<SwiperSlide><Card text={card.text} imageName={card.imageName} showText={placement === "card"} /></SwiperSlide>))}
           </Swiper>
         </section>
         <div
@@ -89,9 +91,10 @@ export default function Carousel({ placement, data }) {
         ></div>
       </section>
       <section className={styles.ver}>
-        <section className={styles.banner}>
-          <p className={`${!textVisible && styles.hide}`}>Prioritize your friend's party since his birthday is only once a year.</p>
-        </section>
+        {placement === "banner" &&
+          (<section className={styles.banner}>
+            <p className={`${!textVisible && styles.hide}`}>Prioritize your friend's party since his birthday is only once a year.</p>
+          </section>)}
         <section className={styles.swiperPagination}></section>
       </section>
     </section>
