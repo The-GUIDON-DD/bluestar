@@ -5,6 +5,7 @@ import Home from './components/Home';
 import InfoForm from './components/InfoForm';
 import Q3 from './components/questions/Q3';
 import HoverRow from './components/HoverRow';
+import Results from './components/Results';
 import data from "./data/data.json";
 
 function Page({ currentPage, goToNextPage, updateAnswer }) {
@@ -12,7 +13,7 @@ function Page({ currentPage, goToNextPage, updateAnswer }) {
   return (
     <>
       <p>{data.questions[currentPage - 2].content}</p>
-      <Q3 />
+      <Results />
     </>
   );
 }
