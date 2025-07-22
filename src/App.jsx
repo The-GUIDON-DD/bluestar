@@ -13,7 +13,7 @@ function Page({ currentPage, goToNextPage, updateAnswer }) {
   return (
     <>
       <p>{data.questions[currentPage - 2].content}</p>
-      <Q3 />
+      <Results />
     </>
   );
 }
