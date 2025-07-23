@@ -1,9 +1,14 @@
+import { PageContext, PageDispatchContext } from "../PageContext";
+import data from "../data/data.json";
 import styles from "./Q3.module.css";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 export default function HoverFrame(leftBefore, leftAfter, rightBefore, rightAfter) {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
+
+  const dispatch = useContext(PageDispatchContext);
+  const pageData = useContext(PageContext);
 
   // cant use onhover because its not updating fast enough
   // so we have to use a useEffect
@@ -33,11 +38,14 @@ export default function HoverFrame(leftBefore, leftAfter, rightBefore, rightAfte
   function clickIsLeftRight(e) {
     const frame = e.target.getBoundingClientRect();
     const x = e.clientX - frame.left;
+    const choices = data.questions[pageData.currentPage].answers;
     if (x < (frame.width / 2)) {
-      console.log("Left clicked");
+      dispatch({ type: "add score", scores: choices[0] });
     } else {
-      console.log("Right clicked");
+      dispatch({ type: "add score", scores: choices[1] });
     }
+
+    dispatch({ type: "next page" });
   }
 
   return (
