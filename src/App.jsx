@@ -6,6 +6,7 @@ import InfoForm from './components/InfoForm';
 import PageDataProvider from './PageDataProvider';
 import Q3 from './components/questions/Q3';
 import HoverRow from './components/HoverRow';
+import HoverFrame from "./components/HoverFrame";
 import Results from './components/Results';
 import data from "./data/data.json";
 import { PageContext } from './PageContext';
@@ -24,10 +25,29 @@ function Page() {
     return <Results />
   }
 
+  let pageComponent = null;
+  switch (data.questions[currentPage - 2].type) {
+    case "hover-row": {
+      pageComponent = <HoverRow gap={25} itemHeight={257} itemWidth={382} />
+      break;
+    }
+    case "hover-frame": {
+      pageComponent = <HoverFrame />
+      break;
+    }
+    case "carousel": {
+      pageComponent = <Carousel />
+      break;
+    }
+    default: {
+      throw Error("Invalid page type.");
+    }
+  }
+
   return (
     <>
       <p>{data.questions[currentPage - 2].content}</p>
-      <Results />
+      {pageComponent}
     </>
   );
 }
@@ -40,6 +60,7 @@ function App() {
     <main>
       <PageDataProvider>
         <AnimatePresence mode="wait">
+          <Page />
         </AnimatePresence>
       </PageDataProvider>
     </main>
