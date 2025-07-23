@@ -6,10 +6,12 @@ img.vantLogo {
 }
 
 div.homeGraphic {
-  width: 300px;
   height: 300px;
-  object-fit: contain;
+  width: 300px;
   transition: transform 2s;
+  display: flex;
+  align-content: center;
+  justify-content: start;
 }
 
 section.intro {
