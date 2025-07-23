@@ -1,11 +1,11 @@
-import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css";
 import data from "../data/data.json";
 import styles from "./Q2.module.css";
 import { useContext, useRef, useState } from "react";
-import { PageContext, PageDispatchContext } from "../PageContext";
+import { usePageData, usePageDispatch } from "../PageContext";
 
 function Card({ text, imagePath, showText }) {
   return (
@@ -20,8 +20,8 @@ export default function Carousel() {
   const swiperRef = useRef();
   const [bgStart, setBgStart] = useState("rgba(53,83,235,0.3)");
   const [bgEnd, setBgEnd] = useState("rgb(16,35,158)");
-  const pageData = useContext(PageContext);
-  const dispatch = useContext(PageDispatchContext);
+  const pageData = usePageData();
+  const dispatch = usePageDispatch();
 
   const questionData = data.questions[pageData.current];
 

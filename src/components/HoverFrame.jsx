@@ -1,4 +1,4 @@
-import { PageContext, PageDispatchContext } from "../PageContext";
+import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
 import { useContext, useEffect, useState } from "react";
@@ -7,8 +7,8 @@ export default function HoverFrame() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
 
-  const dispatch = useContext(PageDispatchContext);
-  const pageData = useContext(PageContext);
+  const dispatch = usePageDispatch();
+  const pageData = usePageData();
 
   const questionData = data.questions[pageData.currentPage];
 

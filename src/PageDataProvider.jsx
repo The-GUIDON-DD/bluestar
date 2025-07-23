@@ -1,6 +1,5 @@
 import { useReducer } from "react";
-import { initialPageData, PageDispatchContext, pageReducer } from "./PageContext";
-import { PageContext } from "./PageContext";
+import { initialPageData, PageDispatchContext, PageContext, pageReducer } from "./PageContext";
 
 export default function PageDataProvider({ children }) {
   const [pageData, dispatch] = useReducer(pageReducer, initialPageData);

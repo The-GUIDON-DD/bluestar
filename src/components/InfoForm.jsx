@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import styles from "./InfoForm.module.css";
-import { PageDispatchContext } from "../PageContext";
+import { usePageDispatch } from "../PageContext";
 import { useContext } from "react";
 
 export default function InfoForm() {
   // This form does NOTHING, don't save any info
   // Consider using prebuilt components to save time
-  const dispatch = useContext(PageDispatchContext);
+  const dispatch = usePageDispatch();
   return (
     <>
       <motion.p

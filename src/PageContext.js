@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 
 export const initialPageData = {
   currentPage: 0,
@@ -33,7 +33,7 @@ export function pageReducer(state, action) {
         scores: newScores,
       };
     }
-    case "nextPage": {
+    case "next page": {
       return {
         currentPage: state.currentPage + 1,
         scores: state.scores,
@@ -45,3 +45,11 @@ export function pageReducer(state, action) {
 export const PageContext = createContext(null);
 
 export const PageDispatchContext = createContext(null);
+
+export function usePageData() {
+  return useContext(PageContext);
+}
+
+export function usePageDispatch() {
+  return useContext(PageDispatchContext);
+}

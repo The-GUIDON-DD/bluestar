@@ -4,15 +4,14 @@ import './App.css';
 import Home from './components/Home';
 import InfoForm from './components/InfoForm';
 import PageDataProvider from './PageDataProvider';
-import Q3 from './components/questions/Q3';
 import HoverRow from './components/HoverRow';
 import HoverFrame from "./components/HoverFrame";
 import Results from './components/Results';
 import data from "./data/data.json";
-import { PageContext } from './PageContext';
+import { usePageData } from './PageContext';
 
 function Page() {
-  const pageData = useContext(PageContext);
+  const pageData = usePageData();
   const currentPage = pageData.currentPage;
 
   if (currentPage == 0) {
@@ -28,7 +27,7 @@ function Page() {
   let pageComponent = null;
   switch (data.questions[currentPage - 2].type) {
     case "hover-row": {
-      pageComponent = <HoverRow gap={25} itemHeight={257} itemWidth={382} />
+      pageComponent = <HoverRow gap={15} itemHeight={350} itemWidth={382} />
       break;
     }
     case "hover-frame": {
@@ -59,9 +58,7 @@ function App() {
   return (
     <main>
       <PageDataProvider>
-        <AnimatePresence mode="wait">
-          <Page />
-        </AnimatePresence>
+        <Page />
       </PageDataProvider>
     </main>
   );

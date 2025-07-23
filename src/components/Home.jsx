@@ -4,13 +4,13 @@ import whooshReverse from "../assets/whoosh-reverse.wav";
 import { motion } from "motion/react";
 import styles from "./Home.module.css";
 import { useContext } from 'react';
-import { PageDispatchContext } from '../PageContext';
+import { usePageDispatch } from '../PageContext';
 
 export default function Home() {
   const [playWhoosh] = useSound(whoosh);
   const [playWhooshReverse] = useSound(whooshReverse);
 
-  const dispatch = useContext(PageDispatchContext);
+  const dispatch = usePageDispatch();
 
   return (
     <>
@@ -26,7 +26,7 @@ export default function Home() {
         <img className={styles.pulsingLight} src="src/assets/s1@72x 1.svg" alt="" />
       </div>
       <div className={styles.nextPage} onClick={() => dispatch({ type: "next page" })} onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
-        <button onClick={() => dispatch({ type: "next page" })}>Let's go!</button>
+        <button>Let's go!</button>
       </div>
     </>
   )
