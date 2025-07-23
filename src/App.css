@@ -3,7 +3,7 @@
 main {
   height: 100vh;
   width: 100%;
-  background: url("src/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
+  background: url("assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
   padding: 40px 25%;
   display: flex;
   flex-flow: column nowrap;

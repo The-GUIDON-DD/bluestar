@@ -29,7 +29,6 @@ article.card {
 }
 
 section.bg {
-  background: center / contain no-repeat url("src/assets/carouselframe@72x 1.svg"), linear-gradient(to bottom, var(--bgStart), var(--bgEnd));
   box-sizing: border-box;
   border-radius: 8px;
   transition: --bgStart 750ms, --bgEnd 750ms;

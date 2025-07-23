@@ -20,12 +20,13 @@ export default function InfoForm() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 2 }}
+        className={styles.form}
       >
-        <label htmlFor="name">Name:</label>
-        <input name="name" type="text" />
-        <label htmlFor="birthdate">Birthdate:</label>
-        <input name="name" type="date" />
-        <label htmlFor="zodiac">Zodiac:</label>
+        <label className={styles.label} htmlFor="name">Name:</label>
+        <input className={styles.input} name="name" type="text" />
+        <label className={styles.label} htmlFor="birthdate">Birthdate:</label>
+        <input className={styles.input} name="name" type="date" />
+        <label className={styles.label} htmlFor="zodiac">Zodiac:</label>
         <select name="zodiac" id="zodiac-select">
           <option value="aries">Aries</option>
           <option value="taurus">Taurus</option>
@@ -40,7 +41,7 @@ export default function InfoForm() {
           <option value="aquarius">Aquarius</option>
           <option value="pisces">Pisces</option>
         </select>
-        <button onClick={() => dispatch({ type: "next page" })}>Begin</button>
+        <button className={styles.button} onClick={() => dispatch({ type: "next page" })}>Begin</button>
       </motion.form>
     </>
   );

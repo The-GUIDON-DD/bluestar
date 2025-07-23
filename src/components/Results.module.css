@@ -32,7 +32,7 @@ div.cardSide {
 article.card {
   position: relative;
   transition: all 750ms;
-  background: center / contain no-repeat url("src/assets/outcomebg.svg");
+  background: center / contain no-repeat url("/assets/outcomebg.svg");
 }
 
 div.cardSide {

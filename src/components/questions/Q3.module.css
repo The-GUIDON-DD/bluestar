@@ -14,7 +14,7 @@ section.hoverFrame div {
 section.hoverFrame div.frame {
   z-index: 500;
   position: absolute;
-  background: center / contain no-repeat url("src/assets/Asset 51@72x 1.svg");
+  background: center / contain no-repeat url("/assets/Asset 51@72x 1.svg");
 }
 
 div.borderWrapper {
