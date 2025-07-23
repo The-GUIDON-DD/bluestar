@@ -1,6 +1,6 @@
 import { PageContext, PageDispatchContext } from "../PageContext";
 import data from "../data/data.json";
-import styles from "./Q3.module.css";
+import styles from "./questions/Q3.module.css";
 import { useContext, useEffect, useState } from "react";
 
 export default function HoverFrame() {
@@ -57,7 +57,7 @@ export default function HoverFrame() {
   }
 
   return (
-    <section onClick={clickIsLeftRight}>
+    <section className={styles.hoverFrame} onClick={clickIsLeftRight}>
       <div className={styles.frame}></div>
       <div className={styles.choices}>
         <div

@@ -1,4 +1,4 @@
-section {
+section.hoverFrame {
   position: relative;
   min-width: 586px;
   max-width: 586px;
@@ -6,18 +6,18 @@ section {
   max-height: 586px;
 }
 
-section div {
+section.hoverFrame div {
   width: 100%;
   height: 100%;
 }
 
-section div.frame {
+section.hoverFrame div.frame {
   z-index: 500;
   position: absolute;
   background: center / contain no-repeat url("src/assets/Asset 51@72x 1.svg");
 }
 
-section div.choices {
+section.hoverFrame div.choices {
   position: absolute;
   left: 0;
   top: 0;

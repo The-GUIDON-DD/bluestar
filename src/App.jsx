@@ -97,4 +97,4 @@ function Playground() {
   );
 }
 
-export default Playground
+export default App
