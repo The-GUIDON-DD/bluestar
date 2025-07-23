@@ -3,12 +3,20 @@ import data from "../data/data.json";
 import styles from "./Q3.module.css";
 import { useContext, useEffect, useState } from "react";
 
-export default function HoverFrame(leftBefore, leftAfter, rightBefore, rightAfter) {
+export default function HoverFrame() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
 
   const dispatch = useContext(PageDispatchContext);
   const pageData = useContext(PageContext);
+
+  const questionData = data.questions[pageData.currentPage];
+
+  const includeText = questionData.includeText;
+  const leftBefore = questionData.answers[0].before;
+  const leftAfter = questionData.answers[0].after;
+  const rightBefore = questionData.answers[1].before;
+  const rightAfter = questionData.answers[1].after;
 
   // cant use onhover because its not updating fast enough
   // so we have to use a useEffect
