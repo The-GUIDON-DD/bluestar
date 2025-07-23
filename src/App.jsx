@@ -6,6 +6,7 @@ import InfoForm from './components/InfoForm';
 import PageDataProvider from './PageDataProvider';
 import HoverRow from './components/HoverRow';
 import HoverFrame from "./components/HoverFrame";
+import Carousel from './components/Carousel';
 import Results from './components/Results';
 import data from "./data/data.json";
 import { usePageData } from './PageContext';

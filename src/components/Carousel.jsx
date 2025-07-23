@@ -3,7 +3,7 @@ import { Pagination } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css";
 import data from "../data/data.json";
-import styles from "./Q2.module.css";
+import styles from "./questions/Q2.module.css";
 import { useContext, useRef, useState } from "react";
 import { usePageData, usePageDispatch } from "../PageContext";
 
@@ -23,7 +23,7 @@ export default function Carousel() {
   const pageData = usePageData();
   const dispatch = usePageDispatch();
 
-  const questionData = data.questions[pageData.current];
+  const questionData = data.questions[pageData.currentPage - 2];
 
   const frameBg = `center / contain no-repeat url(${questionData.frame})`;
 
@@ -65,7 +65,7 @@ export default function Carousel() {
               setBgEnd(questionData.answers[swiper.activeIndex].bgEnd);
             }}
           >
-            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imageName={card.imageName} showText={questionData.placement === "card"} /></SwiperSlide>))}
+            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} /></SwiperSlide>))}
           </Swiper>
         </section>
         <div
@@ -74,7 +74,7 @@ export default function Carousel() {
         ></div>
       </section>
       <section className={styles.ver}>
-        {questionData.placement === "banner" &&
+        {questionData.textPlacement === "banner" &&
           (<section className={styles.banner}>
             <p>{questionData.answers[swiperRef.current.activeIndex].content}</p>
           </section>)}

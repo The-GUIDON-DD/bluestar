@@ -10,10 +10,8 @@ export default function HoverTransition({ before, after, ix }) {
   const dispatch = usePageDispatch();
   const pageData = usePageData();
 
-  const items = data.questions[pageData.currentPage - 2].answers;
-
   function selectChoice(i) {
-    dispatch({ type: "add score", scores: data.questions[pageData.currentPage].answers[i] });
+    dispatch({ type: "add score", scores: data.questions[pageData.currentPage - 2].answers[i] });
     dispatch({ type: "next page" });
   }
 
