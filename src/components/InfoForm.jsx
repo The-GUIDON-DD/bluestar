@@ -1,9 +1,12 @@
 import { motion } from "motion/react";
 import styles from "./InfoForm.module.css";
+import { PageDispatchContext } from "../PageContext";
+import { useContext } from "react";
 
-export default function InfoForm({ goToNextPage }) {
+export default function InfoForm() {
   // This form does NOTHING, don't save any info
   // Consider using prebuilt components to save time
+  const dispatch = useContext(PageDispatchContext);
   return (
     <>
       <motion.p
@@ -37,7 +40,7 @@ export default function InfoForm({ goToNextPage }) {
           <option value="aquarius">Aquarius</option>
           <option value="pisces">Pisces</option>
         </select>
-        <button onClick={goToNextPage}>Begin</button>
+        <button onClick={() => dispatch({ type: "next page" })}>Begin</button>
       </motion.form>
     </>
   );

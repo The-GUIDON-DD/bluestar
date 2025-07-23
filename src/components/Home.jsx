@@ -3,10 +3,14 @@ import whoosh from "../assets/whoosh.wav";
 import whooshReverse from "../assets/whoosh-reverse.wav";
 import { motion } from "motion/react";
 import styles from "./Home.module.css";
+import { useContext } from 'react';
+import { PageDispatchContext } from '../PageContext';
 
-export default function Home({ goToNextPage }) {
+export default function Home() {
   const [playWhoosh] = useSound(whoosh);
   const [playWhooshReverse] = useSound(whooshReverse);
+
+  const dispatch = useContext(PageDispatchContext);
 
   return (
     <>
@@ -82,7 +86,7 @@ export default function Home({ goToNextPage }) {
           src="src/assets/Asset 37@72x 1.svg"
           alt=""
           className={styles.cloud8} />
-        <button onClick={goToNextPage}>Let's go!</button>
+        <button onClick={() => dispatch({ type: "next page" })}>Let's go!</button>
       </div>
     </>
   )

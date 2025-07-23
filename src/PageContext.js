@@ -1,0 +1,47 @@
+import { createContext } from "react";
+
+export const initialPageData = {
+  currentPage: 0,
+  scores: {
+    friends: [0, 0],
+    love: [0, 0],
+    acads: [0, 0],
+    career: [0, 0],
+    family: [0, 0],
+  },
+};
+
+export function pageReducer(state, action) {
+  const categories = ["friends", "love", "acads", "career", "family"];
+  switch (action.type) {
+    case "add score": {
+      const newScores = {
+        friends: [0, 0],
+        love: [0, 0],
+        acads: [0, 0],
+        career: [0, 0],
+        family: [0, 0],
+      };
+      for (const category of categories) {
+        [0, 1].forEach((i) => {
+          newScores[category][i] =
+            state.scores[category][i] + action.scores[category][i];
+        });
+      }
+      return {
+        currentPage: state.currentPage,
+        scores: newScores,
+      };
+    }
+    case "nextPage": {
+      return {
+        currentPage: state.currentPage + 1,
+        scores: state.scores,
+      };
+    }
+  }
+}
+
+export const PageContext = createContext(null);
+
+export const PageDispatchContext = createContext(null);
