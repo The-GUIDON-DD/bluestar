@@ -7,25 +7,34 @@ import styles from "./questions/Q2.module.css";
 import { useContext, useRef, useState } from "react";
 import { usePageData, usePageDispatch } from "../PageContext";
 
-function Card({ text, imagePath, showText }) {
+function Card({ text, imagePath, showText, maxWidth }) {
+  const pageData = usePageData();
   return (
-    <article>
-      <img src={`${imagePath}`} alt="" />
+    <article
+      className={styles.card}
+    >
+      <img src={`${imagePath}`} style={{ maxWidth: maxWidth }} alt="" />
       {showText && <p className={styles.choice}>{text}</p>}
     </article>
   )
 }
 
 export default function Carousel() {
-  const swiperRef = useRef();
-  const [bgStart, setBgStart] = useState("rgba(53,83,235,0.3)");
-  const [bgEnd, setBgEnd] = useState("rgb(16,35,158)");
   const pageData = usePageData();
   const dispatch = usePageDispatch();
-
   const questionData = data.questions[pageData.currentPage - 2];
 
-  const frameBg = `center / contain no-repeat url(${questionData.frame})`;
+  const currentQ = pageData.currentPage - 2;
+
+  const swiperRef = useRef();
+  const [bgStart, setBgStart] = useState(questionData.answers[0].bgStart);
+  const [bgEnd, setBgEnd] = useState(questionData.answers[0].bgEnd);
+  const [currentText, setCurrentText] = useState(questionData.answers[0].content);
+
+
+  const frameBg = `center / 100% 100% no-repeat url(${questionData.frame})`;
+  const cardHeight = questionData.cardHeight;
+  const cardWidth = questionData.cardWidth;
 
   function selectChoice(i) {
 
@@ -47,7 +56,9 @@ export default function Carousel() {
           style={{
             background: `${frameBg}, linear-gradient(to bottom, var(--bgStart), var(--bgEnd))`,
             "--bgStart": bgStart,
-            "--bgEnd": bgEnd
+            "--bgEnd": bgEnd,
+            height: cardHeight,
+            width: cardWidth,
           }}
         >
           <Swiper
@@ -63,9 +74,10 @@ export default function Carousel() {
             onSlideChange={(swiper) => {
               setBgStart(questionData.answers[swiper.activeIndex].bgStart);
               setBgEnd(questionData.answers[swiper.activeIndex].bgEnd);
+              setCurrentText(questionData.answers[swiper.activeIndex].content);
             }}
           >
-            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} /></SwiperSlide>))}
+            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "25%" : "60%"} /></SwiperSlide>))}
           </Swiper>
         </section>
         <div
@@ -76,7 +88,7 @@ export default function Carousel() {
       <section className={styles.ver}>
         {questionData.textPlacement === "banner" &&
           (<section className={styles.banner}>
-            <p>{questionData.answers[swiperRef.current.activeIndex].content}</p>
+            <p>{currentText}</p>
           </section>)}
         <section className={styles.swiperPagination}></section>
         <button onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>

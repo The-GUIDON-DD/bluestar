@@ -147,6 +147,8 @@
 			"content": "How would you want to be remembered?",
 			"type": "carousel",
 			"textPlacement": "card",
+			"cardHeight": 520,
+			"cardWidth": 427,
 			"frame": "src/assets/q2_carouselframe.svg",
 			"answers": [
 				{
@@ -317,6 +319,8 @@
 			"type": "carousel",
 			"frame": "src/assets/q4_carouselframe.svg",
 			"textPlacement": "banner",
+			"cardHeight": 440,
+			"cardWidth": 315,
 			"answers": [
 				{
 					"content": "Prioritize your friend's party since his birthday is only once a year.",
@@ -428,6 +432,8 @@
 			"content": "You get lost on campus, what would you do?",
 			"type": "carousel",
 			"frame": "src/assets/q5_carouselframe.svg",
+			"cardHeight": 285,
+			"cardWidth": 391,
 			"textPlacement": "banner",
 			"answers": [
 				{
@@ -782,6 +788,7 @@
 		},
 		{
 			"content": "You have a three-hour vacant, how will you spend your time?",
+			"type": "hover-row",
 			"answers": [
 				{
 					"content": "Go back home and sleep",

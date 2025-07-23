@@ -21,7 +21,7 @@ function Page() {
   if (currentPage == 1) {
     return <InfoForm key="from" />
   }
-  if (currentPage == data.length) {
+  if (currentPage >= data.questions.length) {
     return <Results />
   }
 

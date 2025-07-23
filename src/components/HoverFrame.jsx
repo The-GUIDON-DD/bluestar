@@ -10,7 +10,7 @@ export default function HoverFrame() {
   const dispatch = usePageDispatch();
   const pageData = usePageData();
 
-  const questionData = data.questions[pageData.currentPage];
+  const questionData = data.questions[pageData.currentPage - 2];
 
   const includeText = questionData.includeText;
   const leftBefore = questionData.answers[0].before;
@@ -46,7 +46,7 @@ export default function HoverFrame() {
   function clickIsLeftRight(e) {
     const frame = e.target.getBoundingClientRect();
     const x = e.clientX - frame.left;
-    const choices = data.questions[pageData.currentPage].answers;
+    const choices = questionData.answers;
     if (x < (frame.width / 2)) {
       dispatch({ type: "add score", scores: choices[0] });
     } else {
@@ -59,12 +59,14 @@ export default function HoverFrame() {
   return (
     <section className={styles.hoverFrame} onClick={clickIsLeftRight}>
       <div className={styles.frame}></div>
+      <div className={styles.borderWrapper}>
+        <div className={styles.middleBorder}></div>
+      </div>
       <div className={styles.choices}>
         <div
           className={`${styles.mind} ${styles.choicewrapper}`}
         >
           <div className={styles.dark}>
-            <div className={styles.overlay}></div>
             <img src={leftBefore} alt="" />
           </div>
           <div className={`${isLeftHover ? styles.visible : styles.invisible} ${styles.content}`}>
@@ -73,7 +75,6 @@ export default function HoverFrame() {
         </div>
         <div className={`${styles.heart} ${styles.choicewrapper}`}>
           <div className={styles.dark}>
-            <div className={styles.overlay}></div>
             <img src={rightBefore} alt="" />
           </div>
           <div className={`${isRightHover ? styles.visible : styles.invisible} ${styles.content}`}>
