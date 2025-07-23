@@ -1,9 +1,9 @@
-form * {
+.form * {
   display: block;
 }
 
-form {
-  background: center / contain no-repeat url("src/assets/formcontainer@72x 1.svg");
+.form {
+  background: center / contain no-repeat url("/assets/formcontainer@72x 1.svg");
   min-width: 565px;
   min-height: 641px;
   display: flex;
@@ -13,8 +13,8 @@ form {
   gap: 12px;
 }
 
-input,
-select {
+.input,
+.select {
   width: 40%;
   padding: 4px 0;
   border-radius: 15px;
@@ -22,10 +22,10 @@ select {
   background-color: rgb(0, 255, 255, 0.16);
 }
 
-label {
+.label {
   text-shadow: -1px 0 9px #00FFFF;
 }
 
-button {
+.button {
   margin-top: 16px;
 }
