@@ -68,7 +68,7 @@
 			"answers": [
 				{
 					"content": "Sun",
-					"before": "src/assets/sunDark.svg",
+					"before": "src/assets/sun.svg",
 					"after": "src/assets/sunLight.svg",
 					"friends": [
 						7,
@@ -93,7 +93,7 @@
 				},
 				{
 					"content": "Moon",
-					"before": "src/assets/moonDark.svg",
+					"before": "src/assets/moon.svg",
 					"after": "src/assets/moonLight.svg",
 					"friends": [
 						4,
@@ -118,7 +118,7 @@
 				},
 				{
 					"content": "Star",
-					"before": "src/assets/starDark.svg",
+					"before": "src/assets/star.svg",
 					"after": "src/assets/starLight.svg",
 					"friends": [
 						0,
@@ -145,6 +145,9 @@
 		},
 		{
 			"content": "How would you want to be remembered?",
+			"type": "carousel",
+			"textPlacement": "card",
+			"frame": "",
 			"answers": [
 				{
 					"content": "The Good",
@@ -219,9 +222,13 @@
 		},
 		{
 			"content": "Do you follow your mind or your heart?",
+			"type": "hover-frame",
+			"includeText": false,
 			"answers": [
 				{
 					"content": "Mind",
+					"before": "src/assets/mind.svg",
+					"after": "src/assets/mindLight.svg",
 					"friends": [
 						1,
 						2
@@ -245,6 +252,8 @@
 				},
 				{
 					"content": "Heart",
+					"before": "src/assets/heart.svg",
+					"after": "src/assets/heartLight.svg",
 					"friends": [
 						5,
 						7
@@ -270,6 +279,9 @@
 		},
 		{
 			"content": "It's your ka-barkada's birthday, but his party coincides with your extended family's dinner. What would you do?",
+			"type": "carousel",
+			"frame": "",
+			"textPlacement": "banner",
 			"answers": [
 				{
 					"content": "Prioritize your friend's party since his birthday is only once a year.",
@@ -321,6 +333,8 @@
 		},
 		{
 			"content": "You get lost on campus, what would you do?",
+			"type": "carousel",
+			"textPlacement": "banner",
 			"answers": [
 				{
 					"content": "Ask for assistance from the guards",
@@ -524,9 +538,13 @@
 		},
 		{
 			"content": "Is life free-willed or predestined?",
+			"type": "hover-frame",
+			"includeText": true,
 			"answers": [
 				{
 					"content": "Free-willed",
+					"before": "src/assets/compass.svg",
+					"after": "src/assets/compassLight.svg",
 					"friends": [
 						7,
 						5
@@ -550,6 +568,8 @@
 				},
 				{
 					"content": "Predestined",
+					"before": "src/assets/pin.svg",
+					"after": "src/assets/pinLight.svg",
 					"friends": [
 						2,
 						9
@@ -580,7 +600,7 @@
 				{
 					"content": "\"Falling Behind\" by Laufey",
 					"before": "src/assets/laufey.svg",
-					"after": "src/assets/laufeylight.svg",
+					"after": "src/assets/laufeyLight.svg",
 					"friends": [
 						3,
 						7
@@ -605,7 +625,7 @@
 				{
 					"content": "\"Ribs\" by Lorde",
 					"before": "src/assets/lorde.svg",
-					"after": "src/assets/lordelight.svg",
+					"after": "src/assets/lordeLight.svg",
 					"friends": [
 						8,
 						9
@@ -630,7 +650,7 @@
 				{
 					"content": "White or brown noise",
 					"before": "src/assets/brownnoise.svg",
-					"after": "src/assets/brownnoiselight.svg",
+					"after": "src/assets/brownnoiseLight.svg",
 					"friends": [
 						1,
 						2
@@ -659,6 +679,8 @@
 			"answers": [
 				{
 					"content": "Go back home and sleep",
+					"before": "src/assets/crescent.svg",
+					"after": "src/assets/crescentLight.svg",
 					"friends": [
 						3,
 						8
@@ -682,6 +704,8 @@
 				},
 				{
 					"content": "Text your friends and hangout",
+					"before": "src/assets/chat.svg",
+					"after": "src/assets/chatLight.svg",
 					"friends": [
 						9,
 						7
@@ -705,6 +729,8 @@
 				},
 				{
 					"content": "Start writing a paper that's due in 2 weeks",
+					"before": "src/assets/books.svg",
+					"after": "src/assets/booksLight.svg",
 					"friends": [
 						0,
 						2
@@ -730,9 +756,13 @@
 		},
 		{
 			"content": "Change the past or see the future?",
+			"type": "hover-frame",
+			"includeText": false,
 			"answers": [
 				{
 					"content": "Change the past",
+					"before": "src/assets/play.svg",
+					"after": "src/assets/playLight.svg",
 					"friends": [
 						3,
 						2
@@ -756,6 +786,8 @@
 				},
 				{
 					"content": "See the future",
+					"before": "src/assets/eye.svg",
+					"after": "src/assets/eyeLight.svg",
 					"friends": [
 						1,
 						5
