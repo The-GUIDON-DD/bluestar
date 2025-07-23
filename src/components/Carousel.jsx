@@ -77,7 +77,7 @@ export default function Carousel() {
               setCurrentText(questionData.answers[swiper.activeIndex].content);
             }}
           >
-            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "25%" : "60%"} /></SwiperSlide>))}
+            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "45%" : "60%"} /></SwiperSlide>))}
           </Swiper>
         </section>
         <div

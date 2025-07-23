@@ -432,8 +432,8 @@
 			"content": "You get lost on campus, what would you do?",
 			"type": "carousel",
 			"frame": "src/assets/q5_carouselframe.svg",
-			"cardHeight": 285,
-			"cardWidth": 391,
+			"cardHeight": 391,
+			"cardWidth": 285,
 			"textPlacement": "banner",
 			"answers": [
 				{
