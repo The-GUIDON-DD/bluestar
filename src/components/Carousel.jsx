@@ -2,8 +2,10 @@ import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css";
+import data from "../data/data.json";
 import styles from "./Q2.module.css";
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { PageContext, PageDispatchContext } from "../PageContext";
 
 function Card({ text, imageName, showText }) {
   const assetPath = "src/assets";
@@ -15,14 +17,26 @@ function Card({ text, imageName, showText }) {
   )
 }
 
-export default function Carousel({ placement, data }) {
+export default function Carousel() {
   const swiperRef = useRef();
   const [bgStart, setBgStart] = useState("rgba(53,83,235,0.3)");
   const [bgEnd, setBgEnd] = useState("rgb(16,35,158)");
   const [bannerText, setBannerText] = useState(data[0].text);
   const [textVisible, setTextVisible] = useState(true);
+  const pageData = useContext(PageContext);
+  const dispatch = useContext(PageDispatchContext);
 
-  const frameBg = "center / contain no-repeat url('src/assets/carouselframe@72x 1.svg')";
+  const questionData = data.questions[pageData.current];
+
+  const frameBg = `center / contain no-repeat url(${questionData.frame})`;
+
+  function selectChoice(i) {
+
+    const choice = questionData.answers[i];
+
+    dispatch({ type: "add score", scores: choice });
+    dispatch({ type: "next page" });
+  }
 
   /*
   const data = [
@@ -82,7 +96,7 @@ export default function Carousel({ placement, data }) {
               setBgEnd(data[swiper.activeIndex].bgEnd);
             }}
           >
-            {data.map((card) => (<SwiperSlide><Card text={card.text} imageName={card.imageName} showText={placement === "card"} /></SwiperSlide>))}
+            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imageName={card.imageName} showText={questionData.placement === "card"} /></SwiperSlide>))}
           </Swiper>
         </section>
         <div
@@ -91,11 +105,12 @@ export default function Carousel({ placement, data }) {
         ></div>
       </section>
       <section className={styles.ver}>
-        {placement === "banner" &&
+        {questionData.placement === "banner" &&
           (<section className={styles.banner}>
-            <p className={`${!textVisible && styles.hide}`}>Prioritize your friend's party since his birthday is only once a year.</p>
+            <p className={`${!textVisible && styles.hide}`}>${questionData.answers[swiperRef.current.activeIndex].content}</p>
           </section>)}
         <section className={styles.swiperPagination}></section>
+        <button onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
       </section>
     </section>
   );
