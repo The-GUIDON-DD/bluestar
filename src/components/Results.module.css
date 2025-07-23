@@ -1,3 +1,7 @@
+h1.results {
+  margin: 0;
+}
+
 section.results {
   display: flex;
   flex-flow: column nowrap;
@@ -9,7 +13,7 @@ section.results {
 div.cardWrapper {
   position: absolute;
   opacity: 0.9;
-  transition: transform 750ms;
+  transition: transform 750ms, opacity 500ms, left 500ms;
 }
 
 div.container {
@@ -20,15 +24,15 @@ div.container {
 
 article.card,
 div.cardSide {
-  width: 300px;
-  height: 350px;
+  width: 259px;
+  height: 349px;
   opacity: 1;
 }
 
 article.card {
   position: relative;
   transition: all 750ms;
-  transform-origin: bottom center;
+  background: center / contain no-repeat url("src/assets/outcomebg.svg");
 }
 
 div.cardSide {
@@ -39,23 +43,24 @@ div.cardSide {
 }
 
 .back {
+  transition: opacity 750ms;
   transform: rotateY(180deg);
 }
 
 .card>.cardFront {
-  background-color: purple;
   opacity: 1;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: opacity 500ms;
   transform: z-index 500ms;
 }
 
 .card>.cardBack {
-  background-color: blue;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: opacity 500ms;
   transform: rotateY(180deg);
   z-index: 0;
 }
@@ -64,9 +69,31 @@ div.cardSide {
   z-index: 500;
 }
 
+.default .cardBack {
+  opacity: 0;
+}
+
+.cardBack p {
+  max-width: 70%;
+  font-size: 20px;
+}
+
 .selected {
   transform: rotateY(180deg);
   opacity: 1;
+  left: -25px;
+}
+
+.default {
+  left: 25px;
+}
+
+.selected .cardBack {
+  opacity: 1;
+}
+
+.selected .cardFront {
+  opacity: 0;
 }
 
 .unselected {

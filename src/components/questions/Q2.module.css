@@ -43,7 +43,7 @@ p.choice {
 }
 
 section.container img {
-  max-width: 30%;
+  max-width: 60%;
   height: 60%;
   filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
   -webkit-filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
