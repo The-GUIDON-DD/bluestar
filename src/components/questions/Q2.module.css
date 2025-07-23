@@ -1,0 +1,137 @@
+section.container {
+  width: 90%;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+}
+
+article.card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  border-radius: 65px;
+  gap: 0;
+}
+
+@property --bgStart {
+  syntax: '<color>';
+  initial-value: rgba(53, 83, 235, 0.3);
+  inherits: false;
+}
+
+@property --bgEnd {
+  syntax: '<color>';
+  initial-value: rgb(16, 35, 158);
+  inherits: false;
+}
+
+section.bg {
+  background: center / contain no-repeat url("src/assets/carouselframe@72x 1.svg"), linear-gradient(to bottom, var(--bgStart), var(--bgEnd));
+  box-sizing: border-box;
+  border-radius: 8px;
+  transition: --bgStart 750ms, --bgEnd 750ms;
+}
+
+p.choice {
+  text-align: center;
+  font-size: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+section.container img {
+  max-width: 60%;
+  height: 60%;
+  filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
+  -webkit-filter: drop-shadow(0 13px 27px rgba(0, 0, 0, 0.75));
+}
+
+.swiper {
+  min-width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+section.hor {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  --triangleSize: 20px;
+  --triangleColor: #F1D576;
+}
+
+section.ver {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+}
+
+div.arrowLeft {
+  width: 0;
+  height: 0;
+  border-top: var(--triangleSize) solid transparent;
+  border-bottom: var(--triangleSize) solid transparent;
+  border-right: var(--triangleSize) solid var(--triangleColor);
+}
+
+div.arrowRight {
+  width: 0;
+  height: 0;
+  border-top: var(--triangleSize) solid transparent;
+  border-bottom: var(--triangleSize) solid transparent;
+  border-left: var(--triangleSize) solid var(--triangleColor);
+}
+
+section.swiperPagination {
+  --bullet-size: 12px;
+  margin-top: 20px;
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+span.paginationBullet {
+  background-color: rgba(217, 217, 217, 0.25);
+}
+
+span.paginationBullet,
+span.paginationBulletActive {
+  display: inline-block;
+  height: var(--bullet-size);
+  width: var(--bullet-size);
+  border-radius: 50%;
+}
+
+span.paginationBulletActive {
+  background-color: #596AC0;
+}
+
+section.banner {
+  height: 120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #fde48a, #cea539);
+  clip-path: polygon(100% 0, 95% 50%, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+  margin-top: 20px;
+}
+
+section.banner p {
+  text-align: center;
+  max-width: 80%;
+  color: black;
+  font-size: 1.5em;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+section.banner p.hide {
+  opacity: 0 !important;
+}

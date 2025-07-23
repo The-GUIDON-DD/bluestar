@@ -1,0 +1,117 @@
+img.vantLogo {
+  width: 176px;
+  height: auto;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+div.homeGraphic {
+  height: 300px;
+  width: 300px;
+  transition: transform 2s;
+  display: flex;
+  align-content: center;
+  justify-content: start;
+}
+
+section.intro {
+  height: auto;
+  margin: 0;
+}
+
+img.pulsingLight {
+  object-fit: contain;
+  height: auto;
+  animation: 4s ease-in-out 3s infinite alternate pulsing;
+  transition: transform 500px;
+}
+
+div.homeGraphic:hover {
+  transform: scale(1.25);
+}
+
+div.nextPage {
+  position: relative;
+  height: 40px;
+  width: 150px;
+}
+
+div.nextPage>button {
+  height: 100%;
+  width: 100%;
+}
+
+img.cloud4 {
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  bottom: 12px;
+  transition: right 2s;
+  animation: 3s ease-in-out 2s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
+}
+
+img.cloud5 {
+  position: absolute;
+  z-index: 100;
+  right: 0;
+  bottom: 12px;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+  mix-blend-mode: plus-lighter;
+}
+
+img.cloud6 {
+  position: absolute;
+  z-index: 100;
+  left: -280px;
+  bottom: -60px;
+  transition: left 2s;
+  mix-blend-mode: plus-lighter;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+}
+
+img.cloud7 {
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  bottom: 8px;
+  transition: left 2s;
+  mix-blend-mode: plus-lighter;
+  animation: 3s ease-in-out 5s infinite alternate bob;
+}
+
+img.cloud8 {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  mix-blend-mode: plus-lighter;
+  bottom: -160px;
+}
+
+div.nextPage:hover>img.cloud6 {
+  left: -340px;
+}
+
+div.nextPage:hover>img.cloud7 {
+  left: 60px;
+}
+
+@keyframes pulsing {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}

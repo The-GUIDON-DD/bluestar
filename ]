@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Forum&display=swap');
+
+main {
+  height: 100vh;
+  background: url("public/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
+  padding: 40px 25%;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  overflow: hidden;
+}
+
+main * {
+  text-align: center;
+  color: white;
+  font-family: "Forum", serif;
+}
+
+button {
+  color: black;
+  border-radius: 20px;
+}
+
+img.vant-logo {
+  width: 176px;
+  height: 42px;
+  margin-bottom: 30px;
+}
+
+div.homeGraphic {
+  width: 440px;
+  height: 440px;
+  object-fit: contain;
+}
+
+img.pulsing-light {
+  width: 100%;
+  height: auto;
+  animation: 4s ease-in-out 3s infinite alternate pulsing;
+}
+
+img.cloud1 {
+  position: absolute;
+  top: 0;
+  left: 32px;
+}
+
+img.cloud2 {
+  position: absolute;
+}
+
+img.cloud3 {
+  position: absolute;
+}
+
+@keyframes pulsing {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.5);
+  }
+}

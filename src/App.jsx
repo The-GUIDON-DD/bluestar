@@ -1,61 +1,72 @@
-import { useState } from 'react'
-import './App.css'
+import { useState, useContext } from 'react';
+import { AnimatePresence, motion } from "motion/react";
+import './App.css';
+import Home from './components/Home';
+import InfoForm from './components/InfoForm';
+import PageDataProvider from './PageDataProvider';
+import HoverRow from './components/HoverRow';
+import HoverFrame from "./components/HoverFrame";
+import Carousel from './components/Carousel';
+import Results from './components/Results';
+import data from "./data/data.json";
+import { usePageData } from './PageContext';
 
-// TODO: might move the pages into separate components
+function Page() {
+  const pageData = usePageData();
+  const currentPage = pageData.currentPage;
 
-function Home({ goToNextPage }) {
-  // TODO: replace div with image
+  if (currentPage == 0) {
+    return <Home key="home" />
+  }
+  if (currentPage == 1) {
+    return <InfoForm key="from" />
+  }
+  if (currentPage >= data.questions.length) {
+    return <Results />
+  }
+
+  let pageComponent = null;
+  switch (data.questions[currentPage - 2].type) {
+    case "hover-row": {
+      pageComponent = <HoverRow gap={15} itemHeight={350} itemWidth={382} />
+      break;
+    }
+    case "hover-frame": {
+      pageComponent = <HoverFrame />
+      break;
+    }
+    case "carousel": {
+      pageComponent = <Carousel />
+      break;
+    }
+    default: {
+      throw Error("Invalid page type.");
+    }
+  }
+
   return (
     <>
-      <section>
-        <h1>Bluestar Forecast</h1>
-        <p>Hey Ateneans!</p>
-        <p>Some hook some catchphrase, some instructions</p>
-      </section>
-      <div id="homeGraphic"></div>
-      <button onClick={goToNextPage} />
+      <p>{data.questions[currentPage - 2].content}</p>
+      {pageComponent}
     </>
-  )
-}
-
-function InfoForm({ goToNextPage }) {
-  // This form does NOTHING, don't save any info
-  // Consider using prebuilt components to save time
-  <section>
-    <label htmlFor="name">Name:</label>
-    <input name="name" type="text" />
-    <label htmlFor="birthdate">Birthdate:</label>
-    <input name="name" type="date" />
-    <label htmlFor="zodiac">Zodiac:</label>
-    <select name="zodiac" id="zodiac-select">
-      <option value="aries">Aries</option>
-      <option value="taurus">Taurus</option>
-      <option value="gemini">Gemini</option>
-      <option value="cancer">Cancer</option>
-      <option value="leo">Leo</option>
-      <option value="virgo">Virgo</option>
-      <option value="libra">Libra</option>
-      <option value="scorpio">Scorpio</option>
-      <option value="sagittarius">Sagittarius</option>
-      <option value="capricorn">Capricorn</option>
-      <option value="aquarius">Aquarius</option>
-      <option value="pisces">Pisces</option>
-    </select>
-  </section>
-}
-
-function Page({ currentPage, goToNextPage, goToBackPage, updateAnswer }) {
-  // TODO: fill page with designs
-  return (
-    <></>
   );
 }
 
-
 function App() {
   // no router here, we'll just do a single page app
-  // TODO: input information page
-  // TODO: once list of questions are EIC closed, add results page
+
+
+  return (
+    <main>
+      <PageDataProvider>
+        <Page />
+      </PageDataProvider>
+    </main>
+  );
+}
+
+function Playground() {
+  // Used to test out components
   const [answers, setAnswers] = useState([]);
   const [currentPage, setPage] = useState(0);
 
@@ -66,7 +77,7 @@ function App() {
   function updateAnswer(answer) {
     if (currentPage <= answers.length) {
       const newAnswers = [...answers];
-      newAnswers[currentPage - 1] = answer;
+      newAnswers[currentPage - 2] = answer;
       setAnswers(newAnswers);
     } else {
       addAnswer(answer);
@@ -77,15 +88,11 @@ function App() {
   function goToBackPage() { setPage(currentPage - 1); }
   function resetPage() { setPage(0); }
 
-  if (currentPage == 0) {
-    return (
-      <Home goToNextPage={goToNextPage} />
-    );
-  } else {
-    return (
-      <Page currentPage={currentPage} goToNextPage={goToNextPage} goToBackPage={goToBackPage} resetPage={resetPage} updateAnswer={updateAnswer} />
-    );
-  }
+  return (
+    <main>
+      <Page currentPage={4} goToNextPage={goToNextPage} goToBackPage={goToBackPage} updateAnswer={updateAnswer} />
+    </main>
+  );
 }
 
 export default App
