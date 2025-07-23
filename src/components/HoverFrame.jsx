@@ -12,9 +12,10 @@ export default function HoverFrame() {
 
   const questionData = data.questions[pageData.currentPage - 2];
 
-  const includeText = questionData.includeText;
+  const leftText = questionData.answers[0].content;
   const leftBefore = questionData.answers[0].before;
   const leftAfter = questionData.answers[0].after;
+  const rightText = questionData.answers[1].content;
   const rightBefore = questionData.answers[1].before;
   const rightAfter = questionData.answers[1].after;
 
