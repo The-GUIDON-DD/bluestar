@@ -19,9 +19,7 @@ export default function Home() {
         <p>The stars are aligning, and the signs are speaking—are you ready to listen? BlueStar taps into your energy and uses it to give you a glimpse of what’s to come. From unexpected encounters to lucky breaks, your guide to the near future is written in the stars; but it's up to you to connect them.</p>
         <p>Are you up for this cosmic journey?</p>
       </section>
-      <div className={styles.homeGraphic}>
-        <img className={styles.pulsingLight} src="assets/s1@72x 1.svg" alt="" />
-      </div>
+      <img className={styles.pulsingLight} src="assets/s1@72x 1.svg" alt="" />
       <div className={styles.nextPage} onClick={() => dispatch({ type: "next page" })} onMouseEnter={playWhoosh} onMouseLeave={playWhooshReverse}>
         <AnimatePresence>
           <img src="/assets/Clouds/Asset 33@72x 1.svg" className={styles.cloud6} />
