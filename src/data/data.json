@@ -65,11 +65,14 @@
 		{
 			"content": "Sun, Moon, or Star?",
 			"type": "hover-row",
+			"gap": 15,
+			"itemHeight": 350,
+			"itemWidth": 382,
 			"answers": [
 				{
 					"content": "Sun",
-					"before": "assets/sun.svg",
-					"after": "assets/sunLight.svg",
+					"before": "/assets/sun.svg",
+					"after": "/assets/sunLight.svg",
 					"friends": [
 						7,
 						9
@@ -93,8 +96,8 @@
 				},
 				{
 					"content": "Moon",
-					"before": "assets/moon.svg",
-					"after": "assets/moonLight.svg",
+					"before": "/assets/moon.svg",
+					"after": "/assets/moonLight.svg",
 					"friends": [
 						4,
 						8
@@ -118,8 +121,8 @@
 				},
 				{
 					"content": "Star",
-					"before": "assets/star.svg",
-					"after": "assets/starLight.svg",
+					"before": "/assets/star.svg",
+					"after": "/assets/starLight.svg",
 					"friends": [
 						0,
 						3
@@ -149,11 +152,11 @@
 			"textPlacement": "card",
 			"cardHeight": 520,
 			"cardWidth": 427,
-			"frame": "assets/q2_carouselframe.svg",
+			"frame": "/assets/q2_carouselframe.svg",
 			"answers": [
 				{
 					"content": "The Good",
-					"imagePath": "assets/the-good.svg",
+					"imagePath": "/assets/the-good.svg",
 					"bgStart": "rgba(53,83,235,.3)",
 					"bgEnd": "#10239E",
 					"friends": [
@@ -179,7 +182,7 @@
 				},
 				{
 					"content": "The Great",
-					"imagePath": "assets/the-great.svg",
+					"imagePath": "/assets/the-great.svg",
 					"bgStart": "rgba(154,89,192,.3)",
 					"bgEnd": "#280840",
 					"friends": [
@@ -205,7 +208,7 @@
 				},
 				{
 					"content": "The Fun",
-					"imagePath": "assets/the-fun.svg",
+					"imagePath": "/assets/the-fun.svg",
 					"bgStart": "rgba(192,159,89,.3)",
 					"bgEnd": "#5E4714",
 					"friends": [
@@ -231,7 +234,7 @@
 				},
 				{
 					"content": "The Loved",
-					"imagePath": "assets/the-loved.svg",
+					"imagePath": "/assets/the-loved.svg",
 					"bgStart": "rgba(192,89,147,.3)",
 					"bgEnd": "#5E0E32",
 					"friends": [
@@ -264,8 +267,8 @@
 			"answers": [
 				{
 					"content": "Mind",
-					"before": "assets/mind.svg",
-					"after": "assets/mindLight.svg",
+					"before": "/assets/mind.svg",
+					"after": "/assets/mindLight.svg",
 					"friends": [
 						1,
 						2
@@ -289,8 +292,8 @@
 				},
 				{
 					"content": "Heart",
-					"before": "assets/heart.svg",
-					"after": "assets/heartLight.svg",
+					"before": "/assets/heart.svg",
+					"after": "/assets/heartLight.svg",
 					"friends": [
 						5,
 						7
@@ -317,14 +320,14 @@
 		{
 			"content": "It's your ka-barkada's birthday, but his party coincides with your extended family's dinner. What would you do?",
 			"type": "carousel",
-			"frame": "assets/q4_carouselframe.svg",
+			"frame": "/assets/q4_carouselframe.svg",
 			"textPlacement": "banner",
 			"cardHeight": 440,
 			"cardWidth": 315,
 			"answers": [
 				{
 					"content": "Prioritize your friend's party since his birthday is only once a year.",
-					"imagePath": "assets/calendar.svg",
+					"imagePath": "/assets/calendar.svg",
 					"bgStart": "rgba(89,106,192,.3)",
 					"bgEnd": "#081540",
 					"friends": [
@@ -350,7 +353,7 @@
 				},
 				{
 					"content": "Choose to attend the family dinner since you rarely see your Titos and Titas since starting college.",
-					"imagePath": "assets/family.svg",
+					"imagePath": "/assets/family.svg",
 					"bgStart": "rgba(89,106,192,.3)",
 					"bgEnd": "#081540",
 					"friends": [
@@ -376,7 +379,7 @@
 				},
 				{
 					"content": "Go to your friend's party since your crush will also be there.",
-					"imagePath": "assets/crush.svg",
+					"imagePath": "/assets/crush.svg",
 					"bgStart": "rgba(89,106,192,.3)",
 					"bgEnd": "#081540",
 					"friends": [
@@ -402,7 +405,7 @@
 				},
 				{
 					"content": "Go to the family dinner since it will allow you to go home earlier and study for an upcoming exam",
-					"imagePath": "assets/books.svg",
+					"imagePath": "/assets/books.svg",
 					"bgStart": "rgba(89,106,192,.3)",
 					"bgEnd": "#081540",
 					"friends": [
@@ -431,14 +434,14 @@
 		{
 			"content": "You get lost on campus, what would you do?",
 			"type": "carousel",
-			"frame": "assets/q5_carouselframe.svg",
+			"frame": "/assets/q5_carouselframe.svg",
 			"cardHeight": 391,
 			"cardWidth": 285,
 			"textPlacement": "banner",
 			"answers": [
 				{
 					"content": "Ask for assistance from the guards",
-					"imagePath": "assets/guard.svg",
+					"imagePath": "/assets/guard.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
 					"friends": [
@@ -464,7 +467,7 @@
 				},
 				{
 					"content": "Try to figure it out yourself through Google Maps",
-					"imagePath": "assets/location.svg",
+					"imagePath": "/assets/location.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
 					"friends": [
@@ -490,7 +493,7 @@
 				},
 				{
 					"content": "Message your friends to ask for directions",
-					"imagePath": "assets/text.svg",
+					"imagePath": "/assets/text.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
 					"friends": [
@@ -516,7 +519,7 @@
 				},
 				{
 					"content": "Ask a stranger you find attractive for help",
-					"imagePath": "assets/heartface.svg",
+					"imagePath": "/assets/heartface.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
 					"friends": [
@@ -545,11 +548,14 @@
 		{
 			"content": "If you could keep one in your room, which pet would you chouse?",
 			"type": "hover-row",
+			"gap": 15,
+			"itemHeight": 407,
+			"itemWidth": 266,
 			"answers": [
 				{
 					"content": "Dog",
-					"before": "assets/dog.svg",
-					"after": "assets/dogLight.svg",
+					"before": "/assets/dog.svg",
+					"after": "/assets/dogLight.svg",
 					"friends": [
 						8,
 						9
@@ -573,8 +579,8 @@
 				},
 				{
 					"content": "Cat",
-					"before": "assets/cat.svg",
-					"after": "assets/catLight.svg",
+					"before": "/assets/cat.svg",
+					"after": "/assets/catLight.svg",
 					"friends": [
 						4,
 						8
@@ -598,8 +604,8 @@
 				},
 				{
 					"content": "Snake",
-					"before": "assets/snake.svg",
-					"after": "assets/snakeLight.svg",
+					"before": "/assets/snake.svg",
+					"after": "/assets/snakeLight.svg",
 					"friends": [
 						0,
 						1
@@ -623,8 +629,8 @@
 				},
 				{
 					"content": "Eagle",
-					"before": "assets/eagle.svg",
-					"after": "assets/eagleLight.svg",
+					"before": "/assets/eagle.svg",
+					"after": "/assets/eagleLight.svg",
 					"friends": [
 						3,
 						2
@@ -655,8 +661,8 @@
 			"answers": [
 				{
 					"content": "Free-willed",
-					"before": "assets/compass.svg",
-					"after": "assets/compassLight.svg",
+					"before": "/assets/compass.svg",
+					"after": "/assets/compassLight.svg",
 					"friends": [
 						7,
 						5
@@ -680,8 +686,8 @@
 				},
 				{
 					"content": "Predestined",
-					"before": "assets/pin.svg",
-					"after": "assets/pinLight.svg",
+					"before": "/assets/pin.svg",
+					"after": "/assets/pinLight.svg",
 					"friends": [
 						2,
 						9
@@ -708,11 +714,14 @@
 		{
 			"content": "You're cramming a paper, what are you blasting on your earphones?",
 			"type": "hover-row",
+			"gap": 5,
+			"itemHeight": 338,
+			"itemWidth": 408,
 			"answers": [
 				{
 					"content": "\"Falling Behind\" by Laufey",
-					"before": "assets/laufey.svg",
-					"after": "assets/laufeyLight.svg",
+					"before": "/assets/laufey.svg",
+					"after": "/assets/laufeyLight.svg",
 					"friends": [
 						3,
 						7
@@ -736,8 +745,8 @@
 				},
 				{
 					"content": "\"Ribs\" by Lorde",
-					"before": "assets/lorde.svg",
-					"after": "assets/lordeLight.svg",
+					"before": "/assets/lorde.svg",
+					"after": "/assets/lordeLight.svg",
 					"friends": [
 						8,
 						9
@@ -761,8 +770,8 @@
 				},
 				{
 					"content": "White or brown noise",
-					"before": "assets/brownnoise.svg",
-					"after": "assets/brownnoiseLight.svg",
+					"before": "/assets/brownnoise.svg",
+					"after": "/assets/brownnoiseLight.svg",
 					"friends": [
 						1,
 						2
@@ -792,8 +801,8 @@
 			"answers": [
 				{
 					"content": "Go back home and sleep",
-					"before": "assets/crescent.svg",
-					"after": "assets/crescentLight.svg",
+					"before": "/assets/crescent.svg",
+					"after": "/assets/crescentLight.svg",
 					"friends": [
 						3,
 						8
@@ -817,8 +826,8 @@
 				},
 				{
 					"content": "Text your friends and hangout",
-					"before": "assets/chat.svg",
-					"after": "assets/chatLight.svg",
+					"before": "/assets/chat.svg",
+					"after": "/assets/chatLight.svg",
 					"friends": [
 						9,
 						7
@@ -842,8 +851,8 @@
 				},
 				{
 					"content": "Start writing a paper that's due in 2 weeks",
-					"before": "assets/study.svg",
-					"after": "assets/studyLight.svg",
+					"before": "/assets/study.svg",
+					"after": "/assets/studyLight.svg",
 					"friends": [
 						0,
 						2
@@ -874,8 +883,8 @@
 			"answers": [
 				{
 					"content": "Change the past",
-					"before": "assets/play.svg",
-					"after": "assets/playLight.svg",
+					"before": "/assets/play.svg",
+					"after": "/assets/playLight.svg",
 					"friends": [
 						3,
 						2
@@ -899,8 +908,8 @@
 				},
 				{
 					"content": "See the future",
-					"before": "assets/eye.svg",
-					"after": "assets/eyeLight.svg",
+					"before": "/assets/eye.svg",
+					"after": "/assets/eyeLight.svg",
 					"friends": [
 						1,
 						5
