@@ -50,6 +50,9 @@ function App() {
 
   return (
     <div className=".overlay-frame">
+      <audio loop autoPlay>
+        <source src="/assets/bluestar.wav" type="audio/wav" />
+      </audio>
       <PageDataProvider>
         <CloudFrame />
         <main>

@@ -10,6 +10,7 @@ export default function CloudFrame() {
 
   const pageData = usePageData();
   const clouds = data.clouds[pageData.currentPage];
+  const delays = [0, 1, 2, 3];
 
   return (
     <div className={styles.cloudFrame}>
@@ -26,6 +27,7 @@ export default function CloudFrame() {
             style={{
               top: cloud.top,
               left: cloud.left,
+              animation: `3s ease-inout ${delays[Math.floor(Math.random() * delays.length)]}s infinite alternate bob`,
             }}
           />
         ))}

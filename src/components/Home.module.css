@@ -74,7 +74,7 @@ img.cloud7 {
   position: absolute;
   z-index: 100;
   left: 0;
-  bottom: 8px;
+  bottom: -150px;
   transition: left 2s;
   mix-blend-mode: plus-lighter;
   animation: 3s ease-in-out 5s infinite alternate bob;
@@ -94,6 +94,10 @@ div.nextPage:hover>img.cloud6 {
 
 div.nextPage:hover>img.cloud7 {
   left: 60px;
+}
+
+div.nextPage:hover {
+  cursor: pointer;
 }
 
 @keyframes pulsing {

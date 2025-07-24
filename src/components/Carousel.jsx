@@ -31,6 +31,7 @@ export default function Carousel() {
   const [bgStart, setBgStart] = useState(questionData.answers[0].bgStart);
   const [bgEnd, setBgEnd] = useState(questionData.answers[0].bgEnd);
   const [currentText, setCurrentText] = useState(questionData.answers[0].content);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
 
   const frameBg = `center / 100% 100% no-repeat url(${questionData.frame})`;
@@ -64,6 +65,9 @@ export default function Carousel() {
         <section className={styles.hor}>
           <div
             className={styles.arrowLeft}
+            style={{
+              opacity: `${activeIndex > 0 ? 1 : 0}`
+            }}
             onClick={() => swiperRef.current.slidePrev()}
           ></div>
           <section
@@ -86,11 +90,12 @@ export default function Carousel() {
                 clickable: true
               }}
               modules={[Pagination]}
-              onSwiper={(swiper) => { swiperRef.current = swiper; }}
+              onSwiper={(swiper) => { swiperRef.current = swiper; setActiveIndex(swiper.activeIndex); }}
               onSlideChange={(swiper) => {
                 setBgStart(questionData.answers[swiper.activeIndex].bgStart);
                 setBgEnd(questionData.answers[swiper.activeIndex].bgEnd);
                 setCurrentText(questionData.answers[swiper.activeIndex].content);
+                setActiveIndex(swiper.activeIndex);
               }}
             >
               {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "45%" : "60%"} /></SwiperSlide>))}
@@ -98,6 +103,9 @@ export default function Carousel() {
           </section>
           <div
             className={styles.arrowRight}
+            style={{
+              opacity: `${(activeIndex == -1 || activeIndex == questionData.answers.length - 1) ? 0 : 1}`
+            }}
             onClick={() => swiperRef.current.slideNext()}
           ></div>
         </section>
