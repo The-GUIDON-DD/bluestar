@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
 import styles from "./InfoForm.module.css";
-import "../components/selectstyled.css";
+import "./selectstyled.css";
 import { usePageDispatch } from "../PageContext";
+import DatePicker from "react-datepicker";
 import Select from "react-select";
 import { useContext } from "react";
 
