@@ -90,9 +90,9 @@ function Playground() {
 
   return (
     <main>
-      <Page currentPage={4} goToNextPage={goToNextPage} goToBackPage={goToBackPage} updateAnswer={updateAnswer} />
+      <InfoForm />
     </main>
   );
 }
 
-export default App
+export default Playground
