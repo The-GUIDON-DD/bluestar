@@ -28,7 +28,7 @@ function Page() {
   let pageComponent = null;
   switch (data.questions[currentPage - 2].type) {
     case "hover-row": {
-      pageComponent = <HoverRow gap={15} itemHeight={350} itemWidth={382} />
+      pageComponent = <HoverRow />
       break;
     }
     case "hover-frame": {
@@ -46,7 +46,7 @@ function Page() {
 
   return (
     <>
-      <p>{data.questions[currentPage - 2].content}</p>
+      <p style={{ fontSize: "1.5em" }}>{data.questions[currentPage - 2].content}</p>
       {pageComponent}
     </>
   );

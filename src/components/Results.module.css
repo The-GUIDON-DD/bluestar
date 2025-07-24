@@ -7,7 +7,7 @@ section.results {
   flex-flow: column nowrap;
   align-items: center;
   justify-content: start;
-  margin-top: 50px;
+  margin-top: 70px;
 }
 
 div.cardWrapper {
@@ -20,6 +20,7 @@ div.container {
   position: relative;
   width: 300px;
   height: 350px;
+  margin-top: 50px;
 }
 
 article.card,

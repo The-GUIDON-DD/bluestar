@@ -134,3 +134,7 @@ section.banner p {
 section.banner p.hide {
   opacity: 0 !important;
 }
+
+.button {
+  margin-top: 16px;
+}
