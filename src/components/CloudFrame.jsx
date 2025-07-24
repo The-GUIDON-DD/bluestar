@@ -1,6 +1,8 @@
 import { usePageData } from "../PageContext";
+import { easeInOut, motion } from "motion/react";
 import data from "../data/data.json";
 import styles from "./CloudFrame.module.css";
+import { AnimatePresence } from "motion/react";
 
 export default function CloudFrame() {
   // bg overlay with clouds
@@ -11,17 +13,23 @@ export default function CloudFrame() {
 
   return (
     <div className={styles.cloudFrame}>
-      {clouds.map((cloud, ix) => (
-        <img
-          className={styles.cloud}
-          key={ix}
-          src={`${cloud.path}`}
-          style={{
-            top: cloud.top,
-            left: cloud.left,
-          }}
-        />
-      ))}
+      <AnimatePresence>
+        {clouds.map((cloud, ix) => (
+          <motion.img
+            className={styles.cloud}
+            key={`q-${pageData.currentPage}-${ix}`}
+            src={`${cloud.path}`}
+            initial={{ y: -15, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -15, opacity: 0 }}
+            transition={{ duration: 0.5, ease: easeInOut }}
+            style={{
+              top: cloud.top,
+              left: cloud.left,
+            }}
+          />
+        ))}
+      </AnimatePresence>
     </div>
   );
 }
