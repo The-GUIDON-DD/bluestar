@@ -51,7 +51,7 @@ function App() {
 
   return (
     <div className=".overlay-frame">
-      <audio loop autoPlay>
+      <audio loop={true} autoPlay={true} >
         <source src="/assets/bluestar.wav" type="audio/wav" />
       </audio>
       <HelmetProvider>

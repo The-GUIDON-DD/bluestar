@@ -13,8 +13,6 @@ export default function HoverRow() {
   const itemHeight = data.questions[pageData.currentPage - 2].itemHeight;
   const itemWidth = data.questions[pageData.currentPage - 2].itemWidth;
 
-  console.log(itemHeight, itemWidth);
-
   return (
     <>
       <motion.p
