@@ -62,7 +62,7 @@ div.content {
 div.dark img,
 div.content img {
   object-fit: fill;
-  width: 100%;
+  width: 80%;
 }
 
 div.content {

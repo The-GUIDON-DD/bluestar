@@ -184,7 +184,76 @@
 			{
 				"path": "/assets/Clouds/Asset 37@72x 1.svg",
 				"left": "80vw",
-				"top": "2vh"
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "82vw",
+				"top": "10vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-5vw",
+				"top": "5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 35@72x 1.svg",
+				"left": "30vw",
+				"top": "-2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "80vw",
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "82vw",
+				"top": "10vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-20vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "30vw",
+				"top": "-10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "70vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "-10vw",
+				"top": "70vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "80vw",
+				"top": "70vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "20vw",
+				"top": "20vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "40vw",
+				"top": "15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "50vw",
+				"top": "45vh"
 			}
 		]
 	],
