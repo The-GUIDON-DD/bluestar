@@ -123,7 +123,12 @@ export function SharePage() {
           </section>
         </section>
       </section >
-      <footer className={styles.resultsFooter}>
+      <motion.footer
+        className={styles.resultsFooter}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: .5 }}
+      >
         <p style={{ marginRight: 16 }}>More from Vantage Magazine</p>
         <IconContext.Provider value={{ color: "white" }}>
           <a href="https://www.instagram.com/VantMag/">
@@ -139,7 +144,7 @@ export function SharePage() {
             <FaTiktok />
           </a>
         </IconContext.Provider>
-      </footer>
+      </motion.footer>
     </>
   );
 }
