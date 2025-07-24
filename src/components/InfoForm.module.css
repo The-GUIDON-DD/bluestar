@@ -13,8 +13,8 @@
   gap: 12px;
 }
 
-.input,
-.select {
+.form input,
+.form select {
   width: 40%;
   padding: 4px 0;
   border-radius: 15px;

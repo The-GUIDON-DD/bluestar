@@ -4,8 +4,9 @@ import "swiper/css/pagination";
 import "swiper/css";
 import data from "../data/data.json";
 import styles from "./questions/Q2.module.css";
-import { useContext, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { usePageData, usePageDispatch } from "../PageContext";
+import { motion } from "motion/react";
 
 function Card({ text, imagePath, showText, maxWidth }) {
   const pageData = usePageData();
@@ -35,6 +36,7 @@ export default function Carousel() {
   const frameBg = `center / 100% 100% no-repeat url(${questionData.frame})`;
   const cardHeight = questionData.cardHeight;
   const cardWidth = questionData.cardWidth;
+  const question = questionData.content;
 
   function selectChoice(i) {
 
@@ -45,54 +47,69 @@ export default function Carousel() {
   }
 
   return (
-    <section className={styles.container}>
-      <section className={styles.hor}>
-        <div
-          className={styles.arrowLeft}
-          onClick={() => swiperRef.current.slidePrev()}
-        ></div>
-        <section
-          className={styles.bg}
-          style={{
-            background: `${frameBg}, linear-gradient(to bottom, var(--bgStart), var(--bgEnd))`,
-            "--bgStart": bgStart,
-            "--bgEnd": bgEnd,
-            height: cardHeight,
-            width: cardWidth,
-          }}
-        >
-          <Swiper
-            className={styles.swiper}
-            pagination={{
-              el: `section.${styles.swiperPagination}`,
-              bulletActiveClass: `${styles.paginationBulletActive}`,
-              bulletClass: `${styles.paginationBullet}`,
-              clickable: true
-            }}
-            modules={[Pagination]}
-            onSwiper={(swiper) => { swiperRef.current = swiper; }}
-            onSlideChange={(swiper) => {
-              setBgStart(questionData.answers[swiper.activeIndex].bgStart);
-              setBgEnd(questionData.answers[swiper.activeIndex].bgEnd);
-              setCurrentText(questionData.answers[swiper.activeIndex].content);
+    <>
+      <motion.p
+        initial={{ y: -15, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {question}
+      </motion.p>
+      <motion.section
+        className={styles.container}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <section className={styles.hor}>
+          <div
+            className={styles.arrowLeft}
+            onClick={() => swiperRef.current.slidePrev()}
+          ></div>
+          <section
+            className={styles.bg}
+            style={{
+              background: `${frameBg}, linear-gradient(to bottom, var(--bgStart), var(--bgEnd))`,
+              "--bgStart": bgStart,
+              "--bgEnd": bgEnd,
+              height: cardHeight,
+              width: cardWidth,
+              display: "flex",
             }}
           >
-            {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "45%" : "60%"} /></SwiperSlide>))}
-          </Swiper>
+            <Swiper
+              className={styles.swiper}
+              pagination={{
+                el: `section.${styles.swiperPagination}`,
+                bulletActiveClass: `${styles.paginationBulletActive}`,
+                bulletClass: `${styles.paginationBullet}`,
+                clickable: true
+              }}
+              modules={[Pagination]}
+              onSwiper={(swiper) => { swiperRef.current = swiper; }}
+              onSlideChange={(swiper) => {
+                setBgStart(questionData.answers[swiper.activeIndex].bgStart);
+                setBgEnd(questionData.answers[swiper.activeIndex].bgEnd);
+                setCurrentText(questionData.answers[swiper.activeIndex].content);
+              }}
+            >
+              {questionData.answers.map((card) => (<SwiperSlide><Card text={card.content} imagePath={card.imagePath} showText={questionData.textPlacement === "card"} maxWidth={currentQ == 4 ? "45%" : "60%"} /></SwiperSlide>))}
+            </Swiper>
+          </section>
+          <div
+            className={styles.arrowRight}
+            onClick={() => swiperRef.current.slideNext()}
+          ></div>
         </section>
-        <div
-          className={styles.arrowRight}
-          onClick={() => swiperRef.current.slideNext()}
-        ></div>
-      </section>
-      <section className={styles.ver}>
-        {questionData.textPlacement === "banner" &&
-          (<section className={styles.banner}>
-            <p>{currentText}</p>
-          </section>)}
-        <section className={styles.swiperPagination}></section>
-        <button className={styles.button} onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
-      </section>
-    </section>
+        <section className={styles.ver}>
+          {questionData.textPlacement === "banner" &&
+            (<section className={styles.banner}>
+              <p>{currentText}</p>
+            </section>)}
+          <section className={styles.swiperPagination}></section>
+          <button className={styles.button} onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
+        </section>
+      </motion.section>
+    </>
   );
 }

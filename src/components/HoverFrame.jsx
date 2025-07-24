@@ -1,6 +1,7 @@
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
+import { motion } from "motion/react";
 import { useContext, useEffect, useState } from "react";
 
 export default function HoverFrame() {
@@ -12,6 +13,7 @@ export default function HoverFrame() {
 
   const questionData = data.questions[pageData.currentPage - 2];
 
+  const question = data.questions[pageData.currentPage - 2].content;
   const leftText = questionData.answers[0].content;
   const leftBefore = questionData.answers[0].before;
   const leftAfter = questionData.answers[0].after;
@@ -58,31 +60,40 @@ export default function HoverFrame() {
   }
 
   return (
-    <section className={styles.hoverFrame} onClick={clickIsLeftRight}>
-      <div className={styles.frame}></div>
-      <div className={styles.borderWrapper}>
-        <div className={styles.middleBorder}></div>
-      </div>
-      <div className={styles.choices}>
-        <div
-          className={`${styles.mind} ${styles.choicewrapper}`}
-        >
-          <div className={styles.dark}>
-            <img src={leftBefore} alt="" />
+    <>
+      <motion.p
+        initial={{ y: -15, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {question}
+      </motion.p>
+      <section className={styles.hoverFrame} onClick={clickIsLeftRight}>
+        <div className={styles.frame}></div>
+        <div className={styles.borderWrapper}>
+          <div className={styles.middleBorder}></div>
+        </div>
+        <div className={styles.choices}>
+          <div
+            className={`${styles.mind} ${styles.choicewrapper}`}
+          >
+            <div className={styles.dark}>
+              <img src={leftBefore} alt="" />
+            </div>
+            <div className={`${isLeftHover ? styles.visible : styles.invisible} ${styles.content}`}>
+              <img src={leftAfter} alt="" />
+            </div>
           </div>
-          <div className={`${isLeftHover ? styles.visible : styles.invisible} ${styles.content}`}>
-            <img src={leftAfter} alt="" />
+          <div className={`${styles.heart} ${styles.choicewrapper}`}>
+            <div className={styles.dark}>
+              <img src={rightBefore} alt="" />
+            </div>
+            <div className={`${isRightHover ? styles.visible : styles.invisible} ${styles.content}`}>
+              <img src={rightAfter} alt="" />
+            </div>
           </div>
         </div>
-        <div className={`${styles.heart} ${styles.choicewrapper}`}>
-          <div className={styles.dark}>
-            <img src={rightBefore} alt="" />
-          </div>
-          <div className={`${isRightHover ? styles.visible : styles.invisible} ${styles.content}`}>
-            <img src={rightAfter} alt="" />
-          </div>
-        </div>
-      </div>
-    </section >
+      </section>
+    </>
   );
 }

@@ -22,6 +22,14 @@ button {
   border-radius: 20px;
 }
 
+p.questionVisible {
+  opacity: 1;
+}
+
+p.questionInvisible {
+  opacity: 0;
+}
+
 @keyframes bob {
   from {
     transform: translateY(0);

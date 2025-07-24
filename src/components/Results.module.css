@@ -2,18 +2,42 @@ h1.results {
   margin: 0;
 }
 
+div.headers {
+  position: relative;
+  height: 60px;
+  width: 200px;
+}
+
+div.centerHeader {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+div.headers h1 {
+  margin: 0;
+  text-align: center;
+  transition: opacity ease-in-out 250ms;
+}
+
 section.results {
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
   justify-content: start;
-  margin-top: 70px;
+  margin-top: 8px;
 }
 
 div.cardWrapper {
   position: absolute;
   opacity: 0.9;
   transition: transform 750ms, opacity 500ms, left 500ms;
+  left: 25px;
 }
 
 div.container {
@@ -82,7 +106,7 @@ div.cardSide {
 .selected {
   transform: rotateY(180deg);
   opacity: 1;
-  left: -25px;
+  left: 25px;
 }
 
 .default {

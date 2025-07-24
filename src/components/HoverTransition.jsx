@@ -1,5 +1,6 @@
 import styles from "./HoverTransition.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
+import { motion } from "motion/react";
 import data from "../data/data.json";
 
 /**
@@ -16,7 +17,13 @@ export default function HoverTransition({ before, after, ix }) {
   }
 
   return (
-    <div className={styles.frame} onClick={() => selectChoice(ix)}>
+    <motion.div
+      className={styles.frame}
+      onClick={() => selectChoice(ix)}
+      initial={{ y: -15, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut", delay: (ix * 0.5) }}
+    >
       <div
         className={styles.before}
         style={{ background: `center / contain no-repeat url("${before}")` }}
@@ -25,6 +32,6 @@ export default function HoverTransition({ before, after, ix }) {
         className={styles.after}
         style={{ background: `center / contain no-repeat url("${after}")` }}
       ></div>
-    </div>
+    </motion.div>
   );
 }
