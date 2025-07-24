@@ -13,13 +13,13 @@
   gap: 12px;
 }
 
-.form input,
-.form select {
+.form input {
   width: 40%;
   padding: 4px 0;
   border-radius: 15px;
   border: none;
   background-color: rgb(0, 255, 255, 0.16);
+  padding: 8px 10px;
 }
 
 .label {

@@ -1,4 +1,263 @@
 {
+	"clouds": [
+		[
+			{
+				"path": "/assets/Clouds/Asset 37@72x 2.svg",
+				"left": "0",
+				"top": "0"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 2.svg",
+				"left": 90,
+				"top": "12%"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "63vw",
+				"top": "12%"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": 0,
+				"top": "73vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "73vw",
+				"top": "60vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "73vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": 0,
+				"top": "60vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "70vw",
+				"top": "80vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": 0,
+				"top": "5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "70vw",
+				"top": "65vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": 0,
+				"top": 0
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "70vw",
+				"top": "20vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": -10,
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-10vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "70vw",
+				"top": "20vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": -10,
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-10vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "70vw",
+				"top": "20vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-20vw",
+				"top": "5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "30vw",
+				"top": "-2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "70vw",
+				"top": "5vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "0vw",
+				"top": "2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "-15vw",
+				"top": "8vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "70vw",
+				"top": "-25vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "-5vw",
+				"top": "-5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "80vw",
+				"top": "-10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "70vw",
+				"top": "15vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-10vw",
+				"top": "-2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "30vw",
+				"top": "-6vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "80vw",
+				"top": "2vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-5vw",
+				"top": "5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 35@72x 1.svg",
+				"left": "30vw",
+				"top": "-2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "80vw",
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "82vw",
+				"top": "10vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-5vw",
+				"top": "5vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 35@72x 1.svg",
+				"left": "30vw",
+				"top": "-2vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "80vw",
+				"top": "-15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "82vw",
+				"top": "10vh"
+			}
+		],
+		[
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "-20vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "30vw",
+				"top": "-10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "70vw",
+				"top": "10vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 36@72x 1.svg",
+				"left": "-10vw",
+				"top": "70vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "80vw",
+				"top": "70vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 37@72x 1.svg",
+				"left": "20vw",
+				"top": "20vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 33@72x 1.svg",
+				"left": "40vw",
+				"top": "15vh"
+			},
+			{
+				"path": "/assets/Clouds/Asset 34@72x 1.svg",
+				"left": "50vw",
+				"top": "45vh"
+			}
+		],
+		[]
+	],
 	"outcomes": {
 		"friends": [
 			{
@@ -65,9 +324,9 @@
 		{
 			"content": "Sun, Moon, or Star?",
 			"type": "hover-row",
-			"gap": 0,
-			"itemHeight": 372,
-			"itemWidth": 256,
+			"gap": 20,
+			"itemHeight": 450,
+			"itemWidth": 350,
 			"answers": [
 				{
 					"content": "Sun",

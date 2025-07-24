@@ -35,7 +35,7 @@ section.results {
 
 div.cardWrapper {
   position: absolute;
-  opacity: 0.9;
+  opacity: 0.8;
   transition: transform 750ms, opacity 500ms, left 500ms;
   left: 25px;
 }
@@ -58,6 +58,13 @@ article.card {
   position: relative;
   transition: all 750ms;
   background: center / contain no-repeat url("/assets/outcomebg.svg");
+}
+
+article.resultCard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
 }
 
 div.cardSide {
@@ -98,7 +105,8 @@ div.cardSide {
   opacity: 0;
 }
 
-.cardBack p {
+.cardBack p,
+.resultCard p {
   max-width: 70%;
   font-size: 20px;
 }
@@ -125,7 +133,8 @@ div.cardSide {
   opacity: 0 !important;
 }
 
-.default:nth-child(1) {
+.default:nth-child(1),
+.resultCard:nth-child(1) {
   transform: translateX(-150px) translateY(30px) rotate(-30deg) translateY(0);
 }
 
@@ -137,7 +146,8 @@ div.cardSide {
   transform: translateY(-50px);
 }
 
-.default:nth-child(3) {
+.default:nth-child(3),
+.resultCard:nth-child(3) {
   transform: translateX(150px) translateY(30px) rotate(30deg) translateY(0);
 }
 
@@ -181,4 +191,35 @@ button.hidden {
   to {
     transform: translatex(-50px) translateY(30px) rotate(30deg) translateY(-8px);
   }
+}
+
+button.button {
+  margin-top: 28px;
+}
+
+.shareArea {
+  margin-top: 50px;
+}
+
+footer.resultsFooter {
+  width: 100%;
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  position: fixed;
+  bottom: 0;
+  background: linear-gradient(to right, #000419, #18254D);
+}
+
+footer.resultsFooter p {
+  margin: 0;
+}
+
+section.shareButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }

@@ -10,18 +10,22 @@ import Carousel from './components/Carousel';
 import Results from './components/Results';
 import data from "./data/data.json";
 import { usePageData } from './PageContext';
+import CloudFrame from './components/CloudFrame';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 
 function Page() {
   const pageData = usePageData();
   const currentPage = pageData.currentPage;
 
   if (currentPage == 0) {
-    return <Home key="home" />
+    return (
+      <Home key="home" />
+    );
   }
   if (currentPage == 1) {
     return <InfoForm key="from" />
   }
-  if (currentPage >= data.questions.length) {
+  if (currentPage - 2 >= data.questions.length) {
     return <Results key="results" />
   }
 
@@ -46,11 +50,24 @@ function App() {
 
 
   return (
-    <main>
-      <PageDataProvider>
-        <Page />
-      </PageDataProvider>
-    </main>
+    <div className=".overlay-frame">
+      <audio loop={true} autoPlay={true} >
+        <source src="/assets/bluestar.wav" type="audio/wav" />
+      </audio>
+      <HelmetProvider>
+        <Helmet>
+          <meta property="og:url" content="https://bluestar.theguidon.com" />
+          <meta property="og:type" content="article" />
+          <meta property="og:title" content="BlueStar Forecast" />
+        </Helmet>
+        <PageDataProvider>
+          <CloudFrame />
+          <main>
+            <Page />
+          </main>
+        </PageDataProvider>
+      </HelmetProvider>
+    </div>
   );
 }
 
