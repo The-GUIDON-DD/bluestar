@@ -26,9 +26,10 @@ export default function HoverRow() {
       </motion.p>
       <section style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${items.length}, ${itemWidth}px)`,
+        gridTemplateColumns: `repeat(${items.length}, 1fr)`,
         gap: gap,
-        height: itemHeight
+        width: "100%",
+        height: 400
       }}>
         {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} />))}
       </section>
