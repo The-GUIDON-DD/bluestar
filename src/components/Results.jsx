@@ -1,4 +1,7 @@
 import { useState } from "react";
+import useSound from "use-sound";
+import cardHover from "../assets/hoverCard.wav";
+import cardTurn from "../assets/cardTurn.wav";
 import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
@@ -8,7 +11,6 @@ import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { motion } from "motion/react";
 import { FacebookShareButton, FacebookMessengerShareButton } from "react-share";
-import { Helmet } from "react-helmet-async";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -52,12 +54,14 @@ function Card({ text }) {
 
 function ReversibleCard({ front, back, selectedClass, selectCard }) {
   const [isFront, setIsFront] = useState(true);
+  const [playHover] = useSound(cardHover);
+  const [playTurn] = useSound(cardTurn);
 
   return (
-    <div className={`${styles.cardWrapper} ${selectedClass}`}>
+    <div className={`${styles.cardWrapper} ${selectedClass}`} onMouseEnter={() => { if (selectedClass == styles.default) { playHover() } }}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
-        onClick={selectedClass != styles.default ? undefined : (e) => { selectCard(); setIsFront(selectedClass != styles.selected); }}
+        onClick={selectedClass != styles.default ? undefined : (e) => { playTurn(); selectCard(); setIsFront(selectedClass != styles.selected); }}
       >
         <div className={`${styles.cardFront} ${styles.cardSide}`}>
           <h2>{front}</h2>
@@ -145,6 +149,7 @@ export function Results() {
   const [selectedCard, setSelectedCard] = useState(-1);
   const pageData = usePageData();
   const dispatch = usePageDispatch();
+  const [playTurn] = useSound(cardTurn);
 
   function selectedClass(i) {
     if (selectedCard == -1) {
@@ -196,7 +201,7 @@ export function Results() {
         ))}
       </motion.div>
       {selectedCard != -1 && <button className={styles.button}
-        onClick={((e) => setSelectedCard(-1))}
+        onClick={((e) => { playTurn(); setSelectedCard(-1) })}
       >Back to results</button>}
       {selectedCard == -1 && <button className={styles.button}
         onClick={((e) => dispatch({ type: "next page" }))}
