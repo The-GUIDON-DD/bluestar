@@ -22,34 +22,23 @@ function Page() {
     return <InfoForm key="from" />
   }
   if (currentPage >= data.questions.length) {
-    return <Results />
+    return <Results key="results" />
   }
 
-  let pageComponent = null;
   switch (data.questions[currentPage - 2].type) {
     case "hover-row": {
-      pageComponent = <HoverRow />
-      break;
+      return <HoverRow key={`${currentPage}`} />
     }
     case "hover-frame": {
-      pageComponent = <HoverFrame />
-      break;
+      return <HoverFrame key={`${currentPage}`} />
     }
     case "carousel": {
-      pageComponent = <Carousel />
-      break;
+      return <Carousel key={`${currentPage}`} />
     }
     default: {
       throw Error("Invalid page type.");
     }
   }
-
-  return (
-    <>
-      <p style={{ fontSize: "1.5em" }}>{data.questions[currentPage - 2].content}</p>
-      {pageComponent}
-    </>
-  );
 }
 
 function App() {
@@ -95,4 +84,4 @@ function Playground() {
   );
 }
 
-export default Playground
+export default App

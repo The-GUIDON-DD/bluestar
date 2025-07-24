@@ -1,11 +1,13 @@
 import HoverTransition from "./HoverTransition";
 import { usePageData } from "../PageContext.js";
+import { motion } from "motion/react";
 import data from "../data/data.json";
 
 export default function HoverRow() {
 
   const pageData = usePageData();
 
+  const question = data.questions[pageData.currentPage - 2].content;
   const items = data.questions[pageData.currentPage - 2].answers;
   const gap = data.questions[pageData.currentPage - 2].gap;
   const itemHeight = data.questions[pageData.currentPage - 2].itemHeight;
@@ -14,13 +16,22 @@ export default function HoverRow() {
   console.log(itemHeight, itemWidth);
 
   return (
-    <section style={{
-      display: "grid",
-      gridTemplateColumns: `repeat(${items.length}, ${itemWidth}px)`,
-      gap: gap,
-      height: itemHeight
-    }}>
-      {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} />))}
-    </section>
+    <>
+      <motion.p
+        initial={{ y: -15, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {question}
+      </motion.p>
+      <section style={{
+        display: "grid",
+        gridTemplateColumns: `repeat(${items.length}, ${itemWidth}px)`,
+        gap: gap,
+        height: itemHeight
+      }}>
+        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} />))}
+      </section>
+    </>
   );
 }

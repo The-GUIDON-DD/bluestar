@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./Results.module.css";
 import { usePageData } from "../PageContext";
 import data from "../data/data.json";
+import { motion } from "motion/react";
 
 function ReversibleCard({ front, back, selectedClass, selectCard }) {
   const [isFront, setIsFront] = useState(true);
@@ -10,7 +11,7 @@ function ReversibleCard({ front, back, selectedClass, selectCard }) {
     <div className={`${styles.cardWrapper} ${selectedClass}`}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
-        onClick={(e) => { selectCard(); setIsFront(selectedClass != styles.selected); }}
+        onClick={selectedClass != styles.default ? undefined : (e) => { selectCard(); setIsFront(selectedClass != styles.selected); }}
       >
         <div className={`${styles.cardFront} ${styles.cardSide}`}>
           <h2>{front}</h2>
@@ -67,14 +68,37 @@ export default function Results() {
   }
 
   return (
-    <section>
-      <h1 className={styles.results}>{selectedCard == -1 ? "Results" : headers[selectedCard]}</h1>
+    <section className={styles.results}>
+      <div className={styles.headers}>
+        <div className={styles.centerHeader}>
+          <h1
+            className={styles.results}
+            style={{ opacity: `${selectedCard == -1 ? 1 : 0}` }}
+          >Results</h1>
+        </div>
+        {[0, 1, 2].map((i) => (
+          <div className={styles.centerHeader}>
+            <h1
+              className={styles.results}
+              style={{ opacity: `${selectedCard == i ? 1 : 0}` }}
+            >{headers[i]}</h1>
+          </div>
+        ))}
+      </div>
       <p
-        style={{ opacity: `${selectedCard == -1 ? 1 : 0}` }}
+        style={{
+          opacity: `${selectedCard == -1 ? 1 : 0}`,
+          transition: "opacity ease-in-out 500ms",
+        }}
       >
         Click each card to view
       </p>
-      <div className={styles.container}>
+      <motion.div
+        className={styles.container}
+        initial={{ y: 15, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.75 }}
+      >
         {[0, 1, 2].map((i) => (
           <ReversibleCard key={i}
             front={headers[i]}
@@ -83,7 +107,7 @@ export default function Results() {
             selectCard={(e) => setSelectedCard(i)}
           />
         ))}
-      </div>
+      </motion.div>
       <button
         onClick={selectedCard != -1 ? ((e) => setSelectedCard(-1)) : undefined}
         className={selectedCard == -1 && styles.hidden}
