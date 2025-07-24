@@ -1,8 +1,48 @@
 import { useState } from "react";
 import styles from "./Results.module.css";
-import { usePageData } from "../PageContext";
+import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import { motion } from "motion/react";
+
+const headers = ["Prediction", "Signs", "Advice"];
+
+function max(arr) {
+  let maxElem = arr[0];
+
+  for (const elem of arr) {
+    if (elem > maxElem) { maxElem = elem; }
+  }
+
+  return maxElem;
+}
+
+function maxCategory(categories, pageData) {
+  let maxElem = categories[0];
+
+  for (const cat of categories) {
+    if (max(pageData.scores[cat]) > max(pageData.scores[maxElem])) {
+      maxElem = cat;
+    }
+  }
+
+  return maxElem;
+}
+
+function calculateResult(pageData) {
+  const categories = ["friends", "love", "acads", "career", "family"];
+  const highestCategory = maxCategory(categories, pageData);
+  const highestIndex = pageData.scores[highestCategory][1] > pageData.scores[highestCategory][0] ? 1 : 0;
+  return data.outcomes[highestCategory][highestIndex];
+}
+
+function Card({ text }) {
+  return (
+    <article className={`${styles.card} ${styles.resultCard}`}>
+      <p>{text}</p>
+    </article>
+  );
+}
+
 
 function ReversibleCard({ front, back, selectedClass, selectCard }) {
   const [isFront, setIsFront] = useState(true);
@@ -24,40 +64,54 @@ function ReversibleCard({ front, back, selectedClass, selectCard }) {
   );
 }
 
-
-export default function Results() {
-  const [selectedCard, setSelectedCard] = useState(-1);
-  const headers = ["Prediction", "Signs", "Advice"];
+export default function SharePage() {
   const pageData = usePageData();
 
-  function max(arr) {
-    let maxElem = arr[0];
+  return (
+    <>
+      <section className={styles.results}>
+        <motion.p
+          initial={{ y: 15, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.75 }}
+        >The stars have spoken and your fate has unfolded, but always<br />remember that this forecast is simply a guide.<br />The power to shape your future remains ultimately yours.</motion.p>
+        <motion.div
+          className={styles.container}
+          style={{
+            marginTop: 0,
+          }}
+          initial={{ y: 15, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.75, delay: 0.5 }}
+        >
+          {[0, 1, 2].map((i) => (
+            <Card key={i}
+              text={calculateResult(pageData)[headers[i].toLowerCase()]}
+            />
+          ))}
+        </motion.div>
+        <section
+          className={styles.shareArea}
+        >
+          <motion.p
+            initial={{ y: 15, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.75 }}
+          >Do these messages resonate with you? Share this forecast and invite your friends to try their luck!</motion.p>
+        </section>
+      </section>
+      <footer className={styles.resultsFooter}>
+        <p>More from Vantage Magazine</p>
+      </footer>
+    </>
+  );
+}
 
-    for (const elem of arr) {
-      if (elem > maxElem) { maxElem = elem; }
-    }
 
-    return maxElem;
-  }
-
-  function maxCategory(categories) {
-    let maxElem = categories[0];
-
-    for (const cat of categories) {
-      if (max(pageData.scores[cat]) > max(pageData.scores[maxElem])) {
-        maxElem = cat;
-      }
-    }
-
-    return maxElem;
-  }
-
-  function calculateResult() {
-    const categories = ["friends", "love", "acads", "career", "family"];
-    const highestCategory = maxCategory(categories);
-    const highestIndex = pageData.scores[highestCategory][1] > pageData.scores[highestCategory][0] ? 1 : 0;
-    return data.outcomes[highestCategory][highestIndex];
-  }
+export function Results() {
+  const [selectedCard, setSelectedCard] = useState(-1);
+  const pageData = usePageData();
+  const dispatch = usePageDispatch();
 
   function selectedClass(i) {
     if (selectedCard == -1) {
@@ -102,16 +156,18 @@ export default function Results() {
         {[0, 1, 2].map((i) => (
           <ReversibleCard key={i}
             front={headers[i]}
-            back={calculateResult()[headers[i].toLowerCase()]}
+            back={calculateResult(pageData)[headers[i].toLowerCase()]}
             selectedClass={selectedClass(i)}
             selectCard={(e) => setSelectedCard(i)}
           />
         ))}
       </motion.div>
-      <button
-        onClick={selectedCard != -1 ? ((e) => setSelectedCard(-1)) : undefined}
-        className={selectedCard == -1 && styles.hidden}
-      >Back to results</button>
+      {selectedCard != -1 && <button className={styles.button}
+        onClick={((e) => setSelectedCard(-1))}
+      >Back to results</button>}
+      {selectedCard == -1 && <button className={styles.button}
+        onClick={((e) => dispatch({ type: "next page" }))}
+      >Done</button>}
     </section>
   );
 }
