@@ -3,10 +3,12 @@ import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import { FiInstagram } from "react-icons/fi";
-import { FaFacebookF } from "react-icons/fa";
+import { FaFacebookF, FaFacebookMessenger } from "react-icons/fa";
 import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { motion } from "motion/react";
+import { FacebookShareButton, FacebookMessengerShareButton } from "react-share";
+import { Helmet } from "react-helmet-async";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -68,8 +70,11 @@ function ReversibleCard({ front, back, selectedClass, selectCard }) {
   );
 }
 
-export default function SharePage() {
+
+export function SharePage() {
   const pageData = usePageData();
+  const shareUrl = "https://bluestar.theguidon.com";
+  const title = "BlueStar Forecast";
 
   return (
     <>
@@ -102,15 +107,33 @@ export default function SharePage() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.75 }}
           >Do these messages resonate with you? Share this forecast and invite your friends to try their luck!</motion.p>
+          <section className={styles.shareButtons}>
+            <IconContext.Provider value={{ color: "white" }}>
+              <FacebookShareButton url={shareUrl}>
+                <FaFacebookF />
+              </FacebookShareButton>
+              <FacebookMessengerShareButton url={shareUrl}>
+                <FaFacebookMessenger />
+              </FacebookMessengerShareButton>
+            </IconContext.Provider>
+          </section>
         </section>
-      </section>
+      </section >
       <footer className={styles.resultsFooter}>
         <p style={{ marginRight: 16 }}>More from Vantage Magazine</p>
         <IconContext.Provider value={{ color: "white" }}>
-          <FiInstagram />
-          <FaFacebookF />
-          <FaXTwitter />
-          <FaTiktok />
+          <a href="https://www.instagram.com/VantMag/">
+            <FiInstagram />
+          </a>
+          <a href="https://www.facebook.com/VantMag/">
+            <FaFacebookF />
+          </a>
+          <a href="https://twitter.com/VantMag/">
+            <FaXTwitter />
+          </a>
+          <a href="https://www.tiktok.com/@vantmag/">
+            <FaTiktok />
+          </a>
         </IconContext.Provider>
       </footer>
     </>
@@ -180,4 +203,14 @@ export function Results() {
       >Done</button>}
     </section>
   );
+}
+
+export default function ResultShare() {
+  const pageData = usePageData();
+
+  if (pageData.currentPage - 2 == data.questions.length) {
+    return <Results />
+  } else {
+    return <SharePage />
+  }
 }

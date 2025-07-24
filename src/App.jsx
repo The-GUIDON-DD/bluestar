@@ -11,6 +11,7 @@ import Results from './components/Results';
 import data from "./data/data.json";
 import { usePageData } from './PageContext';
 import CloudFrame from './components/CloudFrame';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 
 function Page() {
   const pageData = usePageData();
@@ -53,12 +54,19 @@ function App() {
       <audio loop autoPlay>
         <source src="/assets/bluestar.wav" type="audio/wav" />
       </audio>
-      <PageDataProvider>
-        <CloudFrame />
-        <main>
-          <Page />
-        </main>
-      </PageDataProvider>
+      <HelmetProvider>
+        <Helmet>
+          <meta property="og:url" content="https://bluestar.theguidon.com" />
+          <meta property="og:type" content="article" />
+          <meta property="og:title" content="BlueStar Forecast" />
+        </Helmet>
+        <PageDataProvider>
+          <CloudFrame />
+          <main>
+            <Page />
+          </main>
+        </PageDataProvider>
+      </HelmetProvider>
     </div>
   );
 }
