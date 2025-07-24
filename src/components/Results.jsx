@@ -2,6 +2,10 @@ import { useState } from "react";
 import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
+import { FiInstagram } from "react-icons/fi";
+import { FaFacebookF } from "react-icons/fa";
+import { FaXTwitter, FaTiktok } from "react-icons/fa6";
+import { IconContext } from "react-icons";
 import { motion } from "motion/react";
 
 const headers = ["Prediction", "Signs", "Advice"];
@@ -101,7 +105,13 @@ export default function SharePage() {
         </section>
       </section>
       <footer className={styles.resultsFooter}>
-        <p>More from Vantage Magazine</p>
+        <p style={{ marginRight: 16 }}>More from Vantage Magazine</p>
+        <IconContext.Provider value={{ color: "white" }}>
+          <FiInstagram />
+          <FaFacebookF />
+          <FaXTwitter />
+          <FaTiktok />
+        </IconContext.Provider>
       </footer>
     </>
   );
