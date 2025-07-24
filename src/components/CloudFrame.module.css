@@ -1,0 +1,22 @@
+div.cloudFrame {
+  position: relative;
+  min-height: 100vh;
+  z-index: 100;
+}
+
+img.cloud {
+  position: absolute;
+  mix-blend-mode: plus-lighter;
+  opacity: 0.5;
+  animation: 3s ease-in-out 0s infinite alternate bob;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}

@@ -3,18 +3,34 @@
 main {
   min-height: 100vh;
   width: 100%;
-  background: url("/assets/bg@72x 1.svg") no-repeat, var(--bg-color-alt);
+  background: center / cover no-repeat url("/assets/bg@72x 1.svg"), var(--bg-color-alt);
   padding: 40px 25%;
+  margin: 0;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
   overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+div.overlay-frame {
+  min-height: 100vh;
+  max-width: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+main>p {
+  font-size: 24px;
 }
 
 main * {
   text-align: center;
   color: white;
   font-family: "Forum", serif;
+  z-index: 100;
 }
 
 button {

@@ -10,13 +10,16 @@ import Carousel from './components/Carousel';
 import Results from './components/Results';
 import data from "./data/data.json";
 import { usePageData } from './PageContext';
+import CloudFrame from './components/CloudFrame';
 
 function Page() {
   const pageData = usePageData();
   const currentPage = pageData.currentPage;
 
   if (currentPage == 0) {
-    return <Home key="home" />
+    return (
+      <Home key="home" />
+    );
   }
   if (currentPage == 1) {
     return <InfoForm key="from" />
@@ -46,11 +49,14 @@ function App() {
 
 
   return (
-    <main>
+    <div className=".overlay-frame">
       <PageDataProvider>
-        <Page />
+        <CloudFrame />
+        <main>
+          <Page />
+        </main>
       </PageDataProvider>
-    </main>
+    </div>
   );
 }
 
