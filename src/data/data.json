@@ -65,9 +65,9 @@
 		{
 			"content": "Sun, Moon, or Star?",
 			"type": "hover-row",
-			"gap": 15,
-			"itemHeight": 350,
-			"itemWidth": 382,
+			"gap": 0,
+			"itemHeight": 372,
+			"itemWidth": 256,
 			"answers": [
 				{
 					"content": "Sun",
@@ -715,8 +715,8 @@
 			"content": "You're cramming a paper, what are you blasting on your earphones?",
 			"type": "hover-row",
 			"gap": 5,
-			"itemHeight": 338,
-			"itemWidth": 408,
+			"itemHeight": 426,
+			"itemWidth": 373,
 			"answers": [
 				{
 					"content": "\"Falling Behind\" by Laufey",
