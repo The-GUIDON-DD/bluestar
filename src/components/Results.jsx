@@ -134,7 +134,7 @@ export function SharePage() {
               <FacebookShareButton url={shareUrl}>
                 <FaFacebookF />
               </FacebookShareButton>
-              <FacebookMessengerShareButton url={shareUrl}>
+              <FacebookMessengerShareButton url={shareUrl} appId={import.meta.env.VITE_FB_APP_ID}>
                 <FaFacebookMessenger />
               </FacebookMessengerShareButton>
               <div onClick={downloadResult}>
