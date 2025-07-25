@@ -324,9 +324,12 @@
 		{
 			"content": "Sun, Moon, or Star?",
 			"type": "hover-row",
-			"gap": 20,
 			"itemHeight": 450,
 			"itemWidth": 350,
+			"styles": {
+				"filter": "brightness(1.5) contrast(0.9)",
+				"gap": 20
+			},
 			"answers": [
 				{
 					"content": "Sun",
@@ -807,9 +810,12 @@
 		{
 			"content": "If you could keep one in your room, which pet would you chouse?",
 			"type": "hover-row",
-			"gap": 15,
 			"itemHeight": 407,
 			"itemWidth": 266,
+			"styles": {
+				"gap": 15,
+				"filter": "brightness(1.5) contrast(0.9)"
+			},
 			"answers": [
 				{
 					"content": "Dog",
@@ -973,9 +979,11 @@
 		{
 			"content": "You're cramming a paper, what are you blasting on your earphones?",
 			"type": "hover-row",
-			"gap": 5,
 			"itemHeight": 426,
 			"itemWidth": 373,
+			"styles": {
+				"gap": 5
+			},
 			"answers": [
 				{
 					"content": "\"Falling Behind\" by Laufey",
@@ -1057,6 +1065,9 @@
 		{
 			"content": "You have a three-hour vacant, how will you spend your time?",
 			"type": "hover-row",
+			"styles": {
+				"gap": 5
+			},
 			"answers": [
 				{
 					"content": "Go back home and sleep",

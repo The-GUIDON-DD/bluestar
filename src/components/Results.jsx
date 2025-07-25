@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { createRef, useRef, useState } from "react";
+import { useScreenshot, createFileName } from "use-react-screenshot";
 import useSound from "use-sound";
 import cardHover from "../assets/hoverCard.wav";
 import cardTurn from "../assets/cardTurn.wav";
@@ -6,11 +7,13 @@ import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import { FiInstagram } from "react-icons/fi";
-import { FaFacebookF, FaFacebookMessenger } from "react-icons/fa";
+import { FaFacebookF, FaFacebookMessenger, FaSave } from "react-icons/fa";
 import { FaXTwitter, FaTiktok } from "react-icons/fa6";
+import { MdOutlineSaveAlt } from "react-icons/md";
 import { IconContext } from "react-icons";
 import { motion } from "motion/react";
 import { FacebookShareButton, FacebookMessengerShareButton } from "react-share";
+import * as htmlToImage from "html-to-image";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -52,16 +55,16 @@ function Card({ text }) {
 }
 
 
-function ReversibleCard({ front, back, selectedClass, selectCard }) {
+function ReversibleCard({ front, back, selectCard }) {
   const [isFront, setIsFront] = useState(true);
   const [playHover] = useSound(cardHover);
   const [playTurn] = useSound(cardTurn);
 
   return (
-    <div className={`${styles.cardWrapper} ${selectedClass}`} onMouseEnter={() => { if (selectedClass == styles.default) { playHover() } }}>
+    <div className={`${styles.cardWrapper} ${isFront ? styles.default : styles.selected}`} onMouseEnter={() => playHover()}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
-        onClick={selectedClass != styles.default ? undefined : (e) => { playTurn(); selectCard(); setIsFront(selectedClass != styles.selected); }}
+        onClick={!isFront ? undefined : (e) => { playTurn(); selectCard(); setIsFront(!isFront); }}
       >
         <div className={`${styles.cardFront} ${styles.cardSide}`}>
           <h2>{front}</h2>
@@ -79,6 +82,21 @@ export function SharePage() {
   const pageData = usePageData();
   const shareUrl = "https://bluestar.theguidon.com";
   const title = "BlueStar Forecast";
+  const [image, takeScreenshot] = useScreenshot({
+    type: "image/jpeg",
+    quality: 1.0
+  });
+
+  const download = (image, { name = "Your BlueStar Forecast", extension = "jpg" } = {}) => {
+    const a = document.createElement("a");
+    a.href = image;
+    a.download = createFileName(extension, name);
+    a.click();
+  }
+
+  function downloadResult() {
+    takeScreenshot(document.getElementsByTagName("body")[0]).then(download);
+  }
 
   return (
     <>
@@ -119,6 +137,9 @@ export function SharePage() {
               <FacebookMessengerShareButton url={shareUrl}>
                 <FaFacebookMessenger />
               </FacebookMessengerShareButton>
+              <div onClick={downloadResult}>
+                <FaSave />
+              </div>
             </IconContext.Provider>
           </section>
         </section>
@@ -151,40 +172,22 @@ export function SharePage() {
 
 
 export function Results() {
-  const [selectedCard, setSelectedCard] = useState(-1);
+  const [totalSelected, setTotalSelected] = useState(0);
   const pageData = usePageData();
   const dispatch = usePageDispatch();
   const [playTurn] = useSound(cardTurn);
 
-  function selectedClass(i) {
-    if (selectedCard == -1) {
-      return styles.default;
-    }
-
-    return selectedCard == i ? styles.selected : styles.unselected
+  function selectCard() {
+    setTotalSelected(totalSelected + 1);
   }
 
   return (
     <section className={styles.results}>
-      <div className={styles.headers}>
-        <div className={styles.centerHeader}>
-          <h1
-            className={styles.results}
-            style={{ opacity: `${selectedCard == -1 ? 1 : 0}` }}
-          >Results</h1>
-        </div>
-        {[0, 1, 2].map((i) => (
-          <div className={styles.centerHeader}>
-            <h1
-              className={styles.results}
-              style={{ opacity: `${selectedCard == i ? 1 : 0}` }}
-            >{headers[i]}</h1>
-          </div>
-        ))}
-      </div>
+      <h1
+        className={styles.results}
+      >Results</h1>
       <p
         style={{
-          opacity: `${selectedCard == -1 ? 1 : 0}`,
           transition: "opacity ease-in-out 500ms",
         }}
       >
@@ -200,17 +203,15 @@ export function Results() {
           <ReversibleCard key={i}
             front={headers[i]}
             back={calculateResult(pageData)[headers[i].toLowerCase()]}
-            selectedClass={selectedClass(i)}
-            selectCard={(e) => setSelectedCard(i)}
+            selectCard={selectCard}
           />
         ))}
       </motion.div>
-      {selectedCard != -1 && <button className={styles.button}
-        onClick={((e) => { playTurn(); setSelectedCard(-1) })}
-      >Back to results</button>}
-      {selectedCard == -1 && <button className={styles.button}
-        onClick={((e) => dispatch({ type: "next page" }))}
-      >Done</button>}
+      <button
+        className={styles.button}
+        onClick={totalSelected >= 3 ? ((e) => dispatch({ type: "next page" })) : undefined}
+        style={{ opacity: `${totalSelected < 3 ? 0 : 1}` }}
+      >Done</button>
     </section>
   );
 }

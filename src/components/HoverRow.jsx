@@ -12,6 +12,7 @@ export default function HoverRow() {
   const gap = data.questions[pageData.currentPage - 2].gap;
   const itemHeight = data.questions[pageData.currentPage - 2].itemHeight;
   const itemWidth = data.questions[pageData.currentPage - 2].itemWidth;
+  const styles = data.questions[pageData.currentPage - 2].styles;
 
   return (
     <>
@@ -25,9 +26,9 @@ export default function HoverRow() {
       <section style={{
         display: "grid",
         gridTemplateColumns: `repeat(${items.length}, 1fr)`,
-        gap: gap,
         width: "100%",
-        height: 400
+        height: 400,
+        ...styles
       }}>
         {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} />))}
       </section>
