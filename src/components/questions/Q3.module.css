@@ -1,7 +1,7 @@
 section.hoverFrame {
   position: relative;
   min-width: 543px;
-  max-width: 543px;
+  max-width: 100%;
   min-height: 546px;
   max-height: 546px;
 }
