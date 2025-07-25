@@ -2,6 +2,10 @@
   width: 80%;
 }
 
+.swiper img {
+  width: 100%;
+}
+
 .pagination {
   height: 24px;
   margin-bottom: 16px;

@@ -11,10 +11,13 @@ import Results from './components/Results';
 import data from "./data/data.json";
 import { usePageData } from './PageContext';
 import CloudFrame from './components/CloudFrame';
+import { useMediaQuery } from "react-responsive";
+import HoverFrameMobile from './components/HoverFrameMobile';
 
 function Page() {
   const pageData = usePageData();
   const currentPage = pageData.currentPage;
+  const isMobileHoverFrame = useMediaQuery({ query: '(max-width: 592px)' });
 
   if (currentPage == 0) {
     return (
@@ -30,10 +33,10 @@ function Page() {
 
   switch (data.questions[currentPage - 2].type) {
     case "hover-row": {
-      return <HoverRow key={`${currentPage}`} />
+      return <HoverRow key={`${currentPage}`} />;
     }
     case "hover-frame": {
-      return <HoverFrame key={`${currentPage}`} />
+      return isMobileHoverFrame ? <HoverFrameMobile key={`${currentPage}`} /> : <HoverFrame key={`${currentPage}`} />
     }
     case "carousel": {
       return <Carousel key={`${currentPage}`} />
