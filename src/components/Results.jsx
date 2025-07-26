@@ -11,9 +11,10 @@ import { FaFacebookF, FaFacebookMessenger, FaSave } from "react-icons/fa";
 import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { MdOutlineSaveAlt } from "react-icons/md";
 import { IconContext } from "react-icons";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { FacebookShareButton, FacebookMessengerShareButton } from "react-share";
-import * as htmlToImage from "html-to-image";
+import { useMediaQuery } from "react-responsive";
+import { shareOnMobile } from "react-mobile-share";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -77,6 +78,52 @@ function ReversibleCard({ front, back, selectCard }) {
   );
 }
 
+export function MobileResults() {
+  const [totalSelected, setTotalSelected] = useState(0);
+  const pageData = usePageData();
+  const dispatch = usePageDispatch();
+
+  function selectCard() {
+    setTotalSelected(totalSelected + 1);
+  }
+
+  return (
+    <section className={styles.results}>
+      <h1
+        className={styles.results}
+      >Results</h1>
+      <AnimatePresence>
+        {totalSelected < 3 &&
+          <ReversibleCard
+            key={totalSelected}
+            front={headers[totalSelected]}
+            back={calculateResult(pageData)[headers[totalSelected].toLowerCase()]}
+            selectCard={() => { }}
+          />
+        }
+        {totalSelected >= 2 && (
+          <motion.button
+            onClick={() => dispatch({ type: "next page" })}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >Done</motion.button>
+        )}
+        {totalSelected < 2 &&
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            onClick={selectCard}
+          >Next</motion.button>
+        }
+      </AnimatePresence>
+    </section>
+  );
+}
+
 
 export function SharePage() {
   const pageData = usePageData();
@@ -86,6 +133,8 @@ export function SharePage() {
     type: "image/jpeg",
     quality: 1.0
   });
+
+  const isMobile = useMediaQuery({ query: "(max-width: 827px)" })
 
   const download = (image, { name = "Your BlueStar Forecast", extension = "jpg" } = {}) => {
     const a = document.createElement("a");
@@ -98,6 +147,18 @@ export function SharePage() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then(download);
   }
 
+  function MobileCardDisplay() {
+    return (
+      <section className={styles.mobileShareCards}>
+        <Card text={calculateResult(pageData)[headers[0].toLowerCase()]} />
+        <section>
+          <Card text={calculateResult(pageData)[headers[1].toLowerCase()]} />
+          <Card text={calculateResult(pageData)[headers[2].toLowerCase()]} />
+        </section>
+      </section>
+    );
+  }
+
   return (
     <>
       <section className={styles.results}>
@@ -105,6 +166,7 @@ export function SharePage() {
           initial={{ y: 15, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.75 }}
+          style={{ maxWidth: "90vw" }}
         >The stars have spoken and your fate has unfolded, but always<br />remember that this forecast is simply a guide.<br />The power to shape your future remains ultimately yours.</motion.p>
         <motion.div
           className={styles.container}
@@ -115,7 +177,7 @@ export function SharePage() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.75, delay: 0.5 }}
         >
-          {[0, 1, 2].map((i) => (
+          {isMobile ? <MobileCardDisplay /> : [0, 1, 2].map((i) => (
             <Card key={i}
               text={calculateResult(pageData)[headers[i].toLowerCase()]}
             />
@@ -138,10 +200,19 @@ export function SharePage() {
                 <FaFacebookMessenger />
               </FacebookMessengerShareButton>
               <div onClick={downloadResult}>
-                <FaSave />
+                <MdOutlineSaveAlt />
               </div>
             </IconContext.Provider>
           </section>
+          <button
+            onClick={() =>
+              shareOnMobile({
+                text: "Check out BlueStar Forecast",
+                url: "https://bluestar.theguidon.com",
+                title: "BlueStar Forecast",
+              })
+            }
+          >Share</button>
         </section>
       </section >
       <motion.footer
@@ -218,9 +289,10 @@ export function Results() {
 
 export default function ResultShare() {
   const pageData = usePageData();
+  const isMobile = useMediaQuery({ query: "(max-width: 859px)" });
 
   if (pageData.currentPage - 2 == data.questions.length) {
-    return <Results />
+    return isMobile ? <MobileResults /> : <Results />;
   } else {
     return <SharePage />
   }
