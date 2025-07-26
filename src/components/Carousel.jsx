@@ -34,7 +34,7 @@ export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState(-1);
 
 
-  const frameBg = `center / 100% 100% no-repeat url(${questionData.frame})`;
+  const frameBg = `center / cover no-repeat url(${questionData.frame})`;
   const cardHeight = questionData.cardHeight;
   const cardWidth = questionData.cardWidth;
   const question = questionData.content;
@@ -76,9 +76,9 @@ export default function Carousel() {
               background: `${frameBg}, linear-gradient(to bottom, var(--bgStart), var(--bgEnd))`,
               "--bgStart": bgStart,
               "--bgEnd": bgEnd,
-              height: cardHeight,
               width: cardWidth,
-              maxWidth: "100%",
+              maxWidth: "70vw",
+              aspectRatio: `${cardWidth} / ${cardHeight}`,
               display: "flex",
             }}
           >

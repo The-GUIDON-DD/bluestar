@@ -138,3 +138,13 @@ section.banner p.hide {
 .button {
   margin-top: 16px;
 }
+
+@media (max-width: 435px) {
+  p.choice {
+    font-size: 10vmin;
+  }
+
+  section.banner p {
+    font-size: 8vmin;
+  }
+}

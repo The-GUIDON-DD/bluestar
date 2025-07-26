@@ -249,6 +249,10 @@ section.mobileShareCards>section {
   gap: 25px;
 }
 
+button.mobileShare {
+  margin: 0 16px;
+}
+
 section.shareButtons {
   display: flex;
   align-items: center;

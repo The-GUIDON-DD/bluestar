@@ -205,6 +205,7 @@ export function SharePage() {
             </IconContext.Provider>
           </section>
           <button
+            className={styles.mobileShare}
             onClick={() =>
               shareOnMobile({
                 text: "Check out BlueStar Forecast",
