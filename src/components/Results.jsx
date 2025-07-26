@@ -62,7 +62,12 @@ function ReversibleCard({ front, back, selectCard }) {
   const [playTurn] = useSound(cardTurn);
 
   return (
-    <div className={`${styles.cardWrapper} ${isFront ? styles.default : styles.selected}`} onMouseEnter={() => playHover()}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className={`${styles.cardWrapper} ${isFront ? styles.default : styles.selected}`} onMouseEnter={() => playHover()}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
         onClick={!isFront ? undefined : (e) => { playTurn(); selectCard(); setIsFront(!isFront); }}
@@ -74,7 +79,7 @@ function ReversibleCard({ front, back, selectCard }) {
           <p>{back}</p>
         </div>
       </article>
-    </div>
+    </motion.div>
   );
 }
 
@@ -217,7 +222,7 @@ export function SharePage() {
           >Share</button>}
         </section>
       </section >
-      <motion.footer
+      {!isMobile && <motion.footer
         className={styles.resultsFooter}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -238,7 +243,7 @@ export function SharePage() {
             <FaTiktok />
           </a>
         </IconContext.Provider>
-      </motion.footer>
+      </motion.footer>}
     </>
   );
 }
