@@ -1,6 +1,7 @@
 import HoverTransition from "./HoverTransition";
 import { usePageData, usePageDispatch } from "../PageContext.js";
 import hoverRowStyles from "./HoverRow.module.css";
+import carouStyles from "./questions/Q2.module.css";
 import { motion } from "motion/react";
 import data from "../data/data.json";
 import { useMediaQuery } from "react-responsive";
@@ -10,7 +11,7 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 
 import { EffectFade, Pagination } from "swiper/modules";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function HoverRow() {
 
@@ -18,6 +19,7 @@ export default function HoverRow() {
   const pageData = usePageData();
   const dispatch = usePageDispatch();
   const swiperRef = useRef();
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const question = data.questions[pageData.currentPage - 2].content;
   const items = data.questions[pageData.currentPage - 2].answers;
@@ -42,23 +44,40 @@ export default function HoverRow() {
         >
           {question}
         </motion.p>
-        <Swiper
-          className={hoverRowStyles.swiper}
-          pagination={{
-            el: `.${hoverRowStyles.pagination}`,
-            clickable: true,
-            bulletClass: `${hoverRowStyles.bullet}`,
-          }}
-          effect={"fade"}
-          modules={[EffectFade, Pagination]}
-          onSwiper={(swiper) => { swiperRef.current = swiper; }}
-        >
-          {items.map((item) => (
-            <SwiperSlide>
-              <img src={item.after} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <section className={carouStyles.hor}>
+          <div
+            className={carouStyles.arrowLeft}
+            style={{
+              opacity: `${activeIndex > 0 ? 1 : 0}`
+            }}
+            onClick={() => swiperRef.current.slidePrev()}
+          ></div>
+          <Swiper
+            className={hoverRowStyles.swiper}
+            pagination={{
+              el: `.${hoverRowStyles.pagination}`,
+              clickable: true,
+              bulletClass: `${hoverRowStyles.bullet}`,
+            }}
+            effect={"fade"}
+            modules={[EffectFade, Pagination]}
+            onSwiper={(swiper) => { swiperRef.current = swiper; setActiveIndex(swiper.activeIndex); }}
+            onSlideChange={(swiper) => { setActiveIndex(swiper.activeIndex); }}
+          >
+            {items.map((item) => (
+              <SwiperSlide>
+                <img src={item.after} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <div
+            className={carouStyles.arrowRight}
+            style={{
+              opacity: `${activeIndex < items.length - 1 ? 1 : 0}`
+            }}
+            onClick={() => swiperRef.current.slideNext()}
+          ></div>
+        </section>
         <div className={hoverRowStyles.pagination}></div>
         <button onClick={selectClick}>Select</button>
       </>
