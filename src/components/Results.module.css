@@ -65,6 +65,7 @@ article.resultCard {
   display: flex;
   justify-content: center;
   align-items: center;
+  aspect-ratio: 293 / 383;
 }
 
 div.cardSide {
@@ -211,6 +212,7 @@ button.button {
 @media (max-width: 827px) {
   article.resultCard {
     max-width: 40vw;
+    height: auto;
   }
 
   article.resultCard p {
@@ -240,6 +242,7 @@ section.mobileShareCards {
   align-items: center;
   width: 100%;
   max-width: 80vw;
+  gap: 0;
 }
 
 section.mobileShareCards>section {
@@ -247,6 +250,11 @@ section.mobileShareCards>section {
   flex-flow: row nowrap;
   justify-content: center;
   gap: 25px;
+}
+
+button.mobileShare {
+  margin-top: 16px;
+  margin-bottom: 16px;
 }
 
 section.shareButtons {

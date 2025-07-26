@@ -4,8 +4,9 @@
 
 .form {
   background: center / contain no-repeat url("/assets/formcontainer@72x 1.svg");
-  min-width: 565px;
-  min-height: 641px;
+  width: 100%;
+  aspect-ratio: 565 / 641;
+  min-width: 400px;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;

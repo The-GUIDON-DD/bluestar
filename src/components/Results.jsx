@@ -135,6 +135,7 @@ export function SharePage() {
   });
 
   const isMobile = useMediaQuery({ query: "(max-width: 827px)" })
+  const showMobileButton = useMediaQuery({ query: "(max-width: 768px)" });
 
   const download = (image, { name = "Your BlueStar Forecast", extension = "jpg" } = {}) => {
     const a = document.createElement("a");
@@ -204,7 +205,8 @@ export function SharePage() {
               </div>
             </IconContext.Provider>
           </section>
-          <button
+          {showMobileButton && <button
+            className={styles.mobileShare}
             onClick={() =>
               shareOnMobile({
                 text: "Check out BlueStar Forecast",
@@ -212,7 +214,7 @@ export function SharePage() {
                 title: "BlueStar Forecast",
               })
             }
-          >Share</button>
+          >Share</button>}
         </section>
       </section >
       <motion.footer
