@@ -65,8 +65,7 @@ function ReversibleCard({ front, back, selectCard }) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.75 }}
       className={`${styles.cardWrapper} ${isFront ? styles.default : styles.selected}`} onMouseEnter={() => playHover()}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
@@ -97,7 +96,7 @@ export function MobileResults() {
       <h1
         className={styles.results}
       >Results</h1>
-      <AnimatePresence>
+      <AnimatePresence mode="popLayout" propagate>
         {totalSelected < 3 &&
           <ReversibleCard
             key={totalSelected}
