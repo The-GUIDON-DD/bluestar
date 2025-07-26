@@ -78,6 +78,7 @@ export default function Carousel() {
               "--bgEnd": bgEnd,
               height: cardHeight,
               width: cardWidth,
+              maxWidth: "100%",
               display: "flex",
             }}
           >

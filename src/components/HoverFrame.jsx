@@ -1,8 +1,12 @@
+import { useMediaQuery } from "react-responsive";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
 import { motion } from "motion/react";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
+import "swiper/css";
+import "swiper/css/effect-fade";
 
 export default function HoverFrame() {
   const [isRightHover, setRightHover] = useState(false);
@@ -10,6 +14,8 @@ export default function HoverFrame() {
 
   const dispatch = usePageDispatch();
   const pageData = usePageData();
+
+  const isMobile = useMediaQuery({ query: '(max-width: 592px)' });
 
   const questionData = data.questions[pageData.currentPage - 2];
 

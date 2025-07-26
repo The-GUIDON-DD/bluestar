@@ -1,17 +1,69 @@
 import HoverTransition from "./HoverTransition";
-import { usePageData } from "../PageContext.js";
+import { usePageData, usePageDispatch } from "../PageContext.js";
+import hoverRowStyles from "./HoverRow.module.css";
 import { motion } from "motion/react";
 import data from "../data/data.json";
+import { useMediaQuery } from "react-responsive";
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import "swiper/css";
+import "swiper/css/effect-fade";
+
+import { EffectFade, Pagination } from "swiper/modules";
+import { useRef } from "react";
 
 export default function HoverRow() {
 
+  const isMobile = useMediaQuery({ query: '(max-width: 735px)' });
   const pageData = usePageData();
+  const dispatch = usePageDispatch();
+  const swiperRef = useRef();
 
   const question = data.questions[pageData.currentPage - 2].content;
   const items = data.questions[pageData.currentPage - 2].answers;
-  const gap = data.questions[pageData.currentPage - 2].gap;
-  const itemHeight = data.questions[pageData.currentPage - 2].itemHeight;
-  const itemWidth = data.questions[pageData.currentPage - 2].itemWidth;
+  const styles = data.questions[pageData.currentPage - 2].styles;
+
+  function selectClick() {
+    dispatch({
+      type: "add score",
+      scores: items[swiperRef.current.activeIndex],
+    });
+    dispatch({ type: "next page" });
+  }
+
+  if (isMobile) {
+    // switch to carousel
+    return (
+      <>
+        <motion.p
+          initial={{ y: -15, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          {question}
+        </motion.p>
+        <Swiper
+          className={hoverRowStyles.swiper}
+          pagination={{
+            el: `.${hoverRowStyles.pagination}`,
+            clickable: true,
+            bulletClass: `${hoverRowStyles.bullet}`,
+          }}
+          effect={"fade"}
+          modules={[EffectFade, Pagination]}
+          onSwiper={(swiper) => { swiperRef.current = swiper; }}
+        >
+          {items.map((item) => (
+            <SwiperSlide>
+              <img src={item.after} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <div className={hoverRowStyles.pagination}></div>
+        <button onClick={selectClick}>Select</button>
+      </>
+    )
+  }
 
   return (
     <>
@@ -25,9 +77,9 @@ export default function HoverRow() {
       <section style={{
         display: "grid",
         gridTemplateColumns: `repeat(${items.length}, 1fr)`,
-        gap: gap,
         width: "100%",
-        height: 400
+        height: 400,
+        ...styles
       }}>
         {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} />))}
       </section>
