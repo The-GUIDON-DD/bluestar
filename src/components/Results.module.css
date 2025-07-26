@@ -134,28 +134,30 @@ div.cardSide {
   opacity: 0 !important;
 }
 
-.default:nth-child(1):hover {
-  transform: translateY(-50px);
-}
+@media (min-width: 890px) {
+  .default:nth-child(1):hover {
+    transform: translateY(-50px);
+  }
 
-.selected:nth-child(1):hover {
-  transform: rotateY(180deg) translateY(-50px);
-}
+  .selected:nth-child(1):hover {
+    transform: rotateY(180deg) translateY(-50px);
+  }
 
-.default:nth-child(2):hover {
-  transform: translateY(-50px);
-}
+  .default:nth-child(2):hover {
+    transform: translateY(-50px);
+  }
 
-.selected:nth-child(2):hover {
-  transform: rotateY(180deg) translateY(-50px);
-}
+  .selected:nth-child(2):hover {
+    transform: rotateY(180deg) translateY(-50px);
+  }
 
-.default:nth-child(3):hover {
-  transform: translateY(-50px);
-}
+  .default:nth-child(3):hover {
+    transform: translateY(-50px);
+  }
 
-.selected:nth-child(3):hover {
-  transform: rotateY(180deg) translateY(-50px);
+  .selected:nth-child(3):hover {
+    transform: rotateY(180deg) translateY(-50px);
+  }
 }
 
 button {

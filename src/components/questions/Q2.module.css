@@ -96,7 +96,7 @@ section.swiperPagination {
 }
 
 span.paginationBullet {
-  background-color: rgba(217, 217, 217, 0.25);
+  background-color: rgba(217, 217, 217, 0.75);
 }
 
 span.paginationBullet,
@@ -145,6 +145,6 @@ section.banner p.hide {
   }
 
   section.banner p {
-    font-size: 8vmin;
+    font-size: 6vmin;
   }
 }
