@@ -11,8 +11,30 @@ section.hoverFrame {
   height: 60%;
 }
 
+.carouselContainer {
+  width: 321px;
+  max-width: 70vw;
+  aspect-ratio: 321 / 616;
+  position: relative;
+}
+
+.carouselContainer .frame {
+  background: center / contain no-repeat url("/assets/Frame 4 Mobile.png");
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 500;
+}
+
+.carouselContainer img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
 .swiperSlide {
   width: 100%;
+  max-width: "70vw";
   height: 100%;
   background: center / contain no-repeat url("/assets/Frame 4 Mobile.png");
 }
