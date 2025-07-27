@@ -136,7 +136,6 @@ export function SharePage() {
   });
 
   const isMobile = useMediaQuery({ query: "(max-width: 827px)" })
-  const showMobileButton = useMediaQuery({ query: "(max-width: 768px)" });
 
   const download = (image, { name = "Your BlueStar Forecast", extension = "jpg" } = {}) => {
     const a = document.createElement("a");
@@ -147,8 +146,15 @@ export function SharePage() {
 
   function onShare() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
-      if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text", files: [image] })) {
-        navigator.share({ title: "BlueStar Forecast", text: "sample text", files: [image] });
+      const shareData = {
+        title: "BlueStar Forecast",
+        text: "sample text",
+        files: [
+          new File([image], "BlueStar Forecast.jpg", { type: "image/jpeg" })
+        ]
+      };
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        navigator.share(shareData);
       } else {
         download();
       }
