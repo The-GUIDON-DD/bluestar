@@ -146,9 +146,9 @@ export function SharePage() {
   }
 
   function onShare() {
-    takeScreenshot(document.getElementsByTagName("body")[0]).then(() => {
+    takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
       if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text", files: [image] })) {
-        navigator.share({ title: "BlueStar ForeCast", text: "sample text", files: [image] });
+        navigator.share({ title: "BlueStar Forecast", text: "sample text", files: [image] });
       } else {
         download();
       }
