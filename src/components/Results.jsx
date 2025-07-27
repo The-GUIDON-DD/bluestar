@@ -149,12 +149,12 @@ export function SharePage() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
       if (image) {
         if (navigator.share && navigator.canShare) {
-          fetch(image)
+          fetch("https://i.imgur.com/tVRmPyt.png")
             .then(res => res.blob())
             .then(blob => {
               const shareData = {
                 title: "BlueStar Forecast",
-                files: [new File([blob], "BlueStar Forecast.jpg", { type: "image/jpeg" })]
+                files: [new File([blob], "BlueStar Forecast.jpg", { type: blob.type })]
               }
               if (navigator.canShare(shareData)) {
                 navigator.share(shareData);
