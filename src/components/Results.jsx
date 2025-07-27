@@ -140,7 +140,7 @@ export function SharePage() {
     return `/results/${maxCat}${maxIndex}.png`;
   }
 
-  const download = (image, { name = "Your BlueStar Forecast", extension = "png" } = {}) => {
+  const download = ({ name = "Your BlueStar Forecast", extension = "png" } = {}) => {
     const a = document.createElement("a");
     a.href = getShareImageUrl();
     a.download = createFileName(extension, name);
@@ -148,29 +148,23 @@ export function SharePage() {
   }
 
   function onShare() {
-    fetch(getShareImageUrl()).then((image) => {
-      if (image) {
-        if (navigator.share && navigator.canShare) {
-          image
-            .then((res) => res.blob())
-            .then(blob => {
-              const shareData = {
-                title: title,
-                files: [new File([blob], "BlueStar Forecast.png", { type: blob.type })]
-              }
-              if (navigator.canShare(shareData)) {
-                navigator.share(shareData);
-              } else {
-                download(image);
-              }
-            });
-        } else {
-          download(image);
-        }
-      } else {
-        console.log("image is unavailable");
-      }
-    });
+    if (navigator.share && navigator.canShare) {
+      fetch(getShareImageUrl())
+        .then((image) => image.blob())
+        .then(blob => {
+          const shareData = {
+            title: title,
+            files: [new File([blob], "BlueStar Forecast.png", { type: blob.type })]
+          }
+          if (navigator.canShare(shareData)) {
+            navigator.share(shareData);
+          } else {
+            download();
+          }
+        })
+    } else {
+      download();
+    }
   }
 
   function MobileCardDisplay() {
