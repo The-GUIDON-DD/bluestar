@@ -3,7 +3,7 @@ import styles from "./InfoForm.module.css";
 import "./selectstyled.css";
 import { usePageDispatch } from "../PageContext";
 import Select from "react-select";
-import { useContext } from "react";
+
 
 export default function InfoForm() {
   // This form does NOTHING, don't save any info
@@ -41,7 +41,7 @@ export default function InfoForm() {
         <label className={styles.label} htmlFor="name">Name:</label>
         <input className={styles.input} name="name" type="text" />
         <label className={styles.label} htmlFor="birthdate">Birthdate:</label>
-        <input className={styles.input} name="name" type="date" max="2025-01-01" />
+        <input type="date" />
         <label className={styles.label} htmlFor="zodiac">Zodiac:</label>
         <Select unstyled options={zodiac} className="react-select-container" classNamePrefix="react-select" />
         <button className={styles.button} onClick={() => dispatch({ type: "next page" })}>Begin</button>

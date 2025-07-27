@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useScreenshot, createFileName } from "use-react-screenshot";
 import useSound from "use-sound";
 import cardHover from "../assets/hoverCard.wav";
 import cardTurn from "../assets/cardTurn.wav";
@@ -12,7 +11,6 @@ import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { AnimatePresence, motion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
-import { shareOnMobile } from "react-mobile-share";
 
 const headers = ["Prediction", "Signs", "Advice"];
 const categories = ["friends", "love", "acads", "career", "family"];
@@ -129,7 +127,6 @@ export function MobileResults() {
 
 export function SharePage() {
   const pageData = usePageData();
-  const shareUrl = "https://bluestar-seven.vercel.app";
   const title = "BlueStar Forecast";
 
   const isMobile = useMediaQuery({ query: "(max-width: 827px)" })

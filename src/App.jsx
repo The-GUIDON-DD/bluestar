@@ -66,34 +66,4 @@ function App() {
   );
 }
 
-function Playground() {
-  // Used to test out components
-  const [answers, setAnswers] = useState([]);
-  const [currentPage, setPage] = useState(0);
-
-  function addAnswer(answer) {
-    setAnswers([...answers, answer]);
-  }
-
-  function updateAnswer(answer) {
-    if (currentPage <= answers.length) {
-      const newAnswers = [...answers];
-      newAnswers[currentPage - 2] = answer;
-      setAnswers(newAnswers);
-    } else {
-      addAnswer(answer);
-    }
-  }
-
-  function goToNextPage() { setPage(currentPage + 1); }
-  function goToBackPage() { setPage(currentPage - 1); }
-  function resetPage() { setPage(0); }
-
-  return (
-    <main>
-      <InfoForm />
-    </main>
-  );
-}
-
 export default App
