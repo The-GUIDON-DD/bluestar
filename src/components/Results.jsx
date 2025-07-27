@@ -152,7 +152,7 @@ export function SharePage() {
         text: "sample text",
         images: [image]
       };
-      if (navigator.share) {
+      if (navigator.share && image) {
         shareOnMobile(shareData);
       } else {
         download();
