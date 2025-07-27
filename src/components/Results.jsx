@@ -152,6 +152,14 @@ export function SharePage() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then(download);
   }
 
+  function onShare() {
+    if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text" })) {
+      navigator.share({ title: "BlueStar ForeCast", text: "sample text" });
+    } else {
+      downloadResult();
+    }
+  }
+
   function MobileCardDisplay() {
     return (
       <section className={styles.mobileShareCards}>
@@ -196,31 +204,10 @@ export function SharePage() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.75 }}
           >Do these messages resonate with you? Share this forecast and invite your friends to try their luck!</motion.p>
-          <section className={styles.shareButtons}>
-            <IconContext.Provider value={{ color: "white" }}>
-              <FacebookShareButton url={shareUrl}>
-                <FaFacebookF />
-              </FacebookShareButton>
-              <FacebookMessengerShareButton url={shareUrl} appId={import.meta.env.VITE_FB_APP_ID}>
-                <FaFacebookMessenger />
-              </FacebookMessengerShareButton>
-              <div onClick={downloadResult}>
-                <MdOutlineSaveAlt />
-              </div>
-            </IconContext.Provider>
-          </section>
-          {showMobileButton && <button
+          <button
             className={styles.mobileShare}
-            onClick={() => {
-              takeScreenshot(document.getElementsByTagName("body")[0]);
-              navigator.share({
-                text: "Check out BlueStar Forecast",
-                url: "https://bluestar-seven.vercel.app",
-                title: "BlueStar Forecast",
-                images: [image],
-              });
-            }}
-          >Share</button>}
+            onClick={onShare}
+          >Share</button>
         </section>
       </section >
       {!isMobile && <motion.footer
