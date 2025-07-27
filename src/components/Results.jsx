@@ -145,17 +145,14 @@ export function SharePage() {
     a.click();
   }
 
-  function downloadResult() {
-    takeScreenshot(document.getElementsByTagName("body")[0]).then(download);
-  }
-
   function onShare() {
-    takeScreenshot(document.getElementsByTagName("body")[0])
-    if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text", files: [image] })) {
-      navigator.share({ title: "BlueStar ForeCast", text: "sample text", files: [image] });
-    } else {
-      downloadResult();
-    }
+    takeScreenshot(document.getElementsByTagName("body")[0]).then(() => {
+      if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text", files: [image] })) {
+        navigator.share({ title: "BlueStar ForeCast", text: "sample text", files: [image] });
+      } else {
+        download();
+      }
+    });
   }
 
   function MobileCardDisplay() {
