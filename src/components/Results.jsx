@@ -12,6 +12,7 @@ import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { AnimatePresence, motion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
+import { shareOnMobile } from "react-mobile-share";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -149,12 +150,10 @@ export function SharePage() {
       const shareData = {
         title: "BlueStar Forecast",
         text: "sample text",
-        files: [
-          new File([image], "BlueStar Forecast.jpg", { type: "image/jpeg" })
-        ]
+        images: [image]
       };
-      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-        navigator.share(shareData);
+      if (navigator.share) {
+        shareOnMobile(shareData);
       } else {
         download();
       }
