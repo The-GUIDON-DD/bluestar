@@ -149,7 +149,7 @@ export function SharePage() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
       if (image) {
         if (navigator.share && navigator.canShare) {
-          fetch("https://i.imgur.com/tVRmPyt.png")
+          fetch(image)
             .then(res => res.blob())
             .then(blob => {
               const shareData = {
