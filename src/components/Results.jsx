@@ -131,7 +131,7 @@ export function MobileResults() {
 
 export function SharePage() {
   const pageData = usePageData();
-  const shareUrl = "https://bluestar.theguidon.com";
+  const shareUrl = "https://bluestar-seven.vercel.app";
   const title = "BlueStar Forecast";
   const [image, takeScreenshot] = useScreenshot({
     type: "image/jpeg",
@@ -211,13 +211,15 @@ export function SharePage() {
           </section>
           {showMobileButton && <button
             className={styles.mobileShare}
-            onClick={() =>
-              shareOnMobile({
+            onClick={() => {
+              takeScreenshot(document.getElementsByTagName("body")[0]);
+              navigator.share({
                 text: "Check out BlueStar Forecast",
-                url: "https://bluestar.theguidon.com",
+                url: "https://bluestar-seven.vercel.app",
                 title: "BlueStar Forecast",
-              })
-            }
+                images: [image],
+              });
+            }}
           >Share</button>}
         </section>
       </section >
