@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Forum&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Forum&display=swap');
 
 main {
   min-height: 100vh;
@@ -30,7 +30,7 @@ main>p {
 main * {
   text-align: center;
   color: white;
-  font-family: "Forum", serif;
+  font-family: "Charm", serif;
   z-index: 100;
 }
 
@@ -38,6 +38,8 @@ button {
   color: black;
   border-radius: 20px;
   background-color: #d9d9d9;
+  text-align: center;
+  line-height: 1em;
 }
 
 p.questionVisible {
@@ -46,6 +48,24 @@ p.questionVisible {
 
 p.questionInvisible {
   opacity: 0;
+}
+
+footer {
+  width: 100%;
+  padding: 8px 32px;
+  position: fixed;
+  bottom: 0;
+  background: linear-gradient(to right, #000419, #18254D);
+}
+
+@media (max-width: 749px) {
+  footer {
+    display: none;
+  }
+}
+
+footer p {
+  margin: 0;
 }
 
 @keyframes bob {

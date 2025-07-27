@@ -223,15 +223,11 @@ button.button {
 }
 
 footer.resultsFooter {
-  width: 100%;
-  padding: 8px 32px;
   display: flex;
   align-items: center;
   justify-content: end;
   gap: 8px;
-  position: fixed;
   bottom: 0;
-  background: linear-gradient(to right, #000419, #18254D);
 }
 
 footer.resultsFooter p {
