@@ -131,10 +131,6 @@ export function SharePage() {
   const pageData = usePageData();
   const shareUrl = "https://bluestar-seven.vercel.app";
   const title = "BlueStar Forecast";
-  const [image, takeScreenshot] = useScreenshot({
-    type: "image/jpeg",
-    quality: 1.0
-  });
 
   const isMobile = useMediaQuery({ query: "(max-width: 827px)" })
 
@@ -152,15 +148,14 @@ export function SharePage() {
   }
 
   function onShare() {
-    console.log(getShareImageUrl());
     fetch(getShareImageUrl()).then((image) => {
       if (image) {
         if (navigator.share && navigator.canShare) {
-          fetch(image)
-            .then(res => res.blob())
+          image
+            .then((res) => res.blob())
             .then(blob => {
               const shareData = {
-                title: "BlueStar Forecast",
+                title: title,
                 files: [new File([blob], "BlueStar Forecast.png", { type: blob.type })]
               }
               if (navigator.canShare(shareData)) {
