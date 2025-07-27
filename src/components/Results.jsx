@@ -147,15 +147,26 @@ export function SharePage() {
 
   function onShare() {
     takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
-      const shareData = {
-        title: "BlueStar Forecast",
-        text: "sample text",
-        images: [image]
-      };
-      if (navigator.share && image) {
-        shareOnMobile(shareData);
+      if (image) {
+        if (navigator.share && navigator.canShare) {
+          fetch(image)
+            .then(res => res.blob())
+            .then(blob => {
+              const shareData = {
+                title: "BlueStar Forecast",
+                files: [new File([blob], "BlueStar Forecast.jpg", { type: "image/jpeg" })]
+              }
+              if (navigator.canShare(shareData)) {
+                navigator.share(shareData);
+              } else {
+                download(image);
+              }
+            });
+        } else {
+          download(image);
+        }
       } else {
-        download();
+        console.log("image is unavailable");
       }
     });
   }
