@@ -15,6 +15,7 @@ import { useMediaQuery } from "react-responsive";
 import { shareOnMobile } from "react-mobile-share";
 
 const headers = ["Prediction", "Signs", "Advice"];
+const categories = ["friends", "love", "acads", "career", "family"];
 
 function max(arr) {
   let maxElem = arr[0];
@@ -26,7 +27,7 @@ function max(arr) {
   return maxElem;
 }
 
-function maxCategory(categories, pageData) {
+function maxCategory(pageData) {
   let maxElem = categories[0];
 
   for (const cat of categories) {
@@ -39,8 +40,7 @@ function maxCategory(categories, pageData) {
 }
 
 function calculateResult(pageData) {
-  const categories = ["friends", "love", "acads", "career", "family"];
-  const highestCategory = maxCategory(categories, pageData);
+  const highestCategory = maxCategory(pageData);
   const highestIndex = pageData.scores[highestCategory][1] > pageData.scores[highestCategory][0] ? 1 : 0;
   return data.outcomes[highestCategory][highestIndex];
 }
@@ -138,15 +138,22 @@ export function SharePage() {
 
   const isMobile = useMediaQuery({ query: "(max-width: 827px)" })
 
-  const download = (image, { name = "Your BlueStar Forecast", extension = "jpg" } = {}) => {
+  function getShareImageUrl() {
+    const maxCat = maxCategory(pageData);
+    const maxIndex = pageData.scores[maxCat][1] > pageData.scores[maxCat][0] ? 1 : 0;
+    return `/results/${maxCat}${maxIndex}.png`;
+  }
+
+  const download = (image, { name = "Your BlueStar Forecast", extension = "png" } = {}) => {
     const a = document.createElement("a");
-    a.href = image;
+    a.href = getShareImageUrl();
     a.download = createFileName(extension, name);
     a.click();
   }
 
   function onShare() {
-    takeScreenshot(document.getElementsByTagName("body")[0]).then((image) => {
+    console.log(getShareImageUrl());
+    fetch(getShareImageUrl()).then((image) => {
       if (image) {
         if (navigator.share && navigator.canShare) {
           fetch(image)
@@ -154,7 +161,7 @@ export function SharePage() {
             .then(blob => {
               const shareData = {
                 title: "BlueStar Forecast",
-                files: [new File([blob], "BlueStar Forecast.jpg", { type: blob.type })]
+                files: [new File([blob], "BlueStar Forecast.png", { type: blob.type })]
               }
               if (navigator.canShare(shareData)) {
                 navigator.share(shareData);

@@ -17,6 +17,11 @@ div.homeGraphic {
 section.intro {
   height: auto;
   margin: 0;
+  width: 70%;
+}
+
+section.intro p {
+  font-size: 1.3em;
 }
 
 img.pulsingLight {

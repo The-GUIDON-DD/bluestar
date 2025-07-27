@@ -27,6 +27,9 @@ export default function Home() {
         </AnimatePresence>
         <button>Let's go!</button>
       </div>
+      <footer>
+        <p style={{ textAlign: "left" }}>Written by Rozz Lapitan and Audrey Ruiz. Designed by Shami Sawalha. Developed by Cheska Huang.</p>
+      </footer>
     </>
   )
 }
