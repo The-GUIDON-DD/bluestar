@@ -7,6 +7,7 @@
   width: 100%;
   aspect-ratio: 565 / 641;
   min-width: 400px;
+  max-width: 565px;
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
