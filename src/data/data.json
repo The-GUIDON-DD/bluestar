@@ -327,10 +327,11 @@
 			"itemHeight": 450,
 			"itemWidth": 350,
 			"styles": {
-				"gap": 20,
+				"gap": 20
+			},
+			"darkStyles": {
 				"filter": "brightness(1.5) contrast(0.9)"
 			},
-			"darkStyles": {},
 			"answers": [
 				{
 					"content": "Sun",

@@ -1,4 +1,4 @@
-import { createRef, useRef, useState } from "react";
+import { useState } from "react";
 import { useScreenshot, createFileName } from "use-react-screenshot";
 import useSound from "use-sound";
 import cardHover from "../assets/hoverCard.wav";
@@ -7,14 +7,11 @@ import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import { FiInstagram } from "react-icons/fi";
-import { FaFacebookF, FaFacebookMessenger, FaSave } from "react-icons/fa";
+import { FaFacebookF } from "react-icons/fa";
 import { FaXTwitter, FaTiktok } from "react-icons/fa6";
-import { MdOutlineSaveAlt } from "react-icons/md";
 import { IconContext } from "react-icons";
 import { AnimatePresence, motion } from "motion/react";
-import { FacebookShareButton, FacebookMessengerShareButton } from "react-share";
 import { useMediaQuery } from "react-responsive";
-import { shareOnMobile } from "react-mobile-share";
 
 const headers = ["Prediction", "Signs", "Advice"];
 
@@ -153,8 +150,9 @@ export function SharePage() {
   }
 
   function onShare() {
-    if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text" })) {
-      navigator.share({ title: "BlueStar ForeCast", text: "sample text" });
+    takeScreenshot(document.getElementsByTagName("body")[0])
+    if (navigator.share && navigator.canShare && navigator.canShare({ title: "BlueStar Forecast", text: "sample text", files: [image] })) {
+      navigator.share({ title: "BlueStar ForeCast", text: "sample text", files: [image] });
     } else {
       downloadResult();
     }
