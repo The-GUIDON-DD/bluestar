@@ -40,7 +40,7 @@ function ReversibleCard({ front, back, selectCard }) {
       className={`${styles.cardWrapper} ${isFront ? styles.default : styles.selected}`} onMouseEnter={() => playHover()}>
       <article
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
-        onClick={!isFront ? undefined : (e) => { playTurn(); selectCard(); setIsFront(!isFront); }}
+        onClick={(e) => { playTurn(); selectCard(); setIsFront(!isFront); }}
       >
         <div className={`${styles.cardFront} ${styles.cardSide}`}>
           <h2>{front}</h2>
