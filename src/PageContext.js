@@ -50,6 +50,7 @@ export function pageReducer(state, action) {
       };
     }
     case "add answer": {
+      // note answers should be numbers aka index of choice
       // page number - home page - info page + 1 to make 1-indexed
       // please say this makes sense
       const questionNum = state.currentPage - 1;
