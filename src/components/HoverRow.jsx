@@ -101,7 +101,7 @@ export default function HoverRow() {
         height: 400,
         ...styles
       }}>
-        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} styles={darkStyles} />))}
+        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} />))}
       </section>
     </>
   );

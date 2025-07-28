@@ -3,6 +3,7 @@
   background-color: rgb(0, 255, 255, 0.16);
   border-radius: 24px;
   padding: 0 8px;
+  z-index: 500;
 }
 
 .react-select-container p {
@@ -22,7 +23,7 @@
   color: black;
   text-align: left;
   padding-left: 16px;
-  font-family: sans-serif;
+  font-family: "Charm", serif;
 }
 
 .react-select__option:hover {
