@@ -11,37 +11,12 @@ import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { AnimatePresence, motion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
+import { calculateScore, maxCategory, maxIndexByCategory } from "../utils";
+
+// TODO: will break these up into separate components maybe
 
 const headers = ["Prediction", "Signs", "Advice"];
 const categories = ["friends", "love", "acads", "career", "family"];
-
-function max(arr) {
-  let maxElem = arr[0];
-
-  for (const elem of arr) {
-    if (elem > maxElem) { maxElem = elem; }
-  }
-
-  return maxElem;
-}
-
-function maxCategory(pageData) {
-  let maxElem = categories[0];
-
-  for (const cat of categories) {
-    if (max(pageData.scores[cat]) > max(pageData.scores[maxElem])) {
-      maxElem = cat;
-    }
-  }
-
-  return maxElem;
-}
-
-function calculateResult(pageData) {
-  const highestCategory = maxCategory(pageData);
-  const highestIndex = pageData.scores[highestCategory][1] > pageData.scores[highestCategory][0] ? 1 : 0;
-  return data.outcomes[highestCategory][highestIndex];
-}
 
 function Card({ text }) {
   return (
