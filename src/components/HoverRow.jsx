@@ -26,10 +26,10 @@ export default function HoverRow() {
   const styles = data.questions[pageData.currentPage - 2].styles;
   const darkStyles = data.questions[pageData.currentPage - 2].darkStyles;
 
-  function selectClick() {
+  function selectClick(ix) {
     dispatch({
-      type: "add score",
-      scores: items[swiperRef.current.activeIndex],
+      type: "add answer",
+      answer: ix
     });
     dispatch({ type: "next page" });
   }
@@ -80,7 +80,7 @@ export default function HoverRow() {
           ></div>
         </section>
         <div className={hoverRowStyles.pagination}></div>
-        <button onClick={selectClick}>Select</button>
+        <button onClick={() => selectClick(activeIndex)}>Select</button>
       </>
     )
   }
