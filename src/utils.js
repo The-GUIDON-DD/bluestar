@@ -6,7 +6,7 @@ function getScoreFromAnswer(question, answer) {
   return data.questions[question].answers[answer];
 }
 
-function addScores(score1, score2) {
+export function addScores(score1, score2) {
   let result = {
     friends: [0, 0],
     love: [0, 0],
