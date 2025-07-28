@@ -2,14 +2,13 @@ import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
 import carouStyles from "./questions/Q2.module.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-import { EffectFade, Pagination } from "swiper/modules";
 import { useRef } from "react";
 
 export default function HoverFrameMobile() {
@@ -23,7 +22,6 @@ export default function HoverFrameMobile() {
   const question = data.questions[pageData.currentPage - 2].content;
   const leftAfter = questionData.answers[0].after;
   const rightAfter = questionData.answers[1].after;
-  const frame = "/assets/Frame 4 Mobile.png";
 
   return (
     <>
@@ -64,7 +62,7 @@ export default function HoverFrameMobile() {
           onClick={() => swiperRef.current.slideNext()}
         ></div>
       </section>
-      <button onClick={() => { dispatch({ type: "add score", scores: questionData.answers[activeIndex] }); dispatch({ type: "next page" }); }}>Select</button>
+      <button onClick={() => { dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
     </>
   )
 }

@@ -15,15 +15,11 @@ export default function HoverFrame() {
   const dispatch = usePageDispatch();
   const pageData = usePageData();
 
-  const isMobile = useMediaQuery({ query: '(max-width: 592px)' });
-
   const questionData = data.questions[pageData.currentPage - 2];
 
   const question = data.questions[pageData.currentPage - 2].content;
-  const leftText = questionData.answers[0].content;
   const leftBefore = questionData.answers[0].before;
   const leftAfter = questionData.answers[0].after;
-  const rightText = questionData.answers[1].content;
   const rightBefore = questionData.answers[1].before;
   const rightAfter = questionData.answers[1].after;
 
@@ -57,9 +53,9 @@ export default function HoverFrame() {
     const x = e.clientX - frame.left;
     const choices = questionData.answers;
     if (x < (frame.width / 2)) {
-      dispatch({ type: "add score", scores: choices[0] });
+      dispatch({ type: "add answer", answer: 0 });
     } else {
-      dispatch({ type: "add score", scores: choices[1] });
+      dispatch({ type: "add answer", answer: 1 });
     }
 
     dispatch({ type: "next page" });
