@@ -757,7 +757,7 @@
 					]
 				},
 				{
-					"content": "Message your friends to ask for directions",
+					"content": "Message your friends to ask\nfor directions",
 					"imagePath": "/assets/text.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
