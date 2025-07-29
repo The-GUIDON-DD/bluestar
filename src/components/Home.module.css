@@ -20,15 +20,22 @@ section.intro {
   width: 70%;
 }
 
+@media (max-width: 959px) {
+  width: 100%;
+}
+
 section.intro p {
   font-size: 1.3em;
+  margin-bottom: 0;
+  margin-top: 8px;
 }
 
 img.pulsingLight {
   object-fit: contain;
-  height: auto;
-  animation: 4s ease-in-out 3s infinite alternate pulsing;
+  height: 350px;
+  animation: 4s ease-in-out -3s infinite alternate pulsing;
   transition: transform 500px;
+  margin: 0;
 }
 
 div.homeGraphic:hover {
@@ -39,6 +46,7 @@ div.nextPage {
   position: relative;
   height: 40px;
   width: 150px;
+  margin-top: -20px;
 }
 
 div.nextPage>button {
