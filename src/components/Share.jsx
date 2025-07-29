@@ -4,16 +4,15 @@ import { FaFacebookF } from "react-icons/fa";
 import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { useMediaQuery } from "react-responsive";
-import { getOutcomes, getFileName } from "../utils";
+import { getOutcomes, getFileName, getOutcomePath } from "../utils";
 import { motion } from "motion/react";
 import styles from "./Results.module.css";
 
-const headers = ["Prediction", "Signs", "Advice"];
+const headers = ["prediction", "signs", "advice"];
 
-function Card({ text }) {
+function Card({ bgImage }) {
   return (
-    <article className={`${styles.card} ${styles.resultCard}`}>
-      <p>{text}</p>
+    <article className={`${styles.card} ${styles.resultCard}`} style={{ background: `center / contain no-repeat url(${bgImage})` }}>
     </article>
   );
 }
@@ -55,10 +54,10 @@ export default function SharePage() {
   function MobileCardDisplay() {
     return (
       <section className={styles.mobileShareCards}>
-        <Card text={outcomes[headers[0].toLowerCase()]} />
+        <Card bgImage={getOutcomePath(pageData.answers, headers[0])} />
         <section>
-          <Card text={outcomes[headers[1].toLowerCase()]} />
-          <Card text={outcomes[headers[2].toLowerCase()]} />
+          <Card bgImage={getOutcomePath(pageData.answers, headers[1])} />
+          <Card bgImage={getOutcomePath(pageData.answers, headers[2])} />
         </section>
       </section>
     );
@@ -84,7 +83,7 @@ export default function SharePage() {
         >
           {isMobile ? <MobileCardDisplay /> : [0, 1, 2].map((i) => (
             <Card key={i}
-              text={outcomes[headers[i].toLowerCase()]}
+              bgImage={getOutcomePath(pageData.answers, headers[i])}
             />
           ))}
         </motion.div>

@@ -2,15 +2,14 @@ import { useState } from "react";
 import styles from "./Results.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import { AnimatePresence, motion } from "motion/react";
-import { getOutcomes } from "../utils";
+import { getOutcomePath, getOutcomes } from "../utils";
 import ReversibleCard from "./ReversibleCard";
 
-const headers = ["Prediction", "Signs", "Advice"];
+const headers = ["prediction", "signs", "advice"];
 
 export default function MobileResults() {
   const [totalSelected, setTotalSelected] = useState(0);
   const pageData = usePageData();
-  const outcomes = getOutcomes(pageData.answers);
   const dispatch = usePageDispatch();
 
   function selectCard() {
@@ -26,8 +25,8 @@ export default function MobileResults() {
         {totalSelected < 3 &&
           <ReversibleCard
             key={totalSelected}
-            front={headers[totalSelected]}
-            back={outcomes[headers[totalSelected].toLowerCase()]}
+            front={`/assets/${headers[totalSelected]}.svg`}
+            back={getOutcomePath(pageData.answers, headers[totalSelected])}
             selectCard={() => { }}
           />
         }

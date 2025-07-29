@@ -98,7 +98,7 @@ export default function HoverRow() {
       <section style={{
         display: "grid",
         gridTemplateColumns: `repeat(${items.length}, 1fr)`,
-        width: "100%",
+        width: "80%",
         height: 400,
         ...styles
       }}>

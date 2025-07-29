@@ -82,5 +82,10 @@ export function getFileName(answers, extension = "png") {
   const scores = calculateScore(answers);
   const category = maxCategory(scores);
   const ix = maxIndexByCategory(category, scores);
-  return `${category}${ix}.${extension}`;
+  return `${category}${ix + 1}.${extension}`;
+}
+
+export function getOutcomePath(answers, header) {
+  const fileName = getFileName(answers, "svg");
+  return `/assets/outcomes/${header}/${fileName}`;
 }

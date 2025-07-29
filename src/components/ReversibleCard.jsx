@@ -20,11 +20,9 @@ export default function ReversibleCard({ front, back, selectCard }) {
         className={`${styles.card} ${isFront ? styles.front : styles.back}`}
         onClick={(e) => { playTurn(); selectCard(); setIsFront(!isFront); }}
       >
-        <div className={`${styles.cardFront} ${styles.cardSide}`}>
-          <h2>{front}</h2>
+        <div className={`${styles.cardFront} ${styles.cardSide}`} style={{ background: `center /contain no-repeat url("${front}")` }}>
         </div>
-        <div className={`${styles.cardBack} ${styles.cardSide}`}>
-          <p>{back}</p>
+        <div className={`${styles.cardBack} ${styles.cardSide}`} style={{ background: `center /contain no-repeat url("${back}")` }}>
         </div>
       </article>
     </motion.div>
