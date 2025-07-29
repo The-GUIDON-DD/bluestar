@@ -7,12 +7,12 @@ import data from "../data/data.json";
  * Like the Sun component in Q1. A component that changes its
  * image when hovered on.
  */
-export default function HoverTransition({ before, after, ix, darkStyles }) {
+export default function HoverTransition({ before, after, ix, darkStyles, lightStyles }) {
   const dispatch = usePageDispatch();
   const pageData = usePageData();
 
-  function selectChoice(i) {
-    dispatch({ type: "add score", scores: data.questions[pageData.currentPage - 2].answers[i] });
+  function selectChoice(ix) {
+    dispatch({ type: "add answer", answer: ix });
     dispatch({ type: "next page" });
   }
 
@@ -30,7 +30,7 @@ export default function HoverTransition({ before, after, ix, darkStyles }) {
       ></div>
       <div
         className={styles.after}
-        style={{ background: `center / contain no-repeat url("${after}")` }}
+        style={{ background: `center / contain no-repeat url("${after}")`, ...lightStyles }}
       ></div>
     </motion.div>
   );

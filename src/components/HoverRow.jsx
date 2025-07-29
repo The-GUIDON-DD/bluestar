@@ -25,11 +25,12 @@ export default function HoverRow() {
   const items = data.questions[pageData.currentPage - 2].answers;
   const styles = data.questions[pageData.currentPage - 2].styles;
   const darkStyles = data.questions[pageData.currentPage - 2].darkStyles;
+  const lightStyles = data.questions[pageData.currentPage - 2].lightStyles;
 
-  function selectClick() {
+  function selectClick(ix) {
     dispatch({
-      type: "add score",
-      scores: items[swiperRef.current.activeIndex],
+      type: "add answer",
+      answer: ix
     });
     dispatch({ type: "next page" });
   }
@@ -80,7 +81,10 @@ export default function HoverRow() {
           ></div>
         </section>
         <div className={hoverRowStyles.pagination}></div>
-        <button onClick={selectClick}>Select</button>
+        <section className="button-row">
+          <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
+          <button onClick={() => selectClick(activeIndex)}>Select</button>
+        </section>
       </>
     )
   }
@@ -97,12 +101,13 @@ export default function HoverRow() {
       <section style={{
         display: "grid",
         gridTemplateColumns: `repeat(${items.length}, 1fr)`,
-        width: "100%",
+        width: "80%",
         height: 400,
         ...styles
       }}>
-        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} />))}
+        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} lightStyles={lightStyles} />))}
       </section>
+      <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
     </>
   );
 }

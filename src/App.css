@@ -5,7 +5,7 @@ main {
   max-height: 100vh;
   width: 100%;
   background: center / cover no-repeat url("/assets/bg@72x 1.svg"), var(--bg-color-alt);
-  padding: 40px 15%;
+  padding: 40px 5%;
   margin: 0;
   display: flex;
   flex-flow: column nowrap;
@@ -40,6 +40,7 @@ button {
   background-color: #d9d9d9;
   text-align: center;
   line-height: 1em;
+  margin-top: 20px;
 }
 
 p.questionVisible {
@@ -68,6 +69,14 @@ footer p {
   margin: 0;
 }
 
+.playButton {
+  background: none;
+  border: none;
+  position: fixed;
+  right: 1%;
+  top: 2%;
+}
+
 @keyframes bob {
   from {
     transform: translateY(0);
@@ -76,4 +85,11 @@ footer p {
   to {
     transform: translateY(-8px);
   }
+}
+
+section.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

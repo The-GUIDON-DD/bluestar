@@ -9,7 +9,6 @@ import { usePageData, usePageDispatch } from "../PageContext";
 import { motion } from "motion/react";
 
 function Card({ text, imagePath, showText, maxWidth }) {
-  const pageData = usePageData();
   return (
     <article
       className={styles.card}
@@ -40,10 +39,7 @@ export default function Carousel() {
   const question = questionData.content;
 
   function selectChoice(i) {
-
-    const choice = questionData.answers[i];
-
-    dispatch({ type: "add score", scores: choice });
+    dispatch({ type: "add answer", answer: i });
     dispatch({ type: "next page" });
   }
 
@@ -116,7 +112,10 @@ export default function Carousel() {
               <p>{currentText}</p>
             </section>)}
           <section className={styles.swiperPagination}></section>
-          <button className={styles.button} onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
+          <section className="button-row">
+            <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
+            <button onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
+          </section>
         </section>
       </motion.section>
     </>

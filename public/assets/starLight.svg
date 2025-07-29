@@ -6,7 +6,7 @@
 <path d="M145.35 16.8682C216.235 16.8682 273.7 64.1572 273.7 122.491V398.736H17V122.491C17 64.1573 74.4641 16.8684 145.35 16.8682Z" fill="url(#paint0_radial_334_339)"/>
 </g>
 <g clip-path="url(#clip0_334_339)">
-<path d="M156.338 194.473L201.55 154.413L166.867 203.82L248 215.838L167.486 226.521L200.311 274.593L156.958 237.871L147.048 324L136.52 237.871L90.0695 276.596L124.752 227.189L43 215.838L124.133 204.488L88.2115 153.746L135.9 195.141L145.81 101L156.338 194.473Z" fill="url(#paint1_linear_334_339)"/>
+<path d="M158.526 189.216L206.604 149.695L169.722 198.437L256 210.293L170.381 220.832L205.287 268.257L159.184 232.03L148.647 317L137.45 232.03L88.0544 270.234L124.937 221.491L38 210.293L124.278 199.096L86.0786 149.036L136.792 189.874L147.329 97L158.526 189.216Z" fill="url(#paint1_linear_334_339)"/>
 </g>
 <defs>
 <filter id="filter0_f_334_339" x="0.650098" y="0.636273" width="290.25" height="415.839" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
@@ -23,12 +23,12 @@
 <stop stop-color="#596AC0" stop-opacity="0.11"/>
 <stop offset="1" stop-color="#081540"/>
 </radialGradient>
-<linearGradient id="paint1_linear_334_339" x1="108.464" y1="305.451" x2="195.262" y2="124.746" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_334_339" x1="107.616" y1="298.7" x2="189.187" y2="115.645" gradientUnits="userSpaceOnUse">
 <stop stop-color="#CEA539"/>
 <stop offset="1" stop-color="#FEE68C"/>
 </linearGradient>
 <clipPath id="clip0_334_339">
-<rect width="205" height="223" fill="white" transform="translate(43 101)"/>
+<rect width="218" height="220" fill="white" transform="translate(38 97)"/>
 </clipPath>
 </defs>
 </svg>

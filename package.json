@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest"
   },
   "dependencies": {
     "dayjs": "^1.11.13",
@@ -19,10 +20,12 @@
     "react-responsive": "^10.0.1",
     "react-select": "^5.10.2",
     "swiper": "^11.2.10",
-    "use-sound": "^5.0.0"
+    "use-sound": "^5.0.0",
+    "vitest": "^3.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
+    "@faker-js/faker": "^9.9.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.5.2",

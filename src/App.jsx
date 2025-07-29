@@ -12,12 +12,16 @@ import data from "./data/data.json";
 import { usePageData } from './PageContext';
 import CloudFrame from './components/CloudFrame';
 import { useMediaQuery } from "react-responsive";
+import MobileResults from "./components/MobileResults";
 import HoverFrameMobile from './components/HoverFrameMobile';
+import SharePage from './components/Share';
+import BgPlayButton from './components/bgMusicButton';
 
 function Page() {
   const pageData = usePageData();
   const currentPage = pageData.currentPage;
   const isMobileHoverFrame = useMediaQuery({ query: '(max-width: 592px)' });
+  const isMobileResults = useMediaQuery({ query: "(max-width: 859px)" });
 
   if (currentPage == 0) {
     return (
@@ -28,7 +32,11 @@ function Page() {
     return <InfoForm key="from" />
   }
   if (currentPage - 2 >= data.questions.length) {
-    return <Results key="results" />
+    if (currentPage - 2 == data.questions.length) {
+      return isMobileResults ? <MobileResults /> : <Results key="results" />
+    } else {
+      return <SharePage />
+    }
   }
 
   switch (data.questions[currentPage - 2].type) {
@@ -59,6 +67,7 @@ function App() {
       <PageDataProvider>
         <CloudFrame />
         <main>
+          <BgPlayButton />
           <Page />
         </main>
       </PageDataProvider>

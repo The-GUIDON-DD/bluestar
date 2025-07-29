@@ -168,34 +168,11 @@ button.hidden {
   opacity: 0;
 }
 
-@keyframes bob1 {
-  from {
-    transform: translatex(50px) translateY(30px) rotate(-30deg) translateY(0);
-  }
-
-  to {
-    transform: translatex(50px) translateY(30px) rotate(-30deg) translateY(-8px);
-  }
-}
-
-@keyframes bob2 {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes bob3 {
-  from {
-    transform: translatex(-50px) translateY(30px) rotate(30deg) translateY(0);
-  }
-
-  to {
-    transform: translatex(-50px) translateY(30px) rotate(30deg) translateY(-8px);
-  }
+.results>p,
+.shareArea>p {
+  font-size: clamp(16px, 4vw, 24px);
+  margin: 12px 0;
+  padding: 0;
 }
 
 button.button {
