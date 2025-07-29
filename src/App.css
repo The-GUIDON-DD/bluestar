@@ -68,6 +68,14 @@ footer p {
   margin: 0;
 }
 
+.playButton {
+  background: none;
+  border: none;
+  position: fixed;
+  right: 16px;
+  top: 8px;
+}
+
 @keyframes bob {
   from {
     transform: translateY(0);

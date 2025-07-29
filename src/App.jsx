@@ -15,6 +15,7 @@ import { useMediaQuery } from "react-responsive";
 import MobileResults from "./components/MobileResults";
 import HoverFrameMobile from './components/HoverFrameMobile';
 import SharePage from './components/Share';
+import BgPlayButton from './components/bgMusicButton';
 
 function Page() {
   const pageData = usePageData();
@@ -66,6 +67,7 @@ function App() {
       <PageDataProvider>
         <CloudFrame />
         <main>
+          <BgPlayButton />
           <Page />
         </main>
       </PageDataProvider>
