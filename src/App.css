@@ -5,7 +5,7 @@ main {
   max-height: 100vh;
   width: 100%;
   background: center / cover no-repeat url("/assets/bg@72x 1.svg"), var(--bg-color-alt);
-  padding: 40px 15%;
+  padding: 40px 10%;
   margin: 0;
   display: flex;
   flex-flow: column nowrap;

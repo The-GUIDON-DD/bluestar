@@ -68,6 +68,8 @@ section.ver {
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
+  width: 60%;
+  min-width: 300px;
 }
 
 div.arrowLeft {
@@ -112,8 +114,9 @@ span.paginationBulletActive {
 }
 
 section.banner {
-  min-height: 120px;
+  height: 160px;
   width: 100%;
+  min-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,9 +129,10 @@ section.banner p {
   text-align: center;
   max-width: 80%;
   color: black;
-  font-size: 1.5em;
+  font-size: clamp(min(5vmin, 24px), 4px, max(5vmin, 24px));
   opacity: 1;
   transition: opacity 0.5s;
+  white-space: pre-wrap;
 }
 
 section.banner p.hide {
@@ -145,6 +149,6 @@ section.banner p.hide {
   }
 
   section.banner p {
-    font-size: 6vmin;
+    font-size: clamp(16px, 4px, 6vmin);
   }
 }

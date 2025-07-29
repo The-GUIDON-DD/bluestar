@@ -704,7 +704,7 @@
 			"textPlacement": "banner",
 			"answers": [
 				{
-					"content": "Ask for assistance from the guards",
+					"content": "Ask for assistance from\nthe guards",
 					"imagePath": "/assets/guard.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
@@ -730,7 +730,7 @@
 					]
 				},
 				{
-					"content": "Try to figure it out yourself through Google Maps",
+					"content": "Try to figure it out yourself\nthrough Google Maps",
 					"imagePath": "/assets/location.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
@@ -782,7 +782,7 @@
 					]
 				},
 				{
-					"content": "Ask a stranger you find attractive for help",
+					"content": "Ask a stranger you find attractive\nfor help",
 					"imagePath": "/assets/heartface.svg",
 					"bgStart": "rgba(0,0,0,0)",
 					"bgEnd": "rgba(0,0,0,0)",
