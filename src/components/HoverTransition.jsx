@@ -1,6 +1,8 @@
 import styles from "./HoverTransition.module.css";
 import { usePageData, usePageDispatch } from "../PageContext";
 import { motion } from "motion/react";
+import useSound from "use-sound";
+import glitterSound from "../assets/glitter.wav";
 import data from "../data/data.json";
 
 /**
@@ -10,8 +12,10 @@ import data from "../data/data.json";
 export default function HoverTransition({ before, after, ix, darkStyles, lightStyles }) {
   const dispatch = usePageDispatch();
   const pageData = usePageData();
+  const [playGlitter] = useSound(glitterSound);
 
   function selectChoice(ix) {
+    playGlitter();
     dispatch({ type: "add answer", answer: ix });
     dispatch({ type: "next page" });
   }
