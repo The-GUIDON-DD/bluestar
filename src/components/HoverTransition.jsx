@@ -12,7 +12,7 @@ export default function HoverTransition({ before, after, ix, darkStyles }) {
   const pageData = usePageData();
 
   function selectChoice(ix) {
-    dispatch({ type: "add score", answer: ix });
+    dispatch({ type: "add answer", answer: ix });
     dispatch({ type: "next page" });
   }
 

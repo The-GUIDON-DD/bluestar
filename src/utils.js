@@ -70,3 +70,17 @@ export function maxCategory(scores) {
 
   return maxCat;
 }
+
+export function getOutcomes(answers) {
+  const scores = calculateScore(answers);
+  const category = maxCategory(scores);
+  const ix = maxIndexByCategory(category);
+  return data.outcomes[category][ix];
+}
+
+export function getFileName(answers, extension = "png") {
+  const scores = calculateScore(answers);
+  const category = maxCategory(scores);
+  const ix = maxIndexByCategory(category);
+  return `${category}${ix}.${extension}`;
+}

@@ -2,38 +2,12 @@ import { createContext, useContext } from "react";
 
 export const initialPageData = {
   currentPage: 0,
-  scores: {
-    friends: [0, 0],
-    love: [0, 0],
-    acads: [0, 0],
-    career: [0, 0],
-    family: [0, 0],
-  },
   answers: [],
 };
 
 export function pageReducer(state, action) {
   const categories = ["friends", "love", "acads", "career", "family"];
   switch (action.type) {
-    case "add score": {
-      const newScores = {
-        friends: [0, 0],
-        love: [0, 0],
-        acads: [0, 0],
-        career: [0, 0],
-        family: [0, 0],
-      };
-      for (const category of categories) {
-        [0, 1].forEach((i) => {
-          newScores[category][i] =
-            state.scores[category][i] + action.scores[category][i];
-        });
-      }
-      return {
-        ...state,
-        scores: newScores,
-      };
-    }
     case "next page": {
       return {
         ...state,
