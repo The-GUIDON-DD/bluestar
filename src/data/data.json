@@ -332,6 +332,7 @@
 			"darkStyles": {
 				"filter": "brightness(1.5) contrast(0.9)"
 			},
+			"lightStyles": {},
 			"answers": [
 				{
 					"content": "Sun",
@@ -699,8 +700,8 @@
 			"content": "You get lost on campus, what would you do?",
 			"type": "carousel",
 			"frame": "/assets/q5_carouselframe.svg",
-			"cardHeight": 391,
-			"cardWidth": 285,
+			"cardHeight": 440,
+			"cardWidth": 315,
 			"textPlacement": "banner",
 			"answers": [
 				{
@@ -817,7 +818,8 @@
 			"styles": {
 				"gap": 15
 			},
-			"darkStyles": {
+			"darkStyles": {},
+			"lightStyles": {
 				"filter": "brightness(1.5) contrast(0.9)"
 			},
 			"answers": [
@@ -848,8 +850,8 @@
 				},
 				{
 					"content": "Cat",
-					"before": "/assets/cat.svg",
-					"after": "/assets/catLight.svg",
+					"before": "/assets/cat.png",
+					"after": "/assets/catLight.png",
 					"friends": [
 						4,
 						8
@@ -1075,6 +1077,7 @@
 			"darkStyles": {
 				"filter": "brightness(1.5) contrast(0.9)"
 			},
+			"lightStyles": {},
 			"answers": [
 				{
 					"content": "Go back home and sleep",

@@ -25,6 +25,7 @@ export default function HoverRow() {
   const items = data.questions[pageData.currentPage - 2].answers;
   const styles = data.questions[pageData.currentPage - 2].styles;
   const darkStyles = data.questions[pageData.currentPage - 2].darkStyles;
+  const lightStyles = data.questions[pageData.currentPage - 2].lightStyles;
 
   function selectClick(ix) {
     dispatch({
@@ -101,7 +102,7 @@ export default function HoverRow() {
         height: 400,
         ...styles
       }}>
-        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} />))}
+        {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} lightStyles={lightStyles} />))}
       </section>
     </>
   );

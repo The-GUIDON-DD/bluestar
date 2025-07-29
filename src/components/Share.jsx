@@ -72,7 +72,7 @@ export default function SharePage() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.75 }}
           style={{ maxWidth: "90vw" }}
-        >The stars have spoken and your fate has unfolded, but always<br />remember that this forecast is simply a guide.<br />The power to shape your future remains ultimately yours.</motion.p>
+        >The stars have spoken<br />and your fate has unfolded, but always<br />remember that this forecast is simply a guide.<br />The power to shape your future<br />remains ultimately yours.</motion.p>
         <motion.div
           className={styles.container}
           style={{
