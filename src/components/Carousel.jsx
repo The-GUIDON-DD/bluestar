@@ -106,9 +106,9 @@ export default function Carousel() {
             onClick={() => swiperRef.current.slideNext()}
           ></div>
         </section>
-        <section className={styles.ver}>
+        <section className={styles.ver} style={{ maxWidth: `${currentQ == 4 ? '400px' : '100%'}` }}>
           {questionData.textPlacement === "banner" &&
-            (<section className={styles.banner}>
+            (<section className={styles.banner} >
               <p>{currentText}</p>
             </section>)}
           <section className={styles.swiperPagination}></section>
@@ -117,7 +117,7 @@ export default function Carousel() {
             <button onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
           </section>
         </section>
-      </motion.section>
+      </motion.section >
     </>
   );
 }
