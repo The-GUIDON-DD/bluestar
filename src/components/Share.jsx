@@ -26,14 +26,14 @@ export default function SharePage() {
 
   const download = () => {
     const a = document.createElement("a");
-    a.href = getFileName();
-    a.download = getFileName();
+    a.href = `/results/${getFileName(pageData.answers)}`;
+    a.download = "BlueStar Forecast.png";
     a.click();
   }
 
   function onShare() {
     if (navigator.share && navigator.canShare) {
-      fetch(getFileName())
+      fetch(`/results/${getFileName(pageData.answers)}`)
         .then((image) => image.blob())
         .then(blob => {
           const shareData = {
