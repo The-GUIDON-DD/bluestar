@@ -591,7 +591,7 @@
 			"cardWidth": 315,
 			"answers": [
 				{
-					"content": "Prioritize your friend's party since his birthday is only once a year.",
+					"content": "Prioritize your friend's party since his birthday is only once\na year.",
 					"imagePath": "/assets/calendar.svg",
 					"bgStart": "rgba(89,106,192,.3)",
 					"bgEnd": "#081540",
