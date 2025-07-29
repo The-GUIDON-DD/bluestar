@@ -60,7 +60,7 @@ export function maxScoreByCategory(category, scores) {
 
 export function maxCategory(scores) {
   let maxCat = categories[0];
-  for (const category in categories) {
+  for (const category of categories) {
     if (
       maxScoreByCategory(category, scores) > maxScoreByCategory(maxCat, scores)
     ) {
@@ -74,13 +74,13 @@ export function maxCategory(scores) {
 export function getOutcomes(answers) {
   const scores = calculateScore(answers);
   const category = maxCategory(scores);
-  const ix = maxIndexByCategory(category);
+  const ix = maxIndexByCategory(category, scores);
   return data.outcomes[category][ix];
 }
 
 export function getFileName(answers, extension = "png") {
   const scores = calculateScore(answers);
   const category = maxCategory(scores);
-  const ix = maxIndexByCategory(category);
+  const ix = maxIndexByCategory(category, scores);
   return `${category}${ix}.${extension}`;
 }

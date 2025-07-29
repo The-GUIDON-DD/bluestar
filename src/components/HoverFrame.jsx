@@ -1,4 +1,3 @@
-import { useMediaQuery } from "react-responsive";
 import { usePageData, usePageDispatch } from "../PageContext";
 import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
@@ -51,7 +50,6 @@ export default function HoverFrame() {
   function clickIsLeftRight(e) {
     const frame = e.target.getBoundingClientRect();
     const x = e.clientX - frame.left;
-    const choices = questionData.answers;
     if (x < (frame.width / 2)) {
       dispatch({ type: "add answer", answer: 0 });
     } else {

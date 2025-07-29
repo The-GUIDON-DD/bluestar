@@ -5,6 +5,7 @@ import { FaXTwitter, FaTiktok } from "react-icons/fa6";
 import { IconContext } from "react-icons";
 import { useMediaQuery } from "react-responsive";
 import { getOutcomes, getFileName } from "../utils";
+import { motion } from "motion/react";
 import styles from "./Results.module.css";
 
 const headers = ["Prediction", "Signs", "Advice"];

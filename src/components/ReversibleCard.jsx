@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useSound from "use-sound";
 import cardTurn from "../assets/cardTurn.wav";
+import cardHover from "../assets/hoverCard.wav";
 import styles from "./Results.module.css";
 import { motion } from "motion/react";
 
