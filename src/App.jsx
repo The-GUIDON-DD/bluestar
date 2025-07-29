@@ -9,13 +9,30 @@ import HoverFrame from "./components/HoverFrame";
 import Carousel from './components/Carousel';
 import Results from './components/Results';
 import data from "./data/data.json";
-import { usePageData } from './PageContext';
+import { usePageData, usePageDispatch } from './PageContext';
 import CloudFrame from './components/CloudFrame';
 import { useMediaQuery } from "react-responsive";
 import MobileResults from "./components/MobileResults";
 import HoverFrameMobile from './components/HoverFrameMobile';
 import SharePage from './components/Share';
 import BgPlayButton from './components/bgMusicButton';
+import glitterSound from "./assets/glitter.wav";
+import { IoIosArrowDropleftCircle } from "react-icons/io";
+import { IconContext } from 'react-icons';
+import useSound from 'use-sound';
+
+function BackButton() {
+  const dispatch = usePageDispatch();
+  const [playGlitter] = useSound(glitterSound);
+
+  return (
+    <button className="back-button" onClick={() => { playGlitter(); dispatch({ type: "prev page" }); }}>
+      <IconContext.Provider value={{ color: "white", size: "32px" }}>
+        <IoIosArrowDropleftCircle />
+      </IconContext.Provider>
+    </button>
+  );
+}
 
 function Page() {
   const pageData = usePageData();
@@ -39,25 +56,35 @@ function Page() {
     }
   }
 
+  let questionPage;
   switch (data.questions[currentPage - 2].type) {
     case "hover-row": {
-      return <HoverRow key={`${currentPage}`} />;
+      questionPage = <HoverRow key={`${currentPage}`} />;
+      break;
     }
     case "hover-frame": {
-      return isMobileHoverFrame ? <HoverFrameMobile key={`${currentPage}`} /> : <HoverFrame key={`${currentPage}`} />
+      questionPage = isMobileHoverFrame ? <HoverFrameMobile key={`${currentPage}`} /> : <HoverFrame key={`${currentPage}`} />
+      break;
     }
     case "carousel": {
-      return <Carousel key={`${currentPage}`} />
+      questionPage = <Carousel key={`${currentPage}`} />
+      break;
     }
     default: {
       throw Error("Invalid page type.");
     }
   }
+
+  return (
+    <>
+      <BackButton />
+      {questionPage}
+    </>
+  );
 }
 
 function App() {
   // no router here, we'll just do a single page app
-
 
   return (
     <div className=".overlay-frame">

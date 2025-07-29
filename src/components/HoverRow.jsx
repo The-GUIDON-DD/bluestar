@@ -82,7 +82,6 @@ export default function HoverRow() {
         </section>
         <div className={hoverRowStyles.pagination}></div>
         <section className="button-row">
-          <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
           <button onClick={() => selectClick(activeIndex)}>Select</button>
         </section>
       </>
@@ -107,7 +106,6 @@ export default function HoverRow() {
       }}>
         {items.map((i, ix) => (<HoverTransition key={ix} before={i.before} after={i.after} ix={ix} darkStyles={darkStyles} lightStyles={lightStyles} />))}
       </section>
-      <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
     </>
   );
 }

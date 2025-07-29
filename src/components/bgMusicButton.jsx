@@ -15,8 +15,8 @@ export default function BgPlayButton() {
     <div className="playPrompt">
       <p className="prompt">Press the button on the right to turn on the music.</p>
       <button className="playButton" onClick={() => { setPlaying(!isPlaying); playpauseAudio(); }}>
-        <IconContext.Provider value={{ color: "white", size: "24px" }}>
-          {isPlaying ? <MdMusicOff /> : <MdMusicNote />}
+        <IconContext.Provider value={{ color: "white", size: "32px" }}>
+          {isPlaying ? <MdMusicNote /> : <MdMusicOff />}
         </IconContext.Provider>
       </button>
     </div>

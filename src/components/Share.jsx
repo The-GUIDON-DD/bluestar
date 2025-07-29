@@ -107,7 +107,6 @@ export default function SharePage() {
         animate={{ opacity: 1 }}
         transition={{ duration: .5 }}
       >
-        <p style={{ marginRight: 16 }}>More from</p>
         <img src="/assets/Logo.svg" />
         <IconContext.Provider value={{ color: "white" }}>
           <a href="https://www.instagram.com/VantMag/">

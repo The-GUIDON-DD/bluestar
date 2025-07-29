@@ -104,6 +104,16 @@ section.button-row {
   position: fixed;
   right: 1%;
   top: 0%;
+  margin: 0;
+}
+
+.back-button {
+  position: absolute;
+  top: 0%;
+  left: 1%;
+  margin: 0;
+  background: none;
+  border: none;
 }
 
 .playPrompt>p.prompt {

@@ -63,7 +63,6 @@ export default function HoverFrameMobile() {
         ></div>
       </section>
       <section className="button-row">
-        <button onClick={() => { dispatch({ type: "prev page" }) }}>Back</button>
         <button onClick={() => { dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
       </section>
     </>
