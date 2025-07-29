@@ -1069,7 +1069,7 @@
 			]
 		},
 		{
-			"content": "You have a three-hour vacant, how will you spend your time?",
+			"content": "You have a three-hour vacant period. How will you spend your time?",
 			"type": "hover-row",
 			"styles": {
 				"gap": 5

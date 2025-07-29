@@ -238,3 +238,13 @@ section.shareButtons {
   justify-content: center;
   gap: 5px;
 }
+
+.resultsFooter img {
+  height: 24px;
+  margin-left: -20px;
+  margin-right: 8px;
+}
+
+.resultsFooter a {
+  margin-top: 4px;
+}

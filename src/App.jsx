@@ -61,7 +61,7 @@ function App() {
 
   return (
     <div className=".overlay-frame">
-      <audio loop={true} autoPlay={true} >
+      <audio loop={true} autoPlay={false} >
         <source src="/assets/bluestar.wav" type="audio/wav" />
       </audio>
       <PageDataProvider>

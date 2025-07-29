@@ -69,12 +69,16 @@ footer p {
   margin: 0;
 }
 
+@property --playBgColor {
+  syntax: '<color';
+  initial-value: rgba(94, 97, 139, 0);
+  inherits: false;
+}
+
 .playButton {
-  background: none;
   border: none;
-  position: fixed;
-  right: 1%;
-  top: 2%;
+  background: none;
+  margin: 0;
 }
 
 @keyframes bob {
@@ -92,4 +96,35 @@ section.button-row {
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.playPrompt {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  right: 1%;
+  top: 0%;
+}
+
+.playPrompt>p.prompt {
+  opacity: 0;
+  animation: 8s ease-in-out 0s fadeInOut;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }

@@ -5,24 +5,20 @@ import { useState, useEffect } from "react";
 export default function BgPlayButton() {
   const [isPlaying, setPlaying] = useState(false);
 
-  useEffect(() => {
-    const audio = document.getElementsByTagName("audio")[0];
-    setPlaying(!audio.paused);
-
-    return () => { };
-  }, []);
-
   function playpauseAudio() {
     const audio = document.getElementsByTagName("audio")[0];
-    if (isPlaying) { audio.play(); }
+    if (!isPlaying) { audio.play(); }
     else { audio.pause(); }
   }
 
   return (
-    <button className="playButton" onClick={() => { setPlaying(!isPlaying); playpauseAudio(); }}>
-      <IconContext.Provider value={{ color: "white", size: "24px" }}>
-        {isPlaying ? <MdMusicNote /> : <MdMusicOff />}
-      </IconContext.Provider>
-    </button>
+    <div className="playPrompt">
+      <p className="prompt">Press the button on the right to turn on the music.</p>
+      <button className="playButton" onClick={() => { setPlaying(!isPlaying); playpauseAudio(); }}>
+        <IconContext.Provider value={{ color: "white", size: "24px" }}>
+          {isPlaying ? <MdMusicOff /> : <MdMusicNote />}
+        </IconContext.Provider>
+      </button>
+    </div>
   );
 }
