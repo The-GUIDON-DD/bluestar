@@ -112,7 +112,10 @@ export default function Carousel() {
               <p>{currentText}</p>
             </section>)}
           <section className={styles.swiperPagination}></section>
-          <button className={styles.button} onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
+          <section className="button-row">
+            <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
+            <button onClick={() => selectChoice(swiperRef.current.activeIndex)}>Select</button>
+          </section>
         </section>
       </motion.section>
     </>

@@ -94,6 +94,7 @@ export default function HoverFrame() {
           </div>
         </div>
       </section>
+      <button onClick={() => dispatch({ type: "prev page" })}>Back</button>
     </>
   );
 }

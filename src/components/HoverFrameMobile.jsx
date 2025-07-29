@@ -62,7 +62,10 @@ export default function HoverFrameMobile() {
           onClick={() => swiperRef.current.slideNext()}
         ></div>
       </section>
-      <button onClick={() => { dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
+      <section className="button-row">
+        <button onClick={() => { dispatch({ type: "prev page" }) }}>Back</button>
+        <button onClick={() => { dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
+      </section>
     </>
   )
 }

@@ -40,6 +40,7 @@ button {
   background-color: #d9d9d9;
   text-align: center;
   line-height: 1em;
+  margin-top: 20px;
 }
 
 p.questionVisible {
@@ -84,4 +85,11 @@ footer p {
   to {
     transform: translateY(-8px);
   }
+}
+
+section.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
