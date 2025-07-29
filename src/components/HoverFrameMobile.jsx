@@ -5,6 +5,8 @@ import carouStyles from "./questions/Q2.module.css";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useSound from "use-sound";
+import glitterSound from "../assets/glitter.wav";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -16,6 +18,7 @@ export default function HoverFrameMobile() {
   const pageData = usePageData();
   const swiperRef = useRef();
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [playGlitter] = useSound(glitterSound);
 
   const questionData = data.questions[pageData.currentPage - 2];
 
@@ -63,7 +66,7 @@ export default function HoverFrameMobile() {
         ></div>
       </section>
       <section className="button-row">
-        <button onClick={() => { dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
+        <button onClick={() => { playGlitter(); dispatch({ type: "add answer", answer: activeIndex }); dispatch({ type: "next page" }); }}>Select</button>
       </section>
     </>
   )

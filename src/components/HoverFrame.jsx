@@ -3,13 +3,17 @@ import data from "../data/data.json";
 import styles from "./questions/Q3.module.css";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import glitterSound from "../assets/glitter.wav";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
+import useSound from "use-sound";
 
 export default function HoverFrame() {
   const [isRightHover, setRightHover] = useState(false);
   const [isLeftHover, setLeftHover] = useState(false);
+
+  const [playGlitter] = useSound(glitterSound);
 
   const dispatch = usePageDispatch();
   const pageData = usePageData();
@@ -56,6 +60,7 @@ export default function HoverFrame() {
       dispatch({ type: "add answer", answer: 1 });
     }
 
+    playGlitter();
     dispatch({ type: "next page" });
   }
 

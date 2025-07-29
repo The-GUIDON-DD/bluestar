@@ -6,12 +6,14 @@ import { motion } from "motion/react";
 import data from "../data/data.json";
 import { useMediaQuery } from "react-responsive";
 import { Swiper, SwiperSlide } from 'swiper/react';
+import glitterSound from "../assets/glitter.wav";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
 
 import { EffectFade, Pagination } from "swiper/modules";
 import { useRef, useState } from "react";
+import useSound from "use-sound";
 
 export default function HoverRow() {
 
@@ -20,6 +22,7 @@ export default function HoverRow() {
   const dispatch = usePageDispatch();
   const swiperRef = useRef();
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [playGlitter] = useSound(glitterSound);
 
   const question = data.questions[pageData.currentPage - 2].content;
   const items = data.questions[pageData.currentPage - 2].answers;
@@ -28,6 +31,7 @@ export default function HoverRow() {
   const lightStyles = data.questions[pageData.currentPage - 2].lightStyles;
 
   function selectClick(ix) {
+    playGlitter();
     dispatch({
       type: "add answer",
       answer: ix

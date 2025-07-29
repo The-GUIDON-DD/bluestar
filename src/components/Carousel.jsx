@@ -7,6 +7,8 @@ import styles from "./questions/Q2.module.css";
 import { useRef, useState } from "react";
 import { usePageData, usePageDispatch } from "../PageContext";
 import { motion } from "motion/react";
+import glitterSound from "../assets/glitter.wav";
+import useSound from "use-sound";
 
 function Card({ text, imagePath, showText, maxWidth }) {
   return (
@@ -31,6 +33,7 @@ export default function Carousel() {
   const [bgEnd, setBgEnd] = useState(questionData.answers[0].bgEnd);
   const [currentText, setCurrentText] = useState(questionData.answers[0].content);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [playGlitter] = useSound(glitterSound);
 
 
   const frameBg = `center / cover no-repeat url(${questionData.frame})`;
@@ -39,6 +42,7 @@ export default function Carousel() {
   const question = questionData.content;
 
   function selectChoice(i) {
+    playGlitter();
     dispatch({ type: "add answer", answer: i });
     dispatch({ type: "next page" });
   }
