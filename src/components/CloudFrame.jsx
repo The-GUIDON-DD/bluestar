@@ -27,7 +27,7 @@ export default function CloudFrame() {
             style={{
               top: cloud.top,
               left: cloud.left,
-              animation: `3s ease-inout ${delays[Math.floor(Math.random() * delays.length)]}s infinite alternate bob`,
+              animationDelay: `-${delays[Math.floor(Math.random() * delays.length)]}s`
             }}
           />
         ))}
