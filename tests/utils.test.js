@@ -1,5 +1,17 @@
 import { expect, test } from "vitest";
-import { addScores } from "../src/utils";
+import { addScores, calculateScore } from "../src/utils";
+import { faker } from "@faker-js/faker";
+import data from "../src/data/data.json";
+
+function createRandomScores() {
+  return {
+    friends: [faker.number.int(), faker.number.int()],
+    love: [faker.number.int(), faker.number.int()],
+    acads: [faker.number.int(), faker.number.int()],
+    career: [faker.number.int(), faker.number.int()],
+    family: [faker.number.int(), faker.number.int()],
+  };
+}
 
 test("adding two scores should give the sum of their components", () => {
   const score1 = {
@@ -28,4 +40,16 @@ test("adding two scores should give the sum of their components", () => {
       score1[category][1] + score2[category][1],
     );
   }
+});
+
+test("calculate scores -- a few answers", () => {
+  const answers = [1, 0];
+
+  expect(calculateScore(answers)).toEqual({
+    friends: [12, 17],
+    love: [10, 15],
+    acads: [6, 6],
+    career: [2, 2],
+    family: [14, 6],
+  });
 });
